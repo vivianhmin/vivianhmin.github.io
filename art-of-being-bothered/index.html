@@ -309,12 +309,12 @@ body.focused #artControls{display:flex}
 .ticket3d .face{position:relative;display:flex;height:368px;letter-spacing:.03em;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;transform:translateZ(3px);border-radius:8px;overflow:hidden;background:#ffffff;color:#1b1b1b;font-family:var(--slab);box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .ticket3d .band{flex:0 0 24px;background:#151515;position:relative}
 .ticket3d .body{flex:1;display:grid;grid-template-columns:1fr auto;gap:28px;padding:36px 36px 34px;position:relative}
-.ticket3d .info{font-size:18px;line-height:1.75;display:flex;flex-direction:column;min-width:0}
-.ticket3d .info .title{font-size:26px;line-height:1.2;margin-bottom:.85em;letter-spacing:.03em}
-.ticket3d .showing{margin-top:auto;padding-top:32px;line-height:1.45}
-.ticket3d .showing small{display:block;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#666666;margin-bottom:11px}
-.ticket3d .showing strong{display:block;font-weight:700;font-size:40px;line-height:1.05;letter-spacing:.01em;white-space:nowrap}
-.ticket3d .showing em{display:block;font-size:17px;color:#666666;margin-top:13px;letter-spacing:.04em}
+.ticket3d .info{font-size:16px;line-height:1.7;display:flex;flex-direction:column;min-width:0}
+.ticket3d .info .title{font-size:26px;line-height:1.2;margin-bottom:.6em;letter-spacing:.03em}
+.ticket3d .showing{margin-top:auto;padding-top:28px;line-height:1.45}
+.ticket3d .showing small{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#666666;margin-bottom:9px}
+.ticket3d .showing strong{display:block;font-weight:700;font-size:36px;line-height:1.05;letter-spacing:.01em;white-space:nowrap}
+.ticket3d .showing em{display:block;font-size:16px;color:#666666;margin-top:11px;letter-spacing:.04em}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}
 .qr{position:relative;width:118px;aspect-ratio:1}
 #qr,#qr svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
@@ -434,7 +434,8 @@ body.focused #artControls{display:flex}
               <div class="title">Museum Ticket</div>
               General Access - All Visitors<br>
               Rooms: Notice, Question, Accept<br>
-              Run: 100 days, Aug 25 – Dec 2, 2026
+              Run: 100 days, Aug 25 – Dec 2, 2026<br>
+              Artist: Vivian Min
               <div class="showing"><small>Now Showing</small><strong>The Art of Being Bothered</strong><em>100 Days of Finding Fixes</em></div>
             </div>
             <div class="qrbox"><div class="qr"><div id="qr" aria-hidden="true"></div><div class="laser"></div></div></div>
@@ -941,7 +942,7 @@ for(let i=-2.5;i<=2.5;i+=.5){ const e=document.createElement('div'); e.className
   document.head.appendChild(sc);
 })();
 // keep the exhibition title on one line: shrink it only if this device's typeface is wider
-function fitTitle(){ const s=tk.querySelector('.showing strong'), box=tk.querySelector('.info'); s.style.fontSize=''; let f=40; while(s.scrollWidth>box.clientWidth&&f>24){ f-=1; s.style.fontSize=f+'px'; } }
+function fitTitle(){ const s=tk.querySelector('.showing strong'), box=tk.querySelector('.info'); s.style.fontSize=''; let f=36; while(s.scrollWidth>box.clientWidth&&f>24){ f-=1; s.style.fontSize=f+'px'; } }
 fitTitle(); document.fonts&&document.fonts.ready.then(fitTitle);
 // ticket motion: gentle tilt toward the pointer and a slow float (no flip)
 const fshadow=document.getElementById('fshadow');
