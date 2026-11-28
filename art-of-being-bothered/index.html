@@ -320,6 +320,9 @@ body.focused #artControls{display:flex}
 .ticket3d .showing em{display:block;font-size:16px;color:#666666;margin-top:11px;letter-spacing:.04em}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}
 .qr{position:relative;width:118px;aspect-ratio:1}
+.ticket3d .tkimg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.ticket3d .tkqr{position:absolute;left:677.3px;top:51.5px;width:94.6px;z-index:2}
+.ticket3d .tkqr #qr{visibility:hidden}
 #qr,#qr svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
 .shade{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(var(--sa,115deg),rgba(0,0,0,var(--sd,.04)),transparent 55%)}
 .laser{position:absolute;left:-14%;width:128%;height:2px;top:0;opacity:0;background:var(--laser);z-index:6;box-shadow:0 0 6px 1px var(--laser),0 0 18px 5px rgba(255,43,43,.45);border-radius:2px}
@@ -361,7 +364,7 @@ body.focused #artControls{display:flex}
 #book{position:fixed;inset:0;z-index:45;background:var(--paper);display:none;align-items:center;justify-content:center;overflow:auto}
 #book.show{display:flex;animation:fadeIn .5s ease}
 .bk-stage{perspective:2400px;padding:60px 20px}
-.bk{--W:min(400px,42vw,calc((100vh - 140px)*360/576));--H:calc(var(--W)*576/360);position:relative;width:calc(var(--W)*2);height:var(--H);transform:translateX(calc(var(--W)*-.5));transition:transform 1.1s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.bk{--W:min(400px,42vw,calc((100vh - 140px)*396/612));--H:calc(var(--W)*612/396);position:relative;width:calc(var(--W)*2);height:var(--H);transform:translateX(calc(var(--W)*-.5));transition:transform 1.1s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 #book.open .bk{transform:none}
 .bk-page,.bk-cover .face{position:absolute;top:0;width:var(--W);height:var(--H);background:#ffffff;box-shadow:0 30px 40px -28px rgba(40,40,40,.45),0 0 0 1px rgba(0,0,0,.04);padding:calc(var(--W)*.06);display:flex;flex-direction:column;font-size:calc(var(--W)*.032)}
 .bk-right{left:var(--W)}
@@ -400,6 +403,14 @@ body.focused #artControls{display:flex}
 #book.open .enter-now{opacity:1;transform:none}
 .enter-now:hover{background:#e2412f}
 .cover-front{cursor:pointer}
+.bk .pdfpg{padding:0;overflow:hidden}
+.bk .pdfpg>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#bkRooms{position:absolute;inset:0;pointer-events:none}
+.room-row.hot{position:absolute;left:8.2%;width:83.5%;display:block;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;border-radius:2px;transition:background .2s}
+.room-row.hot:hover,.room-row.hot:focus-visible{background:rgba(226,65,47,.06)}
+.room-row.hot .go{position:absolute;right:2%;bottom:8%;font-size:calc(var(--W)*.026);color:#e2412f;opacity:0;transition:opacity .2s}
+.room-row.hot:hover .go,.room-row.hot:focus-visible .go{opacity:1}
+.pdfpg .enter-now{position:absolute;left:8.2%;top:82.5%;font-size:calc(var(--W)*.034)}
 .bk-hint{position:fixed;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);font-family:var(--slab);font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:#1c1c1c;padding:6px 0 10px;transition:opacity .4s}
 .bk-hint::after{content:"";position:absolute;left:0;right:.32em;bottom:0;height:2px;background:#e2412f;transform-origin:left;animation:pulse 2.4s ease-in-out infinite}
 #book.open .bk-hint{opacity:0;pointer-events:none}
@@ -431,18 +442,8 @@ body.focused #artControls{display:flex}
       <div class="floor-shadow" id="fshadow"></div>
       <div class="ticket3d" id="tk" role="button" tabindex="0" aria-label="Scan ticket to enter">
         <div class="face front">
-          <div class="band"></div>
-          <div class="body">
-            <div class="info">
-              <div class="title">Museum Ticket</div>
-              General Access - All Visitors<br>
-              Rooms: Notice, Question, Accept<br>
-              Run: 100 days, Aug 25 – Dec 2, 2026<br>
-              Artist: Vivian Min
-              <div class="showing"><small>Now Showing</small><strong>The Art of Being Bothered</strong><em>100 Days of Finding Fixes</em></div>
-            </div>
-            <div class="qrbox"><div class="qr"><div id="qr" aria-hidden="true"></div><div class="laser"></div></div></div>
-          </div>
+          <img class="tkimg" src="assets/print/ticket_front.webp" alt="Museum Ticket. General Access, all visitors. Rooms: Notice, Question, Accept. Run: 100 days, Aug 25 to Dec 2, 2026. Artist: Vivian Min. Now showing: The Art of Being Bothered, 100 Days of Finding Fixes." draggable="false">
+          <div class="qr tkqr"><div id="qr" aria-hidden="true"></div><div class="laser"></div></div>
           <div class="shade"></div>
           <div class="stamp" aria-hidden="true">Admitted</div>
         </div>
@@ -474,32 +475,14 @@ body.focused #artControls{display:flex}
 <section id="book" aria-label="Exhibition brochure" role="dialog" aria-modal="true">
   <div class="bk-stage">
     <div class="bk" id="bk">
-      <div class="bk-page bk-right">
-        <div class="pg-top"><span></span><span>Three rooms, 100 works</span></div>
-        <div class="rooms" id="bkRooms"></div>
-        <div class="pg-bottom"><span></span><button class="enter-now" id="enterNow">Enter now →</button></div>
+      <div class="bk-page bk-right pdfpg">
+        <img src="assets/print/bro_inside_right.webp" alt="" draggable="false">
+        <div id="bkRooms"></div>
+        <button class="enter-now" id="enterNow">Enter now →</button>
       </div>
       <div class="bk-cover">
-        <div class="face cover-front">
-          <div class="cv-title">THE ART OF<br>BEING BOTHERED</div>
-          <div class="cv-bar"></div>
-          <div class="cv-art" id="cvArt"></div>
-          <div class="cv-bar"></div>
-          <div class="cv-info"><span>100 Days of Finding Fixes</span><span>Aug 25 – Dec 2, 2026</span></div>
-          <div class="cv-name">VIVIAN MIN</div>
-        </div>
-        <div class="face cover-back">
-          <div class="pg-top"><span>Museum Information</span><span></span></div>
-          <div class="kick">About the exhibition</div>
-          <p class="intro">For 100 days, I photographed what bothered me, drew it, and looked for a fix. Some I solved. Some I learned to live with.</p>
-          <div class="facts">
-            <div><b>Artist</b>Vivian Min</div>
-            <div><b>Run</b>Aug 25 – Dec 2, 2026</div>
-            <div><b>Works</b>100 photographs<br>100 illustrations</div>
-          </div>
-          <div class="kick">How to visit</div>
-          <p class="how">Walk the curved wall. Point at a work to turn its light on. Click it to step closer, then “click for info” for the photo and story.</p>
-        </div>
+        <div class="face cover-front pdfpg"><img src="assets/print/bro_cover.webp" alt="The Art of Being Bothered, 100 Days of Finding Fixes, Vivian Min. Aug 25 to Dec 2, 2026." draggable="false"></div>
+        <div class="face cover-back pdfpg"><img src="assets/print/bro_inside_left.webp" alt="Museum information. About the exhibition: For 100 days, Vivian Min photographed the small things that bothered her and asked whether each could be fixed. Artist Vivian Min. Run Aug 25 to Dec 2, 2026. 100 photographs, 100 illustrations. How to visit: walk the curved wall, point at a work to light it, click it to step closer." draggable="false"></div>
       </div>
     </div>
   </div>
@@ -946,7 +929,7 @@ for(let i=-2.5;i<=2.5;i+=.5){ const e=document.createElement('div'); e.className
 })();
 // keep the exhibition title on one line: shrink it only if this device's typeface is wider
 function fitTitle(){ const s=tk.querySelector('.showing strong'), box=tk.querySelector('.info'); s.style.fontSize=''; let f=36; while(s.scrollWidth>box.clientWidth&&f>24){ f-=1; s.style.fontSize=f+'px'; } }
-fitTitle(); document.fonts&&document.fonts.ready.then(fitTitle);
+
 // ticket motion: gentle tilt toward the pointer and a slow float (no flip)
 const fshadow=document.getElementById('fshadow');
 let tX=0,tY=0,rX=0,rY=0,locked=false; const et0=performance.now(), noHoverE=matchMedia('(hover: none)').matches;
@@ -1020,11 +1003,8 @@ tk.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDe
 document.getElementById('enter').onclick=scan;
 
 // brochure book
-document.getElementById('cvArt').innerHTML=[1,25,3,50,7,12,36,44,21,63,15,68,32,81,5,88,40,59,77,99].map(n=>`<div style="background-image:url(${byDay[n-1].art})"></div>`).join('');
-document.getElementById('bkRooms').innerHTML=ACTS.map((act,k)=>`<button class="room-row" data-act="${k}">
-  <div class="n">${k+1}</div>
-  <div><div class="k">ACT ${act.no} · ${act.idx.length} WORKS</div><div class="nm">${act.name}</div><div class="q">${esc(act.q)}</div><div class="s">${esc(act.sub)}</div>
-  <div class="sw">${act.idx.slice(0,6).map(i=>`<span style="background-image:url(${days[i].art})"></span>`).join('')}</div><span class="go">Start here →</span></div></button>`).join('');
+const ROW_Y=[[.0841,.3229],[.3229,.5518],[.5518,.7806]];
+document.getElementById('bkRooms').innerHTML=ACTS.map((act,k)=>`<button class="room-row hot" data-act="${k}" style="top:${ROW_Y[k][0]*100}%;height:${(ROW_Y[k][1]-ROW_Y[k][0])*100}%" aria-label="Start in room ${k+1}, ${act.name}: ${esc(act.q)}"><span class="go">Start here →</span></button>`).join('');
 function showBook(openNow){ bookEl.classList.add('show'); bookEl.classList.toggle('open',!!openNow); }
 document.querySelector('.cover-front').addEventListener('click',()=>bookEl.classList.add('open'));
 document.getElementById('bkHint').addEventListener('click',()=>bookEl.classList.add('open'));
