@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="288" height="504" viewBox="9 9 288 504">
+<rect x="-30.6" y="-52.2" width="367.2" height="626.4" fill="rgb(83.898926%, 62.69989%, 62.69989%)" fill-opacity="1"/>
+<path fill-rule="nonzero" fill="rgb(73.699951%, 33.299255%, 32.199097%)" fill-opacity="1" d="M 31 49 L 271 49 L 271 457 L 31 457 Z M 31 49 "/>
+<path fill-rule="nonzero" fill="rgb(65.899658%, 81.599426%, 24.699402%)" fill-opacity="1" d="M 31 49 L 161 49 L 161 457 L 31 457 Z M 31 49 "/>
+<path fill-rule="nonzero" fill="rgb(83.898926%, 62.69989%, 62.69989%)" fill-opacity="1" d="M 205 186 C 205 210.300781 185.300781 230 161 230 C 136.699219 230 117 210.300781 117 186 C 117 161.699219 136.699219 142 161 142 C 185.300781 142 205 161.699219 205 186 "/>
+</svg>

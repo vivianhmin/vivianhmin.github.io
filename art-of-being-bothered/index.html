@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f1ec">
+<title>The Art of Being Bothered — Vivian Min</title>
+<meta name="description" content="The Art of Being Bothered: 100 Days of Finding Fixes. A 100-day exhibition by Vivian Min.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+<style>
+
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-Medium.woff) format("woff");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-Italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  --paper:#f2f2f2; --wall:#f6f6f6; --ink:#1c1c1c; --muted:#777777; --line:#d8d8d8;
+  --red:#e2412f; --olive:#a99a33; --floor:#e6e1d8;
+  --art-w:min(260px,58vw); --art-h:calc(var(--art-w)*522/306);
+  --slot:calc(var(--art-w) + 150px);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --slab:"American Typewriter","Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.caps{letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:500}
+
+/* ---------- ENTRY ---------- */
+#entry{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:var(--paper);transition:opacity .7s ease,visibility .7s;padding:24px}
+#entry.gone{opacity:0;visibility:hidden}
+#entry h1{font-weight:500;font-size:clamp(40px,6vw,64px);letter-spacing:-.04em;margin:0 0 10px}
+.ticket-wrap{perspective:1400px;width:min(620px,92vw);cursor:grab;touch-action:pan-y}
+.ticket-wrap:active{cursor:grabbing}
+.ticket{position:relative;aspect-ratio:620/320;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform:rotateZ(-1.2deg) rotateY(var(--ry,0deg))}
+.ticket-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(100deg,#fbfaf7,#f2efe8);box-shadow:0 30px 40px -28px rgba(60,50,40,.45),0 1px 0 rgba(0,0,0,.04);display:grid;grid-template-columns:1fr 18px;border-radius:3px;overflow:hidden}
+.ticket-face .body{padding:clamp(18px,4%,34px) clamp(18px,5%,40px);display:flex;flex-direction:column;justify-content:space-between}
+.ticket-face .stub{background:#232120;border-left:2px dashed #555}
+.ticket-face p{margin:10px 0 0;font-size:clamp(12px,2.3vw,16px);line-height:1.5}
+.barcode{height:clamp(26px,6vw,44px);background:repeating-linear-gradient(90deg,#1d1b19 0 2px,transparent 2px 4px,#1d1b19 4px 5px,transparent 5px 8px,#1d1b19 8px 11px,transparent 11px 12px,#1d1b19 12px 13px,transparent 13px 17px)}
+.ticket-back{transform:rotateY(180deg)}
+.ticket-back .body{justify-content:center;gap:6px}
+.ticket-back .big{font-family:var(--slab);font-size:clamp(22px,5vw,40px);line-height:1.05;margin:6px 0}
+.ticket-back dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:12px 0 0;font-size:13px}
+.ticket-back dt{color:var(--muted)}.ticket-back dd{margin:0}
+.entry-hint{color:var(--muted);font-size:13px;margin-top:6px}
+#enter{font-size:clamp(14px,2vw,18px);letter-spacing:.32em;padding:10px 4px;position:relative}
+#enter::after{content:"";position:absolute;left:0;right:12%;bottom:0;height:1px;background:var(--red);transition:right .4s}
+#enter:hover::after{right:0}
+#skip{font-size:13px;color:var(--muted)}#skip:hover{color:var(--ink)}
+
+
+/* ---------- MUSEUM (3D) ---------- */
+#museum{position:fixed;inset:0;overflow:hidden;background:#151413;color:#f3efe6}
+#scene{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline:none;background:#151413}
+#scene.dragging{cursor:grabbing}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 42%,rgba(0,0,0,0) 50%,rgba(0,0,0,.28) 100%)}
+#world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+#world>*{position:absolute;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* rooms: black → grey → white (colours are graded per segment in script) */
+.xedge{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.xwall{display:flex;align-items:flex-end;justify-content:center}
+.lintel{width:100%;text-align:center;padding-bottom:26px;font-size:15px;letter-spacing:.32em;font-weight:500;color:#f6f2ea}
+.xwall.r3 .lintel{color:#2a2825}
+.exitdoor{display:flex;flex-direction:column;align-items:center;cursor:pointer;transform-style:preserve-3d}
+.exitsign{position:relative;transform:translateZ(7px);transform-style:preserve-3d;margin-bottom:34px;width:96px;height:38px}
+.exitsign span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#fdfdfd;border:2px solid #2a2a2a;font-family:var(--slab);font-weight:700;font-size:18px;letter-spacing:.3em;padding-left:.3em;color:#e0281c;text-shadow:0 0 8px rgba(255,60,40,.7);box-shadow:0 0 30px rgba(255,80,60,.25)}
+.exitsign .sdep{position:absolute;inset:0;background:#3a3a3a}
+.door{position:relative;flex:1;width:160px;transform:translateZ(4px);transform-style:preserve-3d}
+.door .fdep{position:absolute;inset:0;background:#7d7d7d}
+.dpanel{position:absolute;inset:0;background:#161616;box-shadow:inset 0 0 0 9px #9a9a9a,inset 0 0 0 11px #5a5a5a,0 24px 40px -14px rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:20px;text-align:center;color:#f3f3f3;transition:background .3s}
+.dpanel span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;line-height:1.7}
+.dpanel b{font-family:var(--slab);font-size:17px;line-height:1.2}
+.exitdoor:hover .dpanel{background:#2b2b2b}
+/* wall texts */
+.walltext.lobby{padding:0 100px;transform-style:preserve-3d}
+.walltext.lobby .lhalo{position:absolute;left:-10%;top:-5%;width:120%;height:110%;transform:translateZ(-2px);pointer-events:none;background:radial-gradient(closest-side at 50% 50%,rgba(255,232,190,.42) 0%,rgba(255,222,170,.24) 35%,rgba(255,215,160,.09) 65%,rgba(255,215,160,0) 100%)}
+.walltext.lobby h2,.walltext.lobby .kick,.walltext.lobby p{position:relative;color:#fbf6ea;text-shadow:0 0 18px rgba(255,230,190,.35)}
+.walltext{display:flex;flex-direction:column;justify-content:center;padding:0 6px;color:#f4f0e7}
+.walltext.r3{color:#22201d}
+.walltext .kick{font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.75;margin-bottom:12px}
+.walltext h2{font-family:var(--slab);font-size:54px;line-height:1;margin:0;letter-spacing:.01em}
+.walltext.lobby h2{font-size:42px}
+.walltext .q{font-family:var(--slab);font-size:17px;margin:12px 0 4px}
+.walltext .lead{font-size:13px;font-style:italic;opacity:.85;margin:0 0 14px}
+.walltext p{font-size:11px;line-height:1.6;margin:0 0 8px;opacity:.92}
+.walltext .small{font-size:10px;opacity:.7;margin-top:10px}
+.walltext.epi h2{font-size:40px}
+/* works */
+#world .art{cursor:pointer;transition:opacity .6s}
+#world .art .halo{position:absolute;left:50%;top:44%;width:340%;height:210%;transform:translate(-50%,-50%) translateZ(16px);pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(closest-side at 50% 50%,rgba(255,232,190,.62) 0%,rgba(255,222,165,.34) 30%,rgba(255,212,150,.12) 62%,rgba(255,210,150,0) 100%)}
+#world .art.lit .halo{opacity:1}
+#world .art .flip{position:absolute;left:0;top:0;width:100%;transform:translateZ(20px);transform-style:preserve-3d}
+#world .art .dep{position:absolute;inset:0;background:#d4d4d4;border:1px solid rgba(0,0,0,.08)}
+#world .art .wshadow{position:absolute;inset:4% 2% -4% 6%;transform:translateZ(-19px);background:rgba(0,0,0,.42);filter:blur(10px);transition:all .45s}
+#world .art.lit .wshadow{inset:6% 0 -8% 10%;background:rgba(0,0,0,.5);filter:blur(14px)}
+#world .art .face{position:absolute;inset:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+#world .art .front{padding:3%;filter:brightness(.74) saturate(.9);transition:filter .45s ease,box-shadow .45s}
+#world .art.lit .front{filter:none;box-shadow:0 18px 34px -14px rgba(0,0,0,.65),0 0 40px rgba(255,225,170,.25)}
+#world .art .front img{width:100%;height:100%;display:block}
+#world .art .lbl{transform:translateZ(20px);position:absolute;left:0;font-size:9px;line-height:1.4;white-space:nowrap;color:#efe9de;opacity:.7;transition:opacity .4s}
+#world .art.r3 .lbl{color:#2a2825}
+#world .art.lit .lbl{opacity:1}
+#world .art .lbl b{font-weight:500;letter-spacing:.12em;display:block}
+body.focused #world .art:not(.cur){opacity:.35}
+body.focused #world .art.cur .lbl{opacity:0}
+header.top{color:#f3efe6;text-shadow:0 1px 8px rgba(0,0,0,.35);position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:22px clamp(16px,3vw,36px);z-index:5;pointer-events:none}
+header.top>*{pointer-events:auto}
+.author{text-align:left;line-height:1.5}
+.author b{display:block;font-weight:500;letter-spacing:.24em;font-size:13px}
+.author span{font-size:10.5px;letter-spacing:.24em;opacity:.7}
+.tools{display:flex;gap:clamp(14px,3vw,34px)}
+.tools button{letter-spacing:.2em;font-size:12px;font-weight:700}
+.tools button span{color:inherit;margin-left:6px;font-weight:400}
+.tools button:hover{color:var(--red)}
+footer.bottom{color:#f3efe6;text-shadow:0 1px 8px rgba(0,0,0,.4);position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:16px clamp(16px,3vw,36px) 22px;gap:12px;z-index:5;pointer-events:none}
+footer.bottom>*{pointer-events:auto}
+.hint{font-size:12px;opacity:.75;line-height:1.6}
+.exhib{text-align:center}
+.exhib .tt{font-family:var(--slab);font-size:15px;letter-spacing:.06em;line-height:1.15}
+.exhib .st{font-size:11px;opacity:.75;margin:6px 0 12px}
+.counter{display:flex;align-items:center;justify-content:center;gap:22px}
+.counter button{font-size:11px;letter-spacing:.22em;font-weight:500;opacity:.7}
+.counter button:hover{opacity:1}
+.counter .now{font-size:12px;letter-spacing:.2em;font-weight:500;min-width:14ch;text-align:center}
+.progress{justify-self:end;width:min(200px,24vw);height:2px;background:rgba(255,255,255,.25);position:relative;margin-bottom:6px}
+.progress i{position:absolute;left:0;top:0;bottom:0;background:#f3efe6;width:1%}
+body[data-room=r3] header.top,body[data-room=r3] #walkReturn,body[data-room=r3] #artControls{color:#1d1b19;text-shadow:none}
+body.focused footer.bottom .hint,body.focused footer.bottom .exhib,body.focused .progress{visibility:hidden}
+
+#walkReturn{color:#f3efe6;text-shadow:0 1px 8px rgba(0,0,0,.4);position:absolute;left:clamp(16px,3vw,36px);top:76px;z-index:6;font-size:11px;letter-spacing:.22em;font-weight:500;display:none}
+#walkReturn:hover{color:var(--red)}
+body.focused #walkReturn{display:block}
+#artControls{color:#f3efe6;text-shadow:0 1px 8px rgba(0,0,0,.45);position:absolute;z-index:6;display:none;flex-direction:column;align-items:center;gap:14px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+body.focused #artControls{display:flex}
+#artControls .cap b{display:block;font-size:11px;letter-spacing:.22em;font-weight:500}
+#artControls .cap span{display:block;font-family:var(--slab);font-size:18px;margin-top:4px}
+#artControls .row{display:flex;gap:28px;align-items:center}
+#artControls button{font-size:12px;display:flex;align-items:center;gap:8px;color:inherit}
+#artControls button:hover{color:var(--red)}
+.info-mark{display:inline-flex;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;align-items:center;justify-content:center;font-family:var(--slab);font-size:12px}
+#flipArt{border-bottom:1px solid var(--red);padding-bottom:2px}
+#hoverHint{position:fixed;z-index:7;pointer-events:none;font-size:11px;background:#f3efe6;color:#1d1b19;padding:4px 8px;border-radius:2px;opacity:0;transition:opacity .15s;letter-spacing:.04em}
+
+/* info overlay: photograph + story */
+#info{position:fixed;inset:0;z-index:25;background:rgba(243,241,236,.98);display:none;overflow:auto}
+#info.open{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#info .x{position:fixed;right:clamp(16px,3vw,36px);top:22px;font-size:11px;letter-spacing:.22em;font-weight:500;z-index:2}
+#info .x:hover{color:var(--red)}
+#info .wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto;padding:80px clamp(18px,4vw,56px) 60px}
+#info figure{margin:0;display:flex;flex-direction:column;align-items:center}
+#info figure img{max-width:100%;max-height:calc(100vh - 190px);object-fit:contain;display:block;box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
+#info figcaption{display:flex;gap:10px;margin-top:16px;font-size:12px;color:var(--muted);align-items:center}
+#info figcaption img{width:34px;height:auto;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#info .txt{font-size:15px;line-height:1.7;max-width:440px}
+#info .meta{font-size:11px;letter-spacing:.22em;color:var(--muted)}
+#info h3{font-family:var(--slab);font-size:clamp(26px,3vw,36px);line-height:1.1;margin:10px 0 20px}
+#info h4{font-family:var(--slab);font-size:13px;margin:22px 0 4px}
+#info p{margin:0}
+#info .pending{color:var(--muted);font-style:italic}
+#info .swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+#info .nav{display:flex;gap:26px;margin-top:34px;font-size:11px;letter-spacing:.22em;font-weight:500}
+#info .nav button:hover{color:var(--red)}
+@media (max-width:760px){#info .wrap{grid-template-columns:1fr;padding-top:64px;align-items:start}#info figure img{max-height:58vh}}
+
+/* ---------- DIALOGS ---------- */
+.sheet{position:fixed;inset:0;z-index:48;display:none;background:var(--paper);overflow:auto}
+.sheet.open{display:block}
+.sheet .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,3vw,36px);background:var(--paper);z-index:2}
+.sheet .bar button{font-size:11px;letter-spacing:.22em;font-weight:500}
+.sheet .bar button:hover{color:var(--red)}
+.sheet .inner{max-width:1100px;margin:0 auto;padding:10px clamp(16px,3vw,36px) 80px}
+.legend{display:flex;flex-wrap:wrap;gap:22px;font-size:12px;color:var(--muted);margin:6px 0 26px}
+.legend b{color:var(--ink);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,1vw,12px)}
+.cell{position:relative;aspect-ratio:306/522;background:#e9e5dd;overflow:hidden;cursor:pointer;transition:transform .2s}
+.cell:hover{transform:translateY(-3px)}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell.photo img{filter:grayscale(1) contrast(.9);opacity:.75}
+.cell.photo:hover img{filter:none;opacity:1}
+.cell .no{position:absolute;left:5px;top:4px;font-size:10px;font-weight:500;letter-spacing:.08em;color:#fff;mix-blend-mode:difference}
+.cell .dot{position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.cell.written .dot{background:var(--ink)}
+.cell.art .dot{display:none}
+@media (max-width:640px){.grid{grid-template-columns:repeat(5,1fr)}}
+.sheet .inner.brochure{max-width:680px}
+.brochure .cover{font-family:var(--slab);font-size:clamp(34px,6vw,58px);line-height:1;margin:10px 0 12px}
+.brochure .sub{color:var(--muted);font-size:15px;margin-bottom:46px}
+.brochure h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;margin:44px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
+.brochure p{font-size:15px;line-height:1.75;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 0}
+.stats div{border-top:1px solid var(--ink);padding-top:10px;font-size:12px;color:var(--muted)}
+.stats b{display:block;font-family:var(--slab);font-size:34px;color:var(--ink);line-height:1.1}
+.brochure .go{margin-top:40px;font-size:13px;letter-spacing:.3em;border-bottom:1px solid var(--red);padding-bottom:6px}
+
+@media (max-width:640px){footer.bottom{grid-template-columns:1fr}.hint,.progress{display:none}.counter{justify-content:center}.tools button span{display:none}.author b{font-size:12px}.room{width:62vw}.room.intro{width:78vw}}
+
+/* ---------- MUSEUM SHOP ---------- */
+.sheet .inner.shop{max-width:1100px;min-height:calc(100% - 80px);display:flex;align-items:center}
+.shopgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;width:100%;padding:20px 0 40px}
+.display{position:relative;display:flex;flex-direction:column;align-items:center;perspective:1600px;padding-top:30px}
+.display .spot{position:absolute;top:-40px;left:50%;width:520px;height:560px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.95),rgba(255,255,255,0) 62%);pointer-events:none}
+.book3d{--bw:230px;--bh:368px;--bt:30px;position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-30deg);transition:transform .8s cubic-bezier(.2,.7,.2,1);cursor:pointer;animation:bfloat 6s ease-in-out infinite}
+.book3d:hover{transform:rotateX(2deg) rotateY(-12deg) translateY(-6px)}
+@keyframes bfloat{50%{translate:0 -6px}}
+.book3d>div{position:absolute;backface-visibility:hidden}
+.book3d .bf{inset:0;transform:translateZ(calc(var(--bt)/2));background:#fff center/cover;box-shadow:inset 3px 0 6px rgba(0,0,0,.18)}
+.book3d .bb{inset:0;transform:rotateY(180deg) translateZ(calc(var(--bt)/2));background:#fff center/cover}
+.book3d .bs{top:0;width:var(--bt);height:var(--bh);left:calc((var(--bw) - var(--bt))/2);transform:rotateY(-90deg) translateZ(calc(var(--bw)/2));background:#1c1c1c;color:#f2f2f2;display:flex;align-items:center;justify-content:center}
+.book3d .bs span{writing-mode:vertical-rl;font-family:var(--slab);font-weight:700;font-size:12px;letter-spacing:.12em;white-space:nowrap}
+.book3d .bp{top:3px;width:calc(var(--bt) - 2px);height:calc(var(--bh) - 6px);left:calc((var(--bw) - var(--bt))/2 + 1px);transform:rotateY(90deg) translateZ(calc(var(--bw)/2 - 3px));background:repeating-linear-gradient(90deg,#fbfbfb 0 1px,#e1e1e1 1px 2px)}
+.book3d .bt{left:0;width:calc(var(--bw) - 3px);height:calc(var(--bt) - 2px);top:calc((var(--bh) - var(--bt))/2 + 1px);transform:rotateX(90deg) translateZ(calc(var(--bh)/2 - 3px));background:repeating-linear-gradient(0deg,#fbfbfb 0 1px,#e1e1e1 1px 2px)}
+.plinth{width:330px;height:16px;margin-top:34px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.22),rgba(0,0,0,0) 70%)}
+.display .tag{margin-top:18px;font-size:11px;letter-spacing:.22em;color:var(--muted)}
+.prod .kick{font-size:11px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.prod h2{font-family:var(--slab);font-size:clamp(34px,4.4vw,52px);line-height:1.02;margin:14px 0 8px;font-weight:700}
+.prod .sub{font-family:var(--slab);font-size:18px;margin:0 0 26px}
+.prod p{font-size:15px;line-height:1.7;margin:0 0 14px;max-width:440px}
+.prod dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:24px 0 30px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;max-width:440px}
+.prod dt{font-size:10.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;padding-top:2px}
+.prod dd{margin:0}
+.prod .go{font-family:var(--slab);font-size:13px;letter-spacing:.24em;border-bottom:1px solid var(--red);padding-bottom:6px}
+.prod .go:hover{color:var(--red)}
+.prod .also{margin-top:26px;display:flex;gap:26px;flex-wrap:wrap}
+.prod .also button{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.prod .also button:hover{color:var(--red)}
+@media (max-width:760px){.shopgrid{grid-template-columns:1fr}.book3d{--bw:180px;--bh:288px;--bt:24px}.display .spot{width:360px;height:420px}}
+
+/* ---------- BOOK READER ---------- */
+#reader{position:fixed;inset:0;z-index:49;display:none;background:#e6e6e6;flex-direction:column;user-select:none;-webkit-user-select:none}
+#reader.open{display:flex}
+#reader .bar{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,3vw,36px)}
+#reader .bar .caps{font-family:var(--slab);font-size:12px;letter-spacing:.2em}
+#reader .bar button{font-size:11px;letter-spacing:.22em;font-weight:500}
+#reader .bar button:hover{color:var(--red)}
+.rstage{flex:1;display:flex;align-items:center;justify-content:center;perspective:2400px;min-height:0}
+.rbook{position:relative;width:calc(var(--pw)*2);height:var(--ph);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.rbook.closedF{transform:translateX(calc(var(--pw)/-2))}
+.rbook.closedB{transform:translateX(calc(var(--pw)/2))}
+.rbook .pg{position:absolute;top:0;width:var(--pw);height:var(--ph);background:#fcfcfa;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12)}
+.rbook .pg.L{left:0;cursor:w-resize}
+.rbook .pg.R{left:var(--pw);cursor:e-resize}
+.rbook .pg.none{visibility:hidden}
+.rbook .pg.L:not(.cover)::after,.rbook .leaf .back:not(.cover)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.04) 6%,rgba(0,0,0,0) 14%)}
+.rbook .pg.R:not(.cover)::after,.rbook .leaf .front:not(.cover)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.04) 6%,rgba(0,0,0,0) 14%)}
+.rbook .leaf{position:absolute;left:var(--pw);top:0;width:var(--pw);height:var(--ph);transform-origin:0 50%;transform-style:preserve-3d;z-index:5;display:none;pointer-events:none}
+.rbook .leaf .pg{left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rbook .leaf .back{transform:rotateY(180deg)}
+.rbook .leaf .shade{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0}
+/* page content */
+.pc{position:absolute;inset:0;font-size:calc(var(--ph)/56);color:#1c1c1c}
+.pc img.full{width:100%;height:100%;object-fit:cover;display:block}
+.pc .folio{position:absolute;bottom:4.2%;font-size:.78em;color:#999;letter-spacing:.08em}
+.pg.L .pc .folio{left:9%}.pg.R .pc .folio,.leaf .front .pc .folio{right:9%;left:auto}
+.leaf .back .pc .folio{left:9%;right:auto}
+.pc .txt{position:absolute;inset:8% 10% 9%;display:flex;flex-direction:column;overflow:hidden}
+.pc .txt.c{justify-content:center;text-align:center}
+.pc .kick{font-size:.78em;letter-spacing:.24em;color:#777;text-transform:uppercase;margin-bottom:1.6em}
+.pc h1{font-family:var(--slab);font-weight:700;font-size:2.5em;line-height:1.05;margin:0 0 .5em}
+.pc h3{font-family:var(--slab);font-weight:700;font-size:1.5em;line-height:1.15;margin:0 0 .6em}
+.pc p{margin:0 0 .85em;line-height:1.55}
+.pc p.b{font-weight:600}
+.pc .sub{font-family:var(--slab);font-size:1.15em}
+.pc .by{margin-top:3em;font-family:var(--slab);letter-spacing:.2em;font-size:.95em}
+.pc .photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:1.1em;background:#eee;flex:none}
+.pc .dh{font-size:.8em;letter-spacing:.18em;color:#777;margin-bottom:.5em}
+.pc h4{font-family:var(--slab);font-size:.82em;letter-spacing:.16em;text-transform:uppercase;margin:.9em 0 .3em;font-weight:700}
+.pc .body p{font-size:.92em}
+.pc .grid10{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin-top:.4em}
+.pc .grid10 button{aspect-ratio:1;padding:0;overflow:hidden;cursor:pointer;background:#eee;position:relative}
+.pc .grid10 button img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pc .grid10 button:hover{outline:1.5px solid #1c1c1c;z-index:1}
+.pc .rule{width:3em;height:.3em;background:#1c1c1c;margin:1.6em auto}
+.pc.endpaper{background:#d9d9d6}
+.rctl{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,34px);padding:14px 20px 24px;font-size:11px;letter-spacing:.2em}
+.rctl button{font-size:11px;letter-spacing:.22em;font-weight:500;padding:6px 4px}
+.rctl button:hover:not(:disabled){color:var(--red)}
+.rctl button:disabled{opacity:.3;cursor:default}
+.rctl .where{min-width:210px;text-align:center;font-family:var(--slab);letter-spacing:.14em}
+.rctl input[type=range]{width:min(320px,34vw);accent-color:#1c1c1c}
+#reader .rhint{position:absolute;left:50%;top:26px;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:var(--muted);transition:opacity .6s;pointer-events:none}
+@media (max-width:640px){.rctl input[type=range]{display:none}.rctl .where{min-width:0}}
+
+
+.gh{display:flex;gap:14px;align-items:baseline;padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}.gh b{font-family:var(--slab);font-size:18px}.gh span{font-size:12px;color:var(--muted)}
+.gh.r1 b{color:#1d1b19}.gh.r2 b{color:#77736d}.gh.r3 b{color:#b3afa8}
+@media (max-width:700px){footer.bottom{grid-template-columns:1fr}.hint,.progress{display:none}.tools button span{display:none}.author b{font-size:12px}#artControls .row{gap:18px}}
+/* type: American Typewriter for titles and labels, Inter for reading text */
+#entry h1,#enter,.lintel,.exitsign,.tools button,.counter,#walkReturn,#artControls .cap b,#world .art .lbl b,.walltext .kick,.sheet .bar,.gh b,#info .meta,#info .x,#info .nav,.brochure h3,.brochure .go,.stats b,.cell .no{font-family:var(--slab)}
+#entry h1{letter-spacing:-.01em;font-weight:400}
+.walltext h2,#info h3,.brochure .cover,.ticket-back .big{font-weight:400;letter-spacing:0}
+.ticket-back .tsub{font-size:13px;font-style:italic;color:var(--muted);margin-bottom:4px}
+
+/* ---------- ENTRY: ticket + scanner (after vivianhmin.github.io) ---------- */
+#entry{display:block;padding:0;gap:0;overflow:hidden;--laser:#ff2b2b}
+.estage{position:absolute;left:50%;top:50%;width:var(--w,1920px);height:var(--h,1080px);transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center}
+.elobby{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;transition:opacity .8s ease}
+.hello{font-family:var(--slab);font-weight:400;font-size:64px;letter-spacing:-.01em;margin:0;opacity:0;animation:rise .9s .1s ease forwards}
+.scene{position:relative;width:820px;perspective:1700px;opacity:0;animation:rise 1.1s .3s ease forwards}
+.estage.portrait .scene{zoom:1.1}
+.estage.portrait .hello{font-size:88px}
+.estage.portrait .enter{font-size:40px}
+.floor-shadow{position:absolute;left:50%;bottom:-60px;width:600px;height:50px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(ellipse at center,rgba(60,60,60,.28),transparent 70%);filter:blur(8px)}
+.ticket3d{position:relative;width:820px;transform-style:preserve-3d;cursor:pointer;will-change:transform}
+.ticket3d:focus-visible{outline:2px solid var(--laser);outline-offset:12px}
+.edge{position:absolute;inset:0;border-radius:8px;background:#dcdcdc;pointer-events:none}
+.ticket3d .face{position:relative;display:flex;height:368px;letter-spacing:.03em;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;transform:translateZ(3px);border-radius:8px;overflow:hidden;background:#ffffff;color:#1b1b1b;font-family:var(--slab);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.ticket3d .band{flex:0 0 24px;background:#151515;position:relative}
+.ticket3d .body{flex:1;display:grid;grid-template-columns:1fr auto;gap:28px;padding:36px 36px 34px;position:relative}
+.ticket3d .info{font-size:18px;line-height:1.75;display:flex;flex-direction:column;min-width:0}
+.ticket3d .info .title{font-size:26px;line-height:1.2;margin-bottom:.85em;letter-spacing:.03em}
+.ticket3d .showing{margin-top:auto;padding-top:32px;line-height:1.45}
+.ticket3d .showing small{display:block;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#666666;margin-bottom:11px}
+.ticket3d .showing strong{display:block;font-weight:700;font-size:40px;line-height:1.05;letter-spacing:.01em;white-space:nowrap}
+.ticket3d .showing em{display:block;font-size:17px;color:#666666;margin-top:13px;letter-spacing:.04em}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}
+.qr{position:relative;width:118px;aspect-ratio:1}
+#qr,#qr svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.shade{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(var(--sa,115deg),rgba(0,0,0,var(--sd,.04)),transparent 55%)}
+.laser{position:absolute;left:-14%;width:128%;height:2px;top:0;opacity:0;background:var(--laser);z-index:6;box-shadow:0 0 6px 1px var(--laser),0 0 18px 5px rgba(255,43,43,.45);border-radius:2px}
+.scanning .laser{animation:scan .3s ease-in-out 2 alternate}
+.stamp{position:absolute;left:46%;top:46%;transform:translate(-50%,-50%) rotate(-12deg) scale(2.2);opacity:0;z-index:5;border:4px solid var(--laser);color:var(--laser);padding:.1em .55em;border-radius:6px;font-family:var(--sans);font-weight:700;letter-spacing:.18em;font-size:46px;text-transform:uppercase;pointer-events:none;mix-blend-mode:multiply}
+.scanned .stamp{animation:stamp .35s cubic-bezier(.3,1.6,.5,1) forwards}
+.enter{background:none;border:none;color:#1d1c1a;cursor:pointer;font-family:var(--slab);font-size:30px;letter-spacing:.32em;text-transform:uppercase;padding:6px 0 12px;position:relative;opacity:0;animation:rise 1s 1.1s ease forwards}
+.enter::after{content:"";position:absolute;left:0;right:.32em;bottom:0;height:2px;background:var(--laser);transform-origin:left;animation:pulse 2.4s ease-in-out infinite}
+.scanner{position:absolute;left:0;top:0;width:362px;height:431px;z-index:20;pointer-events:none;transform:translate(4000px,0);transform-origin:94.66px 29.63px;filter:drop-shadow(0 34px 30px rgba(40,40,40,.28)) drop-shadow(0 8px 10px rgba(40,40,40,.18))}
+.scanner .dev{width:100%;height:100%;display:block}
+.screen{position:absolute;left:0;top:0;width:240px;height:356px;transform-origin:0 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:background .25s}
+.scr-main{font-family:var(--sans);font-weight:700;font-size:64px;letter-spacing:.06em;color:#dfe9e1;text-shadow:0 0 10px rgba(220,240,225,.35);transition:color .2s}
+.scr-sub{font-family:var(--sans);font-size:19px;letter-spacing:.14em;color:#8a948c;text-transform:uppercase;text-align:center}
+.scanner.fire .scr-main{color:#ff6a5f;text-shadow:0 0 12px rgba(255,80,70,.6)}
+.scanner.ok .screen{background:rgba(30,140,70,.28)}
+.scanner.ok .scr-main{color:#6dfc9c;text-shadow:0 0 12px rgba(100,250,150,.6)}
+.beam{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:15;opacity:0;transition:opacity .12s}
+.beam.on{opacity:1;animation:flicker .09s steps(2) infinite}
+.elobby.leaving > :not(.scene){animation:fadeout .35s ease forwards}
+.elobby.leaving .scene{animation:flyup 1s cubic-bezier(.55,0,.7,.2) forwards}
+.elobby.leaving .floor-shadow{opacity:0;transition:opacity .25s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes scan{0%{top:0;opacity:1}100%{top:calc(100% - 2px);opacity:1}}
+@keyframes flicker{50%{opacity:.7}}
+@keyframes stamp{to{opacity:.9;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+@keyframes pulse{0%,100%{transform:scaleX(.15)}50%{transform:scaleX(1)}}
+@keyframes flyup{0%{opacity:1;transform:none}18%{opacity:1;transform:translateY(24px) rotate(1deg)}100%{opacity:1;transform:translateY(-1500px) rotate(-7deg)}}
+@keyframes fadeout{from{opacity:1}to{opacity:0}}
+#entry.gone{transition:opacity .5s ease,visibility .5s}
+#entry #enter.enter{font-size:30px;letter-spacing:.32em;padding:6px 0 12px;margin:0}
+#entry #enter.enter::after{right:.32em;transition:none}
+.estage.portrait #enter.enter{font-size:40px}
+#entry .hello{margin:0}
+/* brochure grows in from the ticket's place */
+#book.show .bk-stage{animation:broIn 1.25s cubic-bezier(.22,.9,.25,1)}
+@keyframes broIn{from{transform:translateY(-10px) scale(.3);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+
+/* ---------- BROCHURE BOOK ---------- */
+#book{position:fixed;inset:0;z-index:45;background:var(--paper);display:none;align-items:center;justify-content:center;overflow:auto}
+#book.show{display:flex;animation:fadeIn .5s ease}
+.bk-stage{perspective:2400px;padding:60px 20px}
+.bk{--W:min(400px,42vw,calc((100vh - 140px)*360/576));--H:calc(var(--W)*576/360);position:relative;width:calc(var(--W)*2);height:var(--H);transform:translateX(calc(var(--W)*-.5));transition:transform 1.1s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+#book.open .bk{transform:none}
+.bk-page,.bk-cover .face{position:absolute;top:0;width:var(--W);height:var(--H);background:#ffffff;box-shadow:0 30px 40px -28px rgba(40,40,40,.45),0 0 0 1px rgba(0,0,0,.04);padding:calc(var(--W)*.06);display:flex;flex-direction:column;font-size:calc(var(--W)*.032)}
+.bk-right{left:var(--W)}
+.bk-cover{position:absolute;left:var(--W);top:0;width:var(--W);height:var(--H);transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+#book.open .bk-cover{transform:rotateY(-180deg)}
+.bk-cover .face{left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cover-back{transform:rotateY(180deg)}
+.cover-front{background:#fafafa;align-items:stretch;text-align:center}
+.cv-title{font-family:var(--slab);font-weight:700;font-size:calc(var(--W)*.085);line-height:1;letter-spacing:.01em}
+.cv-bar{height:calc(var(--W)*.022);background:#1d1b19;margin:calc(var(--W)*.04) 0}
+.cv-art{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:0;overflow:hidden}
+.cv-art div{background-size:cover;background-position:center}
+.cv-info{display:flex;justify-content:space-between;font-size:calc(var(--W)*.03);color:#555555}
+.cv-name{font-family:var(--slab);font-weight:700;font-size:calc(var(--W)*.1);line-height:1;margin-top:calc(var(--W)*.03)}
+.pg-top{display:flex;justify-content:space-between;font-size:calc(var(--W)*.027);color:#777777;border-bottom:1px solid #1d1b19;padding-bottom:calc(var(--W)*.02);margin-bottom:calc(var(--W)*.05)}
+.cover-back .kick{font-size:calc(var(--W)*.026);letter-spacing:.18em;text-transform:uppercase;color:#777777;font-family:var(--slab)}
+.cover-back .intro{font-family:var(--slab);font-size:calc(var(--W)*.058);line-height:1.3;margin:calc(var(--W)*.025) 0 calc(var(--W)*.06)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--W)*.035);border-top:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;padding:calc(var(--W)*.04) 0;margin-bottom:calc(var(--W)*.05);line-height:1.45}
+.facts b{display:block;font-family:var(--slab);font-size:calc(var(--W)*.026);letter-spacing:.14em;text-transform:uppercase;color:#777777;font-weight:400;margin-bottom:2px}
+.cover-back .how{margin:calc(var(--W)*.02) 0 0;line-height:1.55}
+.pg-foot{margin-top:auto;font-size:calc(var(--W)*.024);color:#999999}
+.rooms{flex:1;display:flex;flex-direction:column}
+.room-row{flex:1;display:grid;grid-template-columns:calc(var(--W)*.16) 1fr;gap:calc(var(--W)*.03);border-bottom:1px solid #1d1b19;padding:calc(var(--W)*.03) 0;text-align:left;cursor:pointer;align-items:start;transition:background .2s}
+.room-row:hover{background:rgba(0,0,0,.03)}
+.room-row .n{font-family:var(--slab);font-weight:700;font-size:calc(var(--W)*.15);line-height:.9}
+.room-row .k{font-size:calc(var(--W)*.024);letter-spacing:.18em;color:#777777}
+.room-row .nm{font-family:var(--slab);font-weight:700;font-size:calc(var(--W)*.06);margin:2px 0}
+.room-row .q{font-family:var(--slab);font-size:calc(var(--W)*.034)}
+.room-row .s{color:#555555;margin-top:3px;line-height:1.4}
+.room-row .sw{display:flex;gap:3px;margin-top:calc(var(--W)*.02)}
+.room-row .sw span{width:calc(var(--W)*.05);height:calc(var(--W)*.05);background-size:cover;background-position:center}
+.room-row .go{font-size:calc(var(--W)*.026);color:#e2412f;margin-top:calc(var(--W)*.015);display:inline-block}
+.pg-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:calc(var(--W)*.04)}
+.bk-link{font-size:calc(var(--W)*.028);color:#777777;text-decoration:underline}
+.enter-now{font-family:var(--slab);font-size:calc(var(--W)*.042);letter-spacing:.08em;background:#1d1b19;color:#ffffff;padding:calc(var(--W)*.025) calc(var(--W)*.045);border-radius:2px;opacity:0;transform:translateY(6px);transition:opacity .5s 1s,transform .5s 1s,background .2s}
+#book.open .enter-now{opacity:1;transform:none}
+.enter-now:hover{background:#e2412f}
+.cover-front{cursor:pointer}
+.bk-hint{position:fixed;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);font-family:var(--slab);font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:#1c1c1c;padding:6px 0 10px;transition:opacity .4s}
+.bk-hint::after{content:"";position:absolute;left:0;right:.32em;bottom:0;height:2px;background:#e2412f;transform-origin:left;animation:pulse 2.4s ease-in-out infinite}
+#book.open .bk-hint{opacity:0;pointer-events:none}
+.bk-close{position:fixed;right:clamp(16px,3vw,36px);top:22px;font-size:11px;letter-spacing:.22em;font-weight:500;font-family:var(--slab)}
+.bk-close:hover{color:var(--red)}
+#book.intro-mode .bk-close{display:none}
+@media (max-width:760px){
+  #book{align-items:flex-start}
+  .bk-stage{perspective:none;padding:56px 14px 30px;width:100%}
+  .bk{--W:min(92vw,420px);width:var(--W);height:auto;transform:none!important;display:flex;flex-direction:column;gap:16px}
+  .bk-cover{position:relative;left:0;height:var(--H);transform:none!important;transition:none}
+  .bk-cover .face{transition:opacity .6s}
+  #book.open .cover-front{opacity:0;pointer-events:none}
+  .cover-back{transform:none;opacity:0}
+  #book.open .cover-back{opacity:1}
+  .bk-right{position:relative;left:0;order:2;height:auto;min-height:var(--H)}
+  .bk-page,.bk-cover .face{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="entry" aria-label="Welcome">
+<div class="estage" id="estage">
+  <section class="elobby" id="lobby">
+    <h2 class="hello">Welcome.</h2>
+    <div class="scene">
+      <div class="floor-shadow" id="fshadow"></div>
+      <div class="ticket3d" id="tk" role="button" tabindex="0" aria-label="Scan ticket to enter">
+        <div class="face front">
+          <div class="band"></div>
+          <div class="body">
+            <div class="info">
+              <div class="title">Museum Ticket</div>
+              General Access - All Visitors<br>
+              Rooms: Notice, Question, Accept<br>
+              Run: 100 days, Aug 25 – Dec 2, 2026
+              <div class="showing"><small>Now Showing</small><strong>The Art of Being Bothered</strong><em>100 Days of Finding Fixes</em></div>
+            </div>
+            <div class="qrbox"><div class="qr"><div id="qr" aria-hidden="true"></div><div class="laser"></div></div></div>
+          </div>
+          <div class="shade"></div>
+          <div class="stamp" aria-hidden="true">Admitted</div>
+        </div>
+      </div>
+    </div>
+    <button class="enter" id="enter">Click to enter</button>
+  </section>
+  <svg class="beam" id="beam" aria-hidden="true">
+    <defs>
+      <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ff2b2b" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#ff2b2b" stop-opacity=".1"/>
+      </linearGradient>
+      <filter id="beamBlur"><feGaussianBlur stdDeviation="2.5"/></filter>
+    </defs>
+    <polygon id="beamPoly" fill="url(#beamGrad)" filter="url(#beamBlur)"/>
+    <line id="edgeGlow" stroke="#ff3b30" stroke-width="5" stroke-linecap="round" filter="url(#beamBlur)"/>
+  </svg>
+  <div class="scanner" id="scanner" aria-hidden="true">
+    <img class="dev" alt="" src="assets/scanner.png">
+    <div class="screen" style="transform:matrix3d(0.358557,-0.185404,0,-0.000153,0.361250,0.264346,0,0.000134,0,0,1,0,70.22,83.71,0,1)">
+      <div class="scr-main">READY</div>
+      <div class="scr-sub">The Art of Being Bothered</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="book" aria-label="Exhibition brochure" role="dialog" aria-modal="true">
+  <div class="bk-stage">
+    <div class="bk" id="bk">
+      <div class="bk-page bk-right">
+        <div class="pg-top"><span></span><span>Three rooms, 100 works</span></div>
+        <div class="rooms" id="bkRooms"></div>
+        <div class="pg-bottom"><span></span><button class="enter-now" id="enterNow">Enter now →</button></div>
+      </div>
+      <div class="bk-cover">
+        <div class="face cover-front">
+          <div class="cv-title">THE ART OF<br>BEING BOTHERED</div>
+          <div class="cv-bar"></div>
+          <div class="cv-art" id="cvArt"></div>
+          <div class="cv-bar"></div>
+          <div class="cv-info"><span>100 Days of Finding Fixes</span><span>Aug 25 – Dec 2, 2026</span></div>
+          <div class="cv-name">VIVIAN MIN</div>
+        </div>
+        <div class="face cover-back">
+          <div class="pg-top"><span>Museum Information</span><span></span></div>
+          <div class="kick">About the exhibition</div>
+          <p class="intro">For 100 days, I photographed what bothered me, drew it, and looked for a fix. Some I solved. Some I learned to live with.</p>
+          <div class="facts">
+            <div><b>Artist</b>Vivian Min</div>
+            <div><b>Run</b>Aug 25 – Dec 2, 2026</div>
+            <div><b>Works</b>100 photographs<br>100 illustrations</div>
+          </div>
+          <div class="kick">How to visit</div>
+          <p class="how">Walk the curved wall. Point at a work to turn its light on. Click it to step closer, then “click for info” for the photo and story.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="bk-hint" id="bkHint">Click to flip</button>
+  <button class="bk-close" id="bkClose">CLOSE ✕</button>
+</section>
+
+<main id="museum" aria-label="The Art of Being Bothered, a virtual museum">
+  <div id="scene" tabindex="0" aria-label="Walk through the museum. Scroll or drag to walk. Left and right arrow keys choose an artwork, Enter looks closer or opens information, Escape returns to walking."><div id="world"></div></div>
+  <header class="top">
+    <span></span>
+    <nav class="tools">
+      <button id="openBook">BROCHURE</button>
+      <button data-open="index">GALLERY <span>01—100</span></button>
+      <button data-open="shop">SHOP <span>BOOK</span></button>
+    </nav>
+  </header>
+  <button id="walkReturn">← BACK TO THE WALK</button>
+  <div id="artControls">
+    <div class="cap"><b id="capDay"></b><span id="capTitle"></span></div>
+    <div class="row"><button id="infoOpen"><span class="info-mark">i</span><span>click for info</span></button></div>
+  </div>
+  <footer class="bottom">
+    <div class="hint" id="hint">Scroll or drag to walk<br>Point at a work to light it · click to look closer</div>
+    <div>
+      
+      <div class="counter">
+        <button id="prev" aria-label="Previous day">PREV</button>
+        <div class="now" id="now" aria-live="polite">DAY 01 / 100</div>
+        <button id="next" aria-label="Next day">NEXT</button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </footer>
+</main>
+<span id="hoverHint" aria-hidden="true">click to turn</span>
+
+<section id="info" role="dialog" aria-modal="true" aria-labelledby="iTitle"><button class="x" id="infoClose">BACK TO THE ARTWORK ✕</button><div id="infoBody"></div></section>
+
+<section class="sheet" id="index" role="dialog" aria-modal="true" aria-label="Gallery index">
+  <div class="bar"><span class="caps">Gallery · 01—100</span><button data-close>CLOSE ✕</button></div>
+  <div class="inner"><div class="legend" id="legend"></div><div class="grid" id="grid"></div></div>
+</section>
+<section class="sheet" id="brochure" role="dialog" aria-modal="true" aria-label="Exhibition brochure">
+  <div class="bar"><span class="caps">Brochure</span><button data-close>CLOSE ✕</button></div>
+  <div class="inner brochure" id="brochureBody"></div>
+</section>
+<section class="sheet" id="shop" role="dialog" aria-modal="true" aria-label="Museum shop">
+  <div class="bar"><span class="caps">Museum Shop</span><button data-close>CLOSE ✕</button></div>
+  <div class="inner shop"><div class="shopgrid">
+    <div class="display"><div class="spot"></div>
+      <div class="book3d" id="book3d" role="button" tabindex="0" aria-label="Open the book">
+        <div class="bf" style="background-image:url(assets/book/p-000.webp)"></div>
+        <div class="bb" style="background-image:url(assets/book/p-205.webp)"></div>
+        <div class="bs"><span>THE ART OF BEING BOTHERED · VIVIAN MIN</span></div>
+        <div class="bp"></div><div class="bt"></div>
+      </div>
+      <div class="plinth"></div><div class="tag">CLICK THE BOOK TO LOOK INSIDE</div>
+    </div>
+    <div class="prod">
+      <div class="kick">The exhibition book</div>
+      <h2>The Art of Being Bothered</h2>
+      <div class="sub">100 Days of Finding Fixes</div>
+      <p>All 100 days in the order they happened: the photograph, the drawing, and what each one asked of me.</p>
+      <p>The exhibition sorts the days into three rooms. The book keeps them in the order I lived them.</p>
+      <dl><dt>Author</dt><dd>Vivian Min</dd><dt>Days</dt><dd>Aug 25 – Dec 2, 2026</dd><dt>Format</dt><dd>5 × 8 in · 206 pages</dd><dt>Inside</dt><dd>100 photographs · 100 illustrations</dd></dl>
+      <button class="go" id="readBook">FLIP THROUGH THE BOOK →</button>
+      <div class="also"><button data-open="index">VIEW THE FULL GALLERY →</button><button data-close>BACK TO THE MUSEUM</button></div>
+    </div>
+  </div></div>
+</section>
+<section id="reader" role="dialog" aria-modal="true" aria-label="The book">
+  <div class="bar"><span class="caps">The Art of Being Bothered — The Book</span><button id="rClose">BACK TO THE SHOP ✕</button></div>
+  <div class="rstage" id="rstage"><div class="rbook" id="rbook">
+    <div class="pg L" id="pgL"></div><div class="pg R" id="pgR"></div>
+    <div class="leaf" id="leaf"><div class="pg front"></div><div class="pg back"></div><div class="shade"></div></div>
+  </div></div>
+  <div class="rhint" id="rhint">CLICK A PAGE OR USE ← → TO TURN</div>
+  <div class="rctl">
+    <button id="rPrev" aria-label="Previous page">← PREV</button>
+    <input type="range" id="rRange" min="0" max="104" value="0" aria-label="Jump through the book">
+    <div class="where" id="rWhere">COVER</div>
+    <button id="rNext" aria-label="Next page">NEXT →</button>
+  </div>
+</section>
+
+<script>
+(async function(){
+const DATA = await fetch('data.json').then(r=>r.json());
+const ACTS = DATA.acts; const byDay = DATA.days;
+const days = []; ACTS.forEach((act,k)=>{ act.idx=[]; act.days.forEach(n=>{ act.idx.push(days.length); days.push(Object.assign(byDay[n-1],{act:k})); }); });
+const N = days.length, seqOfDay = n => days.findIndex(d=>d.day===n);
+const pad = n => String(n).padStart(2,'0');
+const fmt = iso => new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const esc = s => (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const nArt=days.filter(d=>d.art).length, nText=days.filter(d=>d.title).length, nPhoto=days.filter(d=>d.photo).length;
+
+const body=document.body;
+
+/* ================= 3D WORLD =================
+   The corridor is a ring around the origin. A point at angle a (deg) and radius r sits at
+   (-r·sin a, -r·cos a). Walking moves along the ring; only the stretch near the visitor is shown,
+   so the corridor can run as long as it needs to. Three rooms follow one another:
+   NOTICE (blue) → QUESTION (sky blue) → ACCEPT (white). */
+const RO=1500, RI=900, RP=1080;            // outer wall, inner wall, walking path
+const ART_W=120, ART_H=ART_W*522/306, ART_Y=-14;
+const FLOOR_Y=250, CEIL_Y=-420, SEG=5;
+const STEP=10, D2R=Math.PI/180;
+const world=document.getElementById('world'), scene=document.getElementById('scene');
+
+// layout along the ring
+const LOBBY_A=4, artAngle=new Array(N), portals=[], intros=[];
+let cur=24;
+ACTS.forEach((act,k)=>{
+  portals.push(cur); intros.push(cur+27); let a=cur+45;
+  act.idx.forEach(i=>{ artAngle[i]=a; a+=STEP; });
+  cur=a-STEP+14;
+});
+const EPI_A=cur+14, EXIT_A=EPI_A+20, END=EXIT_A+22;
+const actAt=a=>{ let k=-1; portals.forEach((p,j)=>{ if(a>=p) k=j; }); return k; };
+const ROOMCLS=k=>k<0?'lobby':'r'+(k+1);
+
+const els=[];
+function place(el,a,r,{y=0,w,h,inward=true,rx=0,turn=0}={}){
+  el.style.width=w+'px'; el.style.height=h+'px'; el.style.left=(-w/2)+'px'; el.style.top=(-h/2)+'px';
+  el.style.transform=`rotateY(${a}deg) translateZ(${-r}px) translateY(${y}px)`+(inward?'':' rotateY(180deg)')+(turn?` rotateY(${turn}deg)`:'')+(rx?` rotateX(${rx}deg)`:'');
+  world.appendChild(el); els.push({el,a}); return el;
+}
+const mk=(cls,html='')=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;return e};
+const wallH=FLOOR_Y-CEIL_Y, wallY=(FLOOR_Y+CEIL_Y)/2;
+// each room fades a little toward the next: black → grey → white
+const ROOM_TONES={lobby:[[38,37,35],[38,37,35]], r1:[[20,19,18],[52,51,49]], r2:[[88,86,83],[140,137,133]], r3:[[184,181,175],[226,223,217]]};
+const roomEnd=k=>k<portals.length-1?portals[k+1]:END;
+function tone(a,mul=1){ const k=actAt(a), key=ROOMCLS(k), [c0,c1]=ROOM_TONES[key]; const t=k<0?0:Math.max(0,Math.min(1,(a-portals[k])/(roomEnd(k)-portals[k])));
+  return 'rgb('+c0.map((v,j)=>Math.round((v+(c1[j]-v)*t)*mul)).join(',')+')'; }
+// wall, floor and ceiling segments; segment edges also fall exactly on each doorway so colours change at the wall
+{ const cuts=new Set(); for(let a=-30;a<=END+10+SEG;a+=SEG) cuts.add(+a.toFixed(4)); portals.forEach(p=>cuts.add(p));
+  const pts=[...cuts].sort((x,y)=>x-y);
+  for(let n=0;n<pts.length-1;n++){
+    const a0=pts[n], a1=pts[n+1], da=a1-a0; if(da<.01) continue;
+    const m=(a0+a1)/2, rc=ROOMCLS(actAt(m)), arc=r=>2*Math.PI*r*da/360; 
+    const ov=4;
+    place(mk('wall '+rc),m,RO,{y:wallY,w:arc(RO)+ov,h:wallH}).style.background=tone(m);
+    place(mk('wall in '+rc),m,RI,{y:wallY,w:arc(RI)+ov,h:wallH,inward:false}).style.background=tone(m,.9);
+    place(mk('floor '+rc),m,(RO+RI)/2,{y:FLOOR_Y,w:arc(RO)+ov,h:RO-RI+6,rx:90}).style.background=tone(m,.42);
+    place(mk('ceil '+rc),m,(RO+RI)/2,{y:CEIL_Y,w:arc(RO)+ov,h:RO-RI+6,rx:-90}).style.background=tone(m,.78);
+  }
+}
+// doorways between rooms: a cross wall with an opening on the walking path
+const D_IN=960, D_OUT=1260, D_TOP=-190;
+const WALL_T=44; // thickness of the walls between rooms
+function crossWall(a,clsFront,clsBack,label){
+  const parts=[[RI-6,D_IN,CEIL_Y,FLOOR_Y],[D_OUT,RO+6,CEIL_Y,FLOOR_Y],[D_IN,D_OUT,CEIL_Y,D_TOP]];
+  const slab=(el,a,r,o,post)=>{ el.style.width=o.w+'px'; el.style.height=o.h+'px'; el.style.left=(-o.w/2)+'px'; el.style.top=(-o.h/2)+'px';
+    el.style.transform=`rotateY(${a}deg) translateZ(${-r}px) translateY(${o.y}px) ${post}`; world.appendChild(el); els.push({el,a}); return el; };
+  parts.forEach(([r0,r1,y0,y1],j)=>{
+    const w=r1-r0+2, h=y1-y0, r=(r0+r1)/2, y=(y0+y1)/2;
+    // two faces, one on each side of the wall
+    slab(mk('xwall '+clsBack,j===2&&label?`<div class="lintel">${label}</div>`:''),a,r,{w,h,y},`translateX(${WALL_T/2}px) rotateY(90deg)`).style.background=tone(a-.01,.92);
+    slab(mk('xwall '+clsFront),a,r,{w,h,y},`translateX(${-WALL_T/2}px) rotateY(-90deg)`).style.background=tone(a+.01,.92);
+  });
+  // the faces you see inside the doorway: both jambs and the underside of the lintel
+  const dh=FLOOR_Y-D_TOP, dy=(FLOOR_Y+D_TOP)/2, shade=(v)=>tone(a+.01,v);
+  slab(mk('xedge'),a,D_IN,{w:WALL_T,h:dh,y:dy},'rotateY(180deg)').style.background=shade(.78);
+  slab(mk('xedge'),a,D_OUT,{w:WALL_T,h:dh,y:dy},'').style.background=shade(.7);
+  slab(mk('xedge'),a,(D_IN+D_OUT)/2,{w:WALL_T,h:D_OUT-D_IN,y:D_TOP},'rotateX(-90deg)').style.background=shade(.6);
+}
+portals.forEach((p,k)=>crossWall(p,ROOMCLS(k),ROOMCLS(k-1),`ACT ${ACTS[k].no} — ${ACTS[k].name}`));
+place(mk('xwall r3'),END,(RO+RI)/2,{y:wallY,w:RO-RI+2,h:wallH,turn:90}).style.background=tone(END-.01);
+
+// wall texts: lobby, room introductions, epilogue
+place(mk('walltext lobby',`<div class="lhalo"></div><div class="kick">Now showing</div><h2>The Art of<br>Being Bothered</h2><p class="lead">100 Days of Finding Fixes</p><p class="small">Vivian Min · 100 days · Aug 25 – Dec 2, 2026<br>Three rooms: Notice, Question, Accept</p>`),LOBBY_A,RO-40,{y:-60,w:560,h:620});
+ACTS.forEach((act,k)=>{
+  place(mk('walltext '+ROOMCLS(k),`<div class="kick">Act ${act.no} · ${act.idx.length} works</div><h2>${act.name}</h2><p class="q">${esc(act.q)}</p><p class="lead">${esc(act.sub)}</p>${act.text.map(p=>`<p>${esc(p)}</p>`).join('')}`),intros[k],RO-16,{y:-30,w:380,h:470});
+});
+place(mk('walltext r3 epi',`<h2>${esc(DATA.epilogue.h)}</h2><p class="lead">${esc(DATA.epilogue.sub)}</p>`),EPI_A,RO-16,{y:-40,w:380,h:260});
+
+{ const sl=(n,step,cls)=>Array.from({length:n},(_,k)=>`<i class="${cls}" style="transform:translateZ(${-(k+1)*step}px)"></i>`).join('');
+  place(mk('exitdoor',`<div class="exitsign">${sl(4,1.75,'sdep')}<span>EXIT</span></div><div class="door">${sl(4,1,'fdep')}<div class="dpanel"><span>Thank you<br>for visiting</span><b>Exit through the shop →</b></div></div>`),EXIT_A,RO-6,{y:FLOOR_Y-215,w:190,h:430}); }
+const frontHTML=d=>d.art?`<img src="${d.art}" alt="Illustration for day ${d.day}" loading="lazy" draggable="false">`:`<div class="ph"><div class="n">${pad(d.day)}</div><div class="t">ILLUSTRATION IN PROGRESS</div></div>`;
+const DEPTH=[1,2,3,4].map(k=>`<i class="dep" style="transform:translateZ(${-k*2.2}px);filter:brightness(${1-k*.05})"></i>`).join('');
+const arts=days.map((d,i)=>{
+  const e=mk('art '+ROOMCLS(d.act),`<div class="halo"></div><div class="flip" style="height:${ART_H}px"><i class="wshadow"></i>${DEPTH}<div class="face front">${frontHTML(d)}</div></div>
+    <div class="lbl" style="top:${ART_H+14}px"><b>DAY ${pad(d.day)}</b><span>${d.title?esc(d.title):'Untitled, for now'}</span></div>`);
+  e.dataset.i=i; return place(e,artAngle[i],RO-1,{y:ART_Y+18,w:ART_W,h:ART_H+36});
+});
+
+/* ---------- camera ---------- */
+let P=900;
+const cam={x:0,z:0,dx:0,dz:-1};
+function walkPose(phi){ // stand on the path, look along the corridor, turned a little toward the art wall
+  const t={x:-Math.cos(phi*D2R),z:Math.sin(phi*D2R)}, o={x:-Math.sin(phi*D2R),z:-Math.cos(phi*D2R)}, g=GAZE*D2R;
+  let dx=t.x*Math.cos(g)+o.x*Math.sin(g), dz=t.z*Math.cos(g)+o.z*Math.sin(g);
+  return {x:-RP*Math.sin(phi*D2R), z:-RP*Math.cos(phi*D2R), dx, dz};
+}
+function focusPose(i){
+  const a=artAngle[i], hFrac=innerWidth<700?.46:.58;
+  const dist=Math.max(170,(ART_H+40)*P/(innerHeight*hFrac));
+  const r=RO-dist, lift=0; return {x:-r*Math.sin(a*D2R), z:-r*Math.cos(a*D2R), dx:-Math.sin(a*D2R), dz:-Math.cos(a*D2R)};
+}
+let camAngle=0;
+function render(){
+  const b=Math.atan2(cam.dx,-cam.dz);
+  world.style.transform=`translateZ(${P}px) rotateY(${b}rad) translate3d(${-cam.x}px,0,${-cam.z}px)`;
+  // cull: show what is near the visitor
+  camAngle=Math.atan2(-cam.x,-cam.z)/D2R; if(camAngle<-90) camAngle+=360;
+  // unwrap against current walk angle
+  let ca=camAngle; while(ca<phi-180) ca+=360; while(ca>phi+180) ca-=360;
+  const lo=ca-(body.classList.contains('focused')?40:24), hi=ca+(body.classList.contains('focused')?40:78);
+  for(const o of els){ const v=o.a>=lo&&o.a<=hi; if(o.v!==v){o.v=v;o.el.style.display=v?'':'none'} }
+  positionControls();
+}
+function setPerspective(){ P=Math.round(Math.min(1100,Math.max(420,Math.min(innerHeight*1.05,innerWidth*1.45)))); scene.style.perspective=P+'px'; }
+setPerspective();
+
+/* ---------- walking ---------- */
+let OFF=innerWidth<700?14:17, GAZE=innerWidth<700?44:24; // a stop sits this many degrees ahead of the visitor
+// stops: the lobby wall, each room introduction, every work, the epilogue
+const stops=[{type:'wall',a:LOBBY_A,label:'WELCOME',act:-1,hash:'lobby'}];
+ACTS.forEach((act,k)=>{ stops.push({type:'wall',a:intros[k],label:`ACT ${act.no} · ${act.name}`,act:k,hash:'act-'+act.key});
+  act.idx.forEach(i=>stops.push({type:'art',a:artAngle[i],i,act:k})); });
+stops.push({type:'wall',a:EPI_A,label:'EPILOGUE',act:2,hash:'epilogue'});
+stops.push({type:'wall',a:EXIT_A,label:'EXIT',act:2,hash:'exit'});
+const stopOfArt=i=>stops.findIndex(s=>s.type==='art'&&s.i===i);
+// offset at which a point on the outer wall sits straight ahead of the visitor's gaze
+function centerOff(){ let best=0,bd=1e9; for(let o=2;o<60;o+=.25){ const px=-RO*Math.sin(o*D2R), pz=-RO*Math.cos(o*D2R)+RP; const ang=Math.atan2(-pz,-px)/D2R; const d=Math.abs(ang-GAZE); if(d<bd){bd=d;best=o} } return best; }
+let OFF_W=centerOff();
+const phiAt=a=>a-OFF, phiFor=i=>phiAt(artAngle[i]), phiStop=s=>s.a-(s.type==='wall'?OFF_W:OFF);
+const PHI_MIN=LOBBY_A-OFF_W-6, PHI_MAX=EXIT_A-OFF_W+4;
+let phi=LOBBY_A-OFF_W, active=-1, mode='walk', anim=null, focusIdx=-1;
+function setPhi(v){ phi=Math.max(PHI_MIN,Math.min(PHI_MAX,v)); if(mode==='walk'&&!anim){Object.assign(cam,walkPose(phi));render()} updateActive(); }
+const hoverNone=matchMedia('(hover: none)').matches;
+function updateActive(){
+  let best=0,bd=1e9; stops.forEach((s,j)=>{const d=Math.abs(phiStop(s)-phi); if(d<bd){bd=d;best=j}});
+  if(best===active) return; active=best; const s=stops[best];
+  const act=s.act>=0?ACTS[s.act]:null;
+  document.getElementById('now').textContent = s.type==='art' ? `DAY ${pad(days[s.i].day)} · ${act.idx.indexOf(s.i)+1}/${act.idx.length}` : s.label;
+  document.getElementById('bar').style.width=((best+1)/stops.length*100)+'%';
+  body.dataset.room = s.act<0?'lobby':'r'+(s.act+1);
+  if(hoverNone&&mode==='walk') light(s.type==='art'?s.i:-1);
+  try{history.replaceState(null,'','#'+(s.type==='art'?'day-'+days[s.i].day:s.hash))}catch(e){}
+}
+let litIdx=-1;
+function light(i){ if(i===litIdx)return; if(litIdx>=0) arts[litIdx].classList.remove('lit'); litIdx=i; if(i>=0) arts[i].classList.add('lit'); }
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function animateTo(target,ms=1000,done){
+  const from={...cam}, t0=performance.now(); anim=true;
+  (function tick(t){ const k=Math.min(1,(t-t0)/ms), e=ease(k);
+    for(const key of ['x','z','dx','dz']) cam[key]=from[key]+(target[key]-from[key])*e;
+    const l=Math.hypot(cam.dx,cam.dz); cam.dx/=l; cam.dz/=l; render();
+    if(k<1) requestAnimationFrame(tick); else {anim=null; done&&done()} })(t0);
+}
+function walkToStop(j){ j=Math.max(0,Math.min(stops.length-1,j)); const target=phiStop(stops[j]);
+  const p0=phi, t0=performance.now(), ms=Math.min(1500,500+Math.abs(target-p0)*22); anim=true;
+  (function tick(t){const k=Math.min(1,(t-t0)/ms); phi=p0+(target-p0)*ease(k); Object.assign(cam,walkPose(phi)); render(); updateActive(); if(k<1)requestAnimationFrame(tick); else anim=null})(t0);
+}
+function walkTo(i){ i=Math.max(0,Math.min(N-1,i)); if(mode!=='walk'){ phi=phiFor(i); updateActive(); focusArt(i); return; } walkToStop(stopOfArt(i)); }
+function step(dir){ if(mode==='walk'){ if(dir>0&&active===stops.length-1){ openSheet('shop'); return; } walkToStop(active+dir); } else walkTo(focusIdx+dir); }
+
+/* input: wheel, drag, keys */
+scene.addEventListener('wheel',e=>{ e.preventDefault(); if(mode!=='walk')return; const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX; setPhi(phi+d*.035); clearTimeout(snapT); snapT=setTimeout(snap,260); },{passive:false});
+let drag=null, snapT;
+function snap(){ if(mode==='walk'&&!anim) walkToStop(active) }
+scene.addEventListener('pointerdown',e=>{ drag={x:e.clientX,p:phi,moved:false}; scene.setPointerCapture(e.pointerId); });
+scene.addEventListener('pointermove',e=>{
+  if(drag){ const dx=e.clientX-drag.x; if(Math.abs(dx)>5){drag.moved=true;scene.classList.add('dragging')} if(drag.moved&&mode==='walk') setPhi(drag.p-dx*.06); }
+  hoverAt(e);
+});
+scene.addEventListener('pointerup',e=>{
+  scene.classList.remove('dragging'); const d=drag; drag=null; if(!d)return;
+  if(d.moved){ if(mode==='walk') snap(); return; }
+  if(document.elementsFromPoint(e.clientX,e.clientY).some(n=>n.closest&&n.closest('.exitdoor'))){ openSheet('shop'); return; }
+  const hit=artAt(e.clientX,e.clientY);
+  if(hit<0){ return; }
+  if(mode==='walk'){ focusArt(hit); }
+  else if(hit===focusIdx){ flip(); }
+  else focusArt(hit);
+});
+function artAt(x,y){ const el=document.elementsFromPoint(x,y).find(n=>n.closest&&n.closest('.art')); return el?+el.closest('.art').dataset.i:-1; }
+const hh=document.getElementById('hoverHint');
+function hoverAt(e){ if(drag&&drag.moved){hh.style.opacity=0;return} const i=artAt(e.clientX,e.clientY);
+  if(!hoverNone) light(i>=0?i:(mode==='focus'?focusIdx:-1));
+  if(i<0){hh.style.opacity=0;return} hh.textContent= mode==='walk'||i!==focusIdx?'click to look closer':'click for info';
+  hh.style.left=(e.clientX+14)+'px'; hh.style.top=(e.clientY+14)+'px'; hh.style.opacity=1; }
+scene.addEventListener('pointerleave',()=>{hh.style.opacity=0; if(!hoverNone) light(mode==='focus'?focusIdx:-1);});
+scene.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){ step(1); e.preventDefault(); }
+  else if(e.key==='ArrowLeft'){ step(-1); e.preventDefault(); }
+  else if(e.key==='Enter'||e.key===' '){ if(mode==='walk'){ if(stops[active].type==='art') focusArt(stops[active].i); } else flip(); e.preventDefault(); }
+  else if(e.key==='i'||e.key==='I'){ if(mode==='focus') openInfo(); }
+});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+
+/* ---------- focus, flip, info ---------- */
+function setFlipLabel(){}
+function focusArt(i){
+  if(focusIdx>=0&&focusIdx!==i) arts[focusIdx].classList.remove('flipped');
+  arts.forEach(a=>a.classList.remove('cur')); arts[i].classList.add('cur');
+  focusIdx=i; mode='focus'; body.classList.add('focused');
+  phi=phiFor(i); updateActive(); light(i); if(infoEl.classList.contains('open')) fillInfo(i);
+  document.getElementById('capDay').textContent=`DAY ${pad(days[i].day)} · ${fmt(days[i].date).toUpperCase()}`; document.getElementById('capTitle').textContent=days[i].title||'Untitled, for now';
+  setFlipLabel(); animateTo(focusPose(i),1000);
+  document.getElementById('hint').innerHTML='Click for info to see the photograph and story<br>Esc to return to the walk';
+}
+function flip(){ openInfo(); }
+function returnToWalk(){
+  if(mode!=='focus')return; closeInfo(); const i=focusIdx; arts[i].classList.remove('flipped');
+  mode='walk'; body.classList.remove('focused'); focusIdx=-1; if(!hoverNone) light(-1);
+  document.getElementById('hint').innerHTML='Scroll or drag to walk<br>Point at a work to light it · click to look closer';
+  phi=phiFor(i); animateTo(walkPose(phi),900); scene.focus({preventScroll:true});
+}
+document.getElementById('walkReturn').onclick=returnToWalk;
+document.getElementById('infoOpen').onclick=()=>openInfo();
+function positionControls(){
+  if(mode!=='focus'||focusIdx<0)return; const r=arts[focusIdx].querySelector('.flip').getBoundingClientRect(); const c=document.getElementById('artControls');
+  c.style.left=(r.left+r.width/2)+'px'; c.style.top=Math.min(innerHeight-150,r.bottom+22)+'px';
+}
+const infoEl=document.getElementById('info');
+function fillInfo(i){
+  const d=days[i], pend='<p class="pending">Notes coming soon.</p>', sw=d.accent?`<span class="swatch" style="background:${d.accent}"></span>`:'';
+  document.getElementById('infoBody').innerHTML=`<div class="wrap">
+    <figure><img src="${d.photo}" alt="Photograph for day ${d.day}">
+      <figcaption>${d.art?`<img src="${d.art}" alt="">`:''}<span>${d.art?'The photograph behind the illustration':'Illustration in progress'}</span></figcaption></figure>
+    <div class="txt">
+      <div class="meta">${sw}DAY ${pad(d.day)} · ${fmt(d.date).toUpperCase()}</div>
+      <h3 id="iTitle">${d.title?esc(d.title):'Untitled, for now'}</h3>
+      ${d.narrative?`<p>${esc(d.narrative)}</p>`:(d.title?'':'<p class="pending">This day has a photograph. Its story and illustration are still being made.</p>')}
+      ${d.title?`<h4>Observation</h4>${d.observation?`<p>${esc(d.observation)}</p>`:pend}<h4>Fix</h4>${d.fix?`<p>${esc(d.fix)}</p>`:pend}`:''}
+      <div class="nav"><button data-step="-1">← PREV DAY</button><button data-step="1">NEXT DAY →</button></div>
+    </div></div>`;
+  document.querySelectorAll('#info [data-step]').forEach(b=>b.onclick=()=>{const j=Math.max(0,Math.min(N-1,focusIdx+ +b.dataset.step)); focusArt(j); fillInfo(j); infoEl.scrollTop=0;});
+}
+function openInfo(){ if(focusIdx<0)return; fillInfo(focusIdx); infoEl.classList.add('open'); document.getElementById('infoClose').focus(); }
+function closeInfo(){ infoEl.classList.remove('open'); }
+document.getElementById('infoClose').onclick=()=>{closeInfo();scene.focus({preventScroll:true})};
+
+/* ---------- gallery index ---------- */
+document.getElementById('legend').innerHTML=`<span>Three rooms, 100 days. Click any work to walk to it.</span>`;
+document.getElementById('grid').innerHTML=ACTS.map((act,k)=>`<div class="gh r${k+1}" style="grid-column:1/-1"><b>ACT ${act.no} — ${act.name}</b><span>${esc(act.q)} · ${act.idx.length} works</span></div>`+act.idx.map(i=>{const d=days[i];return `<button class="cell art" data-i="${i}" aria-label="Day ${d.day}${d.title?': '+esc(d.title):''}"><img src="${d.art||d.photo}" alt="" loading="lazy"><span class="no">${pad(d.day)}</span></button>`}).join('')).join('');
+document.getElementById('grid').onclick=e=>{const c=e.target.closest('.cell'); if(!c)return; closeSheets(); const i=+c.dataset.i;
+  if(mode==='focus'){ focusArt(i); return; } phi=phiFor(i); Object.assign(cam,walkPose(phi)); render(); updateActive(); setTimeout(()=>focusArt(i),80); };
+
+/* ---------- brochure ---------- */
+document.getElementById('brochureBody').innerHTML=`
+  <div class="caps" style="color:var(--muted)">Vivian Min · A 100-day exhibition</div>
+  <div class="cover">The Art of Being Bothered</div>
+  <div class="sub">100 Days of Finding Fixes</div>
+  <div class="stats"><div><b>${nPhoto}</b>days photographed</div><div><b>${nText}</b>stories written</div><div><b>${nArt}</b>illustrations drawn</div></div>
+  ${DATA.preface.map(s=>`<h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}
+  <h3>How to walk</h3>
+  <p>The walk moves through three rooms: Notice, Question and Accept. Scroll or drag to walk along the curved wall, and point at a work to turn its light on. Click it to step closer, then use “click for info” to see the photograph and read the story behind it.</p>${ACTS.map(a=>`<p><b>Act ${a.no} — ${a.name}.</b> ${esc(a.q)} ${esc(a.sub)} (${a.idx.length} works)</p>`).join('')}<p><b>${esc(DATA.epilogue.h)}</b> ${esc(DATA.epilogue.sub)}</p>
+  <button class="go" data-enter>ENTER THE EXHIBITION</button>`;
+
+/* ---------- museum shop + book ---------- */
+// pages: the InDesign PDF, one image per page. 0 = front cover (alone, right) … 205 = back cover (alone, left). Odd = left, even = right.
+const NPAGES=206, PAGES=Array.from({length:NPAGES},(_,i)=>({t:(i===0||i===NPAGES-1)?'cover':'pdf',src:`assets/book/p-${String(i).padStart(3,'0')}.webp`}));
+const LASTS=Math.floor(NPAGES/2);                 // spread index of the back cover
+function pageHTML(i){ const p=PAGES[i]; if(!p) return ''; return `<div class="pc"><img class="full" src="${p.src}" alt="Book page ${i}" draggable="false"></div>`; }
+// shrink a text page until it fits its frame
+function fitPage(el){ el.querySelectorAll('.fit').forEach(t=>{ let f=1; t.style.fontSize=''; const go=()=>{ while(t.scrollHeight>t.clientHeight+1&&f>.6){ f-=.04; t.style.fontSize=f+'em'; } }; go(); t.querySelectorAll('img').forEach(im=>{ if(!im.complete) im.addEventListener('load',go,{once:true}); }); }); }
+function setPage(el,i,side){ el.className='pg '+side+(PAGES[i]?'':' none')+(PAGES[i]&&PAGES[i].t==='cover'?' cover':''); el.innerHTML=pageHTML(i); el.dataset.i=i; if(PAGES[i]) fitPage(el); }
+const reader=document.getElementById('reader'), rbook=document.getElementById('rbook'), pgL=document.getElementById('pgL'), pgR=document.getElementById('pgR');
+const leaf=document.getElementById('leaf'), lf=leaf.querySelector('.front'), lb=leaf.querySelector('.back'), shade=leaf.querySelector('.shade');
+const rRange=document.getElementById('rRange'), rWhere=document.getElementById('rWhere'); rRange.max=LASTS;
+let spread=0, turning=false;
+function sizeBook(){ const sh=document.getElementById('rstage').clientHeight-30, sw=innerWidth-40; let ph=Math.min(sh,(sw/2)*1.6,900); reader.style.setProperty('--ph',ph+'px'); reader.style.setProperty('--pw',(ph/1.6)+'px'); [pgL,pgR].forEach(fitPage); }
+function whereText(s){ if(s===0) return 'COVER'; if(s===LASTS) return 'BACK COVER'; if(s===1) return 'CURATOR’S NOTE'; if(s===LASTS-1) return 'EXIT NOTE'; return `DAY ${pad(s-1)} / 100`; }
+function showSpread(s){ spread=s; setPage(pgL,2*s-1,'L'); setPage(pgR,2*s,'R');
+  rbook.classList.toggle('closedF',s===0); rbook.classList.toggle('closedB',s===LASTS);
+  rRange.value=s; rWhere.textContent=whereText(s); document.getElementById('rPrev').disabled=s===0; document.getElementById('rNext').disabled=s===LASTS;
+  [2*s+1,2*s+2,2*s+3,2*s+4,2*s-3,2*s-2].forEach(i=>{ const p=PAGES[i]; if(p) new Image().src=p.src; }); }
+function turn(dir,target){
+  if(turning) return; const to=target!=null?target:spread+dir; if(to<0||to>LASTS||to===spread) return;
+  if(target!=null&&Math.abs(to-spread)>1){ // jump: turn one leaf, land on the target
+    dir=to>spread?1:-1; }
+  turning=true; document.getElementById('rhint').style.opacity=0;
+  const from=spread;
+  if(dir>0){ setPage(lf,2*from,'front'); setPage(lb,2*to-1,'back'); setPage(pgR,2*to,'R'); }
+  else { setPage(lf,2*to,'front'); setPage(lb,2*from-1,'back'); setPage(pgL,2*to-1,'L'); }
+  lf.className=lf.className.replace(/\bR\b|\bL\b/g,''); lb.className=lb.className.replace(/\bR\b|\bL\b/g,'');
+  leaf.style.display='block'; const a0=dir>0?0:-180, a1=dir>0?-180:0, t0=performance.now(), D=760;
+  rbook.classList.toggle('closedF',to===0); rbook.classList.toggle('closedB',to===LASTS);
+  (function frame(now){ let k=Math.min(1,(now-t0)/D); const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; const a=a0+(a1-a0)*e;
+    leaf.style.transform=`rotateY(${a}deg)`; shade.style.opacity=(Math.sin(-a*D2R)*.18).toFixed(3); shade.style.transform=a<-90?'rotateY(180deg)':'';
+    if(k<1) requestAnimationFrame(frame); else { leaf.style.display='none'; showSpread(to); turning=false; } })(t0);
+}
+function openReader(s){ reader.classList.add('open'); sizeBook(); showSpread(s||0); document.getElementById('rhint').style.opacity=1; document.getElementById('rClose').focus(); }
+function closeReader(){ reader.classList.remove('open'); }
+document.getElementById('rClose').onclick=closeReader;
+document.getElementById('rPrev').onclick=()=>turn(-1);
+document.getElementById('rNext').onclick=()=>turn(1);
+rRange.oninput=()=>{ if(!turning) showSpread(+rRange.value); };
+pgR.addEventListener('click',()=>turn(1));
+pgL.addEventListener('click',()=>turn(-1));
+let rsw=null; reader.addEventListener('pointerdown',e=>{rsw=e.clientX}); reader.addEventListener('pointerup',e=>{ if(rsw!=null&&e.pointerType!=='mouse'){ const dx=e.clientX-rsw; if(Math.abs(dx)>50){ turn(dx<0?1:-1); } } rsw=null; });
+document.addEventListener('keydown',e=>{ if(!reader.classList.contains('open')) return; if(e.key==='ArrowRight'){turn(1);e.preventDefault();e.stopImmediatePropagation();} else if(e.key==='ArrowLeft'){turn(-1);e.preventDefault();e.stopImmediatePropagation();} },true);
+window.addEventListener('resize',()=>{ if(reader.classList.contains('open')) sizeBook(); });
+const b3=document.getElementById('book3d'); b3.onclick=()=>openReader(0); b3.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openReader(0); } };
+document.getElementById('readBook').onclick=()=>openReader(0);
+
+/* ---------- sheets ---------- */
+const sheets={index:document.getElementById('index'),brochure:document.getElementById('brochure'),shop:document.getElementById('shop')};
+function openSheet(n){ closeSheets(); sheets[n].classList.add('open'); sheets[n].scrollTop=0; sheets[n].querySelector('[data-close]').focus(); }
+function closeSheets(){ Object.values(sheets).forEach(s=>s.classList.remove('open')); }
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
+document.getElementById('openBook').onclick=()=>showBook(true);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{closeSheets();scene.focus({preventScroll:true})});
+document.querySelector('[data-enter]').onclick=()=>{closeSheets();enter()};
+document.addEventListener('keydown',e=>{ if(e.key!=='Escape')return;
+  if(reader.classList.contains('open')) closeReader();
+  else if(Object.values(sheets).some(s=>s.classList.contains('open'))) closeSheets();
+  else if(bookEl&&bookEl.classList.contains('show')) hideBook();
+  else if(infoEl.classList.contains('open')) closeInfo(); else returnToWalk(); });
+
+/* ---------- entry: ticket → scan → admitted → brochure (after vivianhmin.github.io) ---------- */
+const entry=document.getElementById('entry'), tk=document.getElementById('tk'), bookEl=document.getElementById('book');
+const estage=document.getElementById('estage'), lobbyEl=document.getElementById('lobby');
+let ES=1;
+function fitEntry(){
+  const vw=innerWidth, vh=innerHeight, portrait=vw<vh;
+  const W=portrait?1000:1920, H=portrait?Math.max(1500,1000*vh/vw):1080;
+  estage.style.setProperty('--w',W+'px'); estage.style.setProperty('--h',H+'px');
+  ES=Math.min(vw/W,vh/H); estage.style.setProperty('--s',ES);
+  estage.classList.toggle('portrait',portrait);
+  document.getElementById('beam').setAttribute('viewBox',`0 0 ${W} ${H}`);
+}
+fitEntry(); window.addEventListener('resize',fitEntry);
+// paper thickness
+for(let i=-2.5;i<=2.5;i+=.5){ const e=document.createElement('div'); e.className='edge'; e.style.transform=`translateZ(${i}px)`; tk.prepend(e); }
+// QR code: a real one if the library loads, a look-alike pattern otherwise
+(function(){
+  const box=document.getElementById('qr'), url='https://vivianhmin.github.io/art-of-being-bothered/';
+  let seed=11; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280, N=25;
+  let s=`<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges">`;
+  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#1b1b1b"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#ffffff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#1b1b1b"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){ if((x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9)) continue; if(rnd()>.52) s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#1b1b1b"/>`; }
+  box.innerHTML=s+finder(0,0)+finder(N-7,0)+finder(0,N-7)+'</svg>';
+  const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+  sc.onload=()=>{ try{ const q=qrcode(0,'M'); q.addData(url); q.make(); const n=q.getModuleCount(); let o=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges">`;
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++) if(q.isDark(y,x)) o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#1b1b1b"/>`; box.innerHTML=o+'</svg>'; }catch(e){} };
+  document.head.appendChild(sc);
+})();
+// keep the exhibition title on one line: shrink it only if this device's typeface is wider
+function fitTitle(){ const s=tk.querySelector('.showing strong'), box=tk.querySelector('.info'); s.style.fontSize=''; let f=40; while(s.scrollWidth>box.clientWidth&&f>24){ f-=1; s.style.fontSize=f+'px'; } }
+fitTitle(); document.fonts&&document.fonts.ready.then(fitTitle);
+// ticket motion: gentle tilt toward the pointer and a slow float (no flip)
+const fshadow=document.getElementById('fshadow');
+let tX=0,tY=0,rX=0,rY=0,locked=false; const et0=performance.now(), noHoverE=matchMedia('(hover: none)').matches;
+window.addEventListener('pointermove',e=>{ if(locked) return; const nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5; tY=nx*22; tX=-ny*12; });
+// scanner
+const scanner=document.getElementById('scanner'), beam=document.getElementById('beam');
+const beamPoly=document.getElementById('beamPoly'), beamGrad=document.getElementById('beamGrad'), edgeGlow=document.getElementById('edgeGlow');
+const qrEl=tk.querySelector('.qr');
+let scanMode='hidden', nX=3000, nY=400, rot=-20;
+function drawScanner(){
+  const sr=estage.getBoundingClientRect(), q=qrEl.getBoundingClientRect(), vk=sr.width/estage.offsetWidth||1;
+  const qL=(q.left-sr.left)/vk, qR=(q.right-sr.left)/vk, qT=(q.top-sr.top)/vk, qB=(q.bottom-sr.top)/vk;
+  const qcx=(qL+qR)/2, qcy=(qT+qB)/2;
+  const NX=94.66, NY=29.63, E1=[41.16,54.63], E2=[148.16,4.63], BASE=-115;
+  let tx,ty,k=.08; const port=estage.classList.contains('portrait');
+  if(scanMode==='aim'){ tx=port?qcx+30:qR+40; ty=port?qB+150:qB+115; k=.1; }
+  else { tx=qR+900; ty=qB+800; k=scanMode==='exit'?.05:1; }
+  nX+=(tx-nX)*k; nY+=(ty-nY)*k;
+  let a=Math.atan2(qcy-nY,qcx-nX)*180/Math.PI-BASE; a=Math.max(-25,Math.min(25,a)); rot+=(a-rot)*.12;
+  scanner.style.transform=`translate(${nX-NX}px, ${nY-NY}px) rotate(${rot}deg)`;
+  const r=rot*Math.PI/180, cs=Math.cos(r), sn=Math.sin(r);
+  const w=([x,y])=>[nX+(x-NX)*cs-(y-NY)*sn, nY+(x-NX)*sn+(y-NY)*cs];
+  const p1=w(E1), p2=w(E2);
+  beamPoly.setAttribute('points',`${p1} ${qL},${qB} ${qR},${qT} ${p2}`);
+  edgeGlow.setAttribute('x1',p1[0]); edgeGlow.setAttribute('y1',p1[1]); edgeGlow.setAttribute('x2',p2[0]); edgeGlow.setAttribute('y2',p2[1]);
+  beamGrad.setAttribute('x1',nX); beamGrad.setAttribute('y1',nY); beamGrad.setAttribute('x2',qcx); beamGrad.setAttribute('y2',qcy);
+}
+function entryFrame(now){
+  if(entry.classList.contains('gone')&&scanMode==='hidden') return;
+  const t=(now-et0)/1000;
+  if(noHoverE&&!locked){ tY=Math.sin(t*.6)*10; tX=Math.cos(t*.5)*4; }
+  rX+=(tX-rX)*.07; rY+=(tY-rY)*.07;
+  const float=locked?0:Math.sin(t*1.2)*7;
+  tk.style.transform=`translate3d(0,${float}px,0) rotateX(${rX+4}deg) rotateY(${rY}deg) rotateZ(${locked?0:-1.5}deg)`;
+  tk.style.setProperty('--sa',(115+rY*3)+'deg'); tk.style.setProperty('--sd',(.03+Math.abs(rX)/160).toFixed(3));
+  fshadow.style.transform=`translateX(-50%) scale(${1-float/140}, ${1-float/100})`;
+  if(scanMode!=='hidden') drawScanner();
+  requestAnimationFrame(entryFrame);
+}
+requestAnimationFrame(entryFrame);
+// sounds
+let AC=null;
+function audio(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){ AC=null; } return AC; }
+function sfxTone(freq,start,dur,vol,type='square'){ const ac=audio(); if(!ac) return; const t=ac.currentTime+start, o=ac.createOscillator(), g=ac.createGain();
+  o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur+.02); }
+function sfxNoise(start,dur,vol,f0,f1,q=.8){ const ac=audio(); if(!ac) return; const t=ac.currentTime+start, n=Math.floor(ac.sampleRate*dur), buf=ac.createBuffer(1,n,ac.sampleRate), d=buf.getChannelData(0);
+  for(let k=0;k<n;k++) d[k]=Math.random()*2-1; const src=ac.createBufferSource(), bp=ac.createBiquadFilter(), g=ac.createGain();
+  src.buffer=buf; bp.type='bandpass'; bp.Q.value=q; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+dur*.35); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  src.connect(bp).connect(g).connect(ac.destination); src.start(t); src.stop(t+dur); }
+const scanSound=()=>{ sfxTone(1200,0,.05,.025,'sine'); sfxNoise(0,.7,.015,3000,4500,6); };
+const beepSound=()=>{ sfxTone(2600,0,.14,.06); sfxTone(3200,.17,.16,.05); };
+const whooshSound=()=>sfxNoise(0,.75,.09,500,2400,.7);
+const scrMain=scanner.querySelector('.scr-main'), scrSub=scanner.querySelector('.scr-sub');
+function setScreen(main,sub='The Art of Being Bothered'){ scrMain.textContent=main; scrSub.textContent=sub; scrMain.style.fontSize=main.length>6?'44px':'64px'; }
+let scanning=false;
+function scan(){
+  if(scanning) return; scanning=true; locked=true; audio(); tX=0; tY=0;
+  scanMode='aim'; drawScanner(); setScreen('READY');
+  setTimeout(()=>{ scanner.classList.add('fire'); beam.classList.add('on'); tk.classList.add('scanning'); setScreen('SCANNING'); scanSound(); },450);
+  setTimeout(()=>{ beam.classList.remove('on'); scanner.classList.remove('fire'); tk.classList.remove('scanning'); tk.classList.add('scanned');
+    scanner.classList.add('ok'); setScreen('ADMITTED','1 Visitor · Welcome'); beepSound(); },1100);
+  setTimeout(()=>{ scanMode='exit'; lobbyEl.classList.add('leaving'); whooshSound(); },1650);
+  setTimeout(()=>{ showBook(false); },1950);
+  setTimeout(()=>{ entry.classList.add('gone'); },2300);
+  setTimeout(()=>{ scanMode='hidden'; scanner.style.transform='translate(4000px,0)'; },3000);
+}
+tk.addEventListener('click',scan);
+tk.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); scan(); } });
+document.getElementById('enter').onclick=scan;
+
+// brochure book
+document.getElementById('cvArt').innerHTML=[1,25,3,50,7,12,36,44,21,63,15,68,32,81,5,88,40,59,77,99].map(n=>`<div style="background-image:url(${byDay[n-1].art})"></div>`).join('');
+document.getElementById('bkRooms').innerHTML=ACTS.map((act,k)=>`<button class="room-row" data-act="${k}">
+  <div class="n">${k+1}</div>
+  <div><div class="k">ACT ${act.no} · ${act.idx.length} WORKS</div><div class="nm">${act.name}</div><div class="q">${esc(act.q)}</div><div class="s">${esc(act.sub)}</div>
+  <div class="sw">${act.idx.slice(0,6).map(i=>`<span style="background-image:url(${days[i].art})"></span>`).join('')}</div><span class="go">Start here →</span></div></button>`).join('');
+function showBook(openNow){ bookEl.classList.add('show'); bookEl.classList.toggle('open',!!openNow); }
+document.querySelector('.cover-front').addEventListener('click',()=>bookEl.classList.add('open'));
+document.getElementById('bkHint').addEventListener('click',()=>bookEl.classList.add('open'));
+function hideBook(){ bookEl.classList.remove('show','open'); scene.focus({preventScroll:true}); }
+function goStop(j){ hideBook(); if(mode==='focus') returnToWalk(); phi=phiStop(stops[j]); Object.assign(cam,walkPose(phi)); render(); updateActive(); }
+document.getElementById('enterNow').onclick=()=>goStop(startStop>=0?startStop:0);
+document.getElementById('bkClose').onclick=hideBook;
+document.getElementById('bkRooms').onclick=e=>{ const r=e.target.closest('.room-row'); if(!r)return; goStop(stops.findIndex(s=>s.hash==='act-'+ACTS[+r.dataset.act].key)); };
+function enter(){ entry.classList.add('gone'); }
+const startStop=(()=>{ const hh=(location.hash||'').slice(1); const m=hh.match(/^day-(\d+)$/); return -1; })();
+
+/* ---------- start ---------- */
+window.addEventListener('resize',()=>{ setPerspective(); OFF=innerWidth<700?14:17; GAZE=innerWidth<700?44:24; OFF_W=centerOff(); if(mode==='walk') phi=phiStop(stops[active]); if(mode==='focus') Object.assign(cam,focusPose(focusIdx)); else Object.assign(cam,walkPose(phi)); render(); });
+function fromHash(){ const h=(location.hash||'').slice(1); const m=h.match(/^day-(\d+)$/);
+  if(m){ const i=seqOfDay(+m[1]); return i>=0?stopOfArt(i):-1; } return stops.findIndex(s=>s.hash===h); }
+window.addEventListener('hashchange',()=>{const j=fromHash(); if(j>=0&&j!==active&&entry.classList.contains('gone')&&!bookEl.classList.contains('show')){ const s=stops[j]; if(mode==='focus'&&s.type==='art') focusArt(s.i); else {phi=phiStop(s);Object.assign(cam,walkPose(phi));render();updateActive();}}});
+// Always start at the ticket. A day in the address (#day-25) is where the walk begins after entering.
+const h=fromHash(); if(h>=0){ phi=phiStop(stops[h]); }
+Object.assign(cam,walkPose(phi)); render(); updateActive();
+window.__museum={focusArt,returnToWalk,openInfo,flip,walkTo,walkToStop,stops,days};
+})();
+</script>
+</body>
+</html>
