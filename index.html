@@ -179,8 +179,7 @@
 
   /* night: the hero turns into a night sky and the drawing into a constellation */
   :root[data-time="night"] .intro{--ink:#eef1ff;color:#eef1ff}
-  :root[data-time="night"] .face .lines{-webkit-mask-image:url(new/assets/face-lines-thick.png);mask-image:url(new/assets/face-lines-thick.png);
-    background:#eef1ff;filter:drop-shadow(0 0 5px rgba(170,195,255,.75)) drop-shadow(0 0 14px rgba(120,150,255,.35))}
+  :root[data-time="night"] .face .lines{background:#eef1ff;filter:drop-shadow(0 0 2px rgba(190,210,255,.9)) drop-shadow(0 0 8px rgba(120,150,255,.35))}
   :root[data-time="night"] .face .pupil{fill:#eef1ff}
   :root[data-time="night"] .face .glint{fill:#101a42}
   .face .nodes{display:none}
@@ -188,9 +187,14 @@
   .face .nodes path{fill:#fff3b8;filter:drop-shadow(0 0 3px #fff6d0) drop-shadow(0 0 8px rgba(255,230,150,.7));animation:twinkle var(--d,3s) ease-in-out var(--w,0s) infinite;--o:1}
   main{position:relative;z-index:1}
   .sky{overflow:hidden}
-  .sky .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;animation:twinkle var(--d,4s) ease-in-out var(--w,0s) infinite}
-  .sky .star.big{width:3px;height:3px;box-shadow:0 0 6px 1px rgba(255,255,255,.55)}
-  @keyframes twinkle{0%,100%{opacity:calc(var(--o,.8) * .25)}50%{opacity:var(--o,.8)}}
+  .sky .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 6px 1px rgba(255,255,255,.6);
+    animation:twinkle var(--d,4s) ease-in-out var(--w,0s) infinite}
+  .sky .star.big{width:4px;height:4px;box-shadow:0 0 10px 2px rgba(220,230,255,.8);animation-name:sparkle}
+  .sky .star.big::before,.sky .star.big::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#fff,transparent);
+    width:22px;height:1.5px;transform:translate(-50%,-50%)}
+  .sky .star.big::after{transform:translate(-50%,-50%) rotate(90deg)}
+  @keyframes twinkle{0%,100%{opacity:calc(var(--o,.8) * .2)}50%{opacity:var(--o,.8)}}
+  @keyframes sparkle{0%,100%{opacity:calc(var(--o,.9) * .3);transform:scale(.6) rotate(0deg)}50%{opacity:var(--o,.9);transform:scale(1.25) rotate(45deg)}}
   .sky .cloud{position:absolute;width:var(--w,220px);height:calc(var(--w,220px) * .34);opacity:var(--o,.7);animation:drift var(--d,120s) linear var(--s,0s) infinite;filter:blur(6px)}
   .sky .cloud::before,.sky .cloud::after,.sky .cloud i{content:"";position:absolute;border-radius:50%;background:var(--cloud,#fff)}
   .sky .cloud::before{left:0;right:0;bottom:0;height:56%;border-radius:999px}
@@ -386,10 +390,10 @@
   (function(){
     const sky = document.querySelector('.sky'), t = root.dataset.time, r = (a, b) => a + Math.random() * (b - a);
     if (t === 'night') {
-      for (let i = 0; i < 46; i++) {
+      for (let i = 0; i < 60; i++) {
         const st = document.createElement('span'), y = Math.pow(Math.random(), 1.6) * 62;
-        st.className = 'star' + (Math.random() < .12 ? ' big' : '');
-        st.style.cssText = `left:${r(1, 99)}%;top:${y}%;--o:${(.95 - y / 80).toFixed(2)};--d:${r(2.5, 6).toFixed(1)}s;--w:${r(0, 5).toFixed(1)}s`;
+        st.className = 'star' + (Math.random() < .28 ? ' big' : '');
+        st.style.cssText = `left:${r(1, 99)}%;top:${y}%;--o:${Math.max(.35, 1 - y / 90).toFixed(2)};--d:${r(2.5, 6).toFixed(1)}s;--w:${r(0, 5).toFixed(1)}s`;
         sky.appendChild(st);
       }
     } else if (t === 'morning') {
