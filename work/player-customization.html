@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panopto — Player Customization · Vivian Min</title>
-<meta name="description" content="How Vivian Min led a mobile player redesign for Panopto's largest APAC enterprise customer and helped retain $400K in annual revenue.">
+<meta name="description" content="How Vivian Min turned an enterprise customer’s escalation into evidence, prioritized two mobile player fixes under tight constraints, and kept a $400K renewal.">
 <link rel="icon" href="../new/assets/favicon.png" type="image/png">
 <script>
   try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -159,81 +159,94 @@
     .contact{margin-top:120px;padding:32px var(--pad) 20px}
   }
 
-  /* ---------- interactive players ---------- */
-  .demos{display:grid;gap:14px;margin-top:56px}
-  .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:background .45s ease}
-  .demo .stage{display:grid;place-items:center;padding:44px 24px;background:#4a8bff;transition:background .45s ease}
-  .demo[data-state="after"] .stage{background:#2f6fe4}
-  .demo .info{padding:34px 32px;display:flex;flex-direction:column}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;background:var(--bg);margin-bottom:28px}
-  .seg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
-  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  .info .tag{font-size:13px;color:var(--muted);letter-spacing:.04em}
-  .info h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 14px}
-  .info p{font-size:16px;line-height:1.5}
-  .info .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-  .info .chips span{font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px}
-  .info .try{margin-top:auto;padding-top:24px;font-size:13px;color:var(--muted)}
-  .demo [data-show]{display:none}
-  .demo[data-state="before"] [data-show="before"],.demo[data-state="after"] [data-show="after"]{display:revert}
-  .demo[data-state="after"] .menu button.toq{display:flex}
-
-  .phone{width:300px;max-width:100%;background:#0c0c0c;border-radius:46px;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);font-family:-apple-system,BlinkMacSystemFont,'Inter Tight',sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
-  .phone .scr{border-radius:37px;overflow:hidden;background:#fff}
-  .phone .sb{display:flex;justify-content:space-between;align-items:center;background:#000;padding:14px 24px 10px;font-size:14px;font-weight:600}
-  .phone .sb i{display:flex;gap:5px;align-items:center}
-  .phone .sb svg{height:11px;fill:#fff}
-  .vid{position:relative;aspect-ratio:16/9;background:#2b2b2b url(player-customization/frame.webp) 72% 0 / cover no-repeat;overflow:hidden}
-  .vid .frame{position:absolute;inset:0;background:inherit;transition:filter .5s ease}
-  .vid.slides{background:#9aa5b1}
-  .vid.slides .frame{background:#9aa5b1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:8% 8% 22%}
-  .vid.slides .frame span{background:#c2cbd5;border:1px solid #7d8894;display:grid;place-items:center}
-  .vid.slides .frame span::after{content:"";width:70%;height:36%;background:#f4f5f7;opacity:.9}
-  .vid.slides .frame span:nth-child(3n)::after{background:#efe6d6}
-  .ctl{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.72));z-index:2}
-  .bar{position:relative;height:14px;margin:0 4px;cursor:pointer;touch-action:none}
-  .bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:rgba(255,255,255,.35);border-radius:2px}
-  .bar .fill{position:absolute;left:0;top:6px;height:2px;background:#fff;border-radius:2px}
-  .bar .knob{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff}
-  .row{display:flex;align-items:center;gap:7px;font-size:10px;padding:0 3px}
-  .row b{font-weight:500;font-size:10.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .row b small{opacity:.7;font-size:8px}
-  .row .sp{flex:1}
-  .row button{background:none;border:0;color:#fff;padding:2px;display:grid;place-items:center;cursor:pointer;border-radius:4px}
-  .row button svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .row button.gear.on{background:rgba(255,255,255,.18)}
-  .row button.cc.off{opacity:.45}
-  .row .div{width:1px;height:11px;background:rgba(255,255,255,.4)}
-  .menu{position:absolute;right:8px;bottom:36px;width:56%;background:rgba(20,20,20,.94);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:3px 0;font-size:9.5px;z-index:3;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
-  .menu.open{opacity:1;transform:none;pointer-events:auto}
-  .menu button{display:flex;width:100%;align-items:center;gap:6px;background:none;border:0;color:#fff;font:inherit;padding:5px 9px;cursor:pointer;text-align:left}
-  .menu button:hover{background:rgba(255,255,255,.1)}
-  .menu button .v{margin-left:auto;opacity:.65}
-  .menu .hd{opacity:.9;border-bottom:1px solid rgba(255,255,255,.12)}
-  .menu .ck{margin-left:auto;visibility:hidden}
-  .menu .sel .ck{visibility:visible}
-  .menu .new{background:#2f6fe4;border-radius:2px;padding:0 3px;font-size:7.5px;margin-left:4px}
-  .spin{position:absolute;left:50%;top:42%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:rot .8s linear infinite;z-index:2;display:none}
-  .vid.buffering .spin{display:block}
-  .vid.buffering .frame{filter:brightness(.7)}
-  @keyframes rot{to{transform:rotate(360deg)}}
-  .qbadge{position:absolute;top:7px;right:8px;font-size:8.5px;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:3px;z-index:2}
-  .cap{position:absolute;left:0;right:0;z-index:1;text-align:center;transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-  .cap span{background:rgba(0,0,0,.78);color:#fff;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px 4px}
-  .demo[data-state="before"] .cap{top:0;font-size:16px;line-height:1.24;padding:0 6px}
-  .demo[data-state="after"] .cap{bottom:46px;font-size:8px;line-height:1.35;padding:0 14%}
-  .cap.hide{opacity:0}
-  .prev{position:absolute;bottom:34px;width:38%;aspect-ratio:16/9;margin-left:-19%;border:2px solid #2f6fe4;border-radius:3px;background:#2b2b2b url(player-customization/frame.webp) 0 30% / 170% auto no-repeat;z-index:3;opacity:0;transition:opacity .15s;pointer-events:none}
-  .prev em{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font-style:normal;font-size:8.5px;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:3px}
-  .demo[data-state="after"] .seeking .prev{opacity:1}
-  .sheet{color:#141414;padding:16px 18px 22px}
-  .sheet b{display:block;font-size:14px;font-weight:600}
-  .sheet small{display:block;color:#7a7f87;font-size:11px;margin-top:3px}
-  .sheet hr{border:0;border-top:1px solid #e6e8eb;margin:14px 0}
-  .sheet i{display:block;height:7px;border-radius:4px;background:#eef0f3;margin-top:8px}
-  .sheet i:nth-of-type(2){width:80%}
-  .sheet i:nth-of-type(3){width:60%}
-  @media (max-width:900px){ .demo{grid-template-columns:minmax(0,1fr)} .demo .info{padding:26px 22px} .demo .stage{padding:32px 16px} }
+  .fig.free img{aspect-ratio:auto}
+  .narrow{max-width:44em}
+  /* hero composition: desktop + phone */
+  .hero-comp{position:relative;padding:0 9% 7% 0}
+  .hero-comp .desk{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.12))}
+  .hero-comp .ph{position:absolute;right:0;bottom:0;width:24%;height:auto;filter:drop-shadow(0 24px 34px rgba(0,0,0,.25))}
+  /* TL;DR */
+  .tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(72px,12vh,120px)}
+  .tldr div{border-top:1px solid var(--ink);padding-top:14px}
+  .tldr b{display:block;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .tldr p{font-size:16px;line-height:1.45}
+  /* bars */
+  .bars{margin-top:56px;margin-left:80px;display:grid;gap:18px;max-width:760px}
+  .bar-row{display:grid;grid-template-columns:200px minmax(0,1fr) 52px;gap:16px;align-items:center;font-size:16px}
+  .bar-row .track{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar-row .track i{display:block;height:100%;width:0;background:var(--ink);border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .bars.in .track i{width:var(--v)}
+  .bar-row b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+  .bars small{color:var(--muted);font-size:14px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+  /* phones in a row */
+  .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .phones figure{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:28px 18px 18px;display:grid;justify-items:center;align-content:start;gap:16px;transition:background .45s ease}
+  .phones img{width:min(100%,240px);height:auto}
+  .phones figcaption{margin:0;text-align:left;justify-self:stretch}
+  .phones figcaption b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:2px}
+  /* decision table */
+  .decide{width:calc(100% - 80px);margin:56px 0 0 80px;border-collapse:collapse;font-size:16px}
+  .decide th{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 12px 0;border-bottom:1px solid var(--ink)}
+  .decide td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .decide td:nth-child(2){font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--ink)}
+  .pill.ship{background:var(--ink);color:var(--bg)}
+  .cons{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .cons li{background:var(--soft);border-radius:4px;padding:20px 20px 22px;font-size:15px;color:var(--muted);transition:background .45s ease}
+  .cons li b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:4px}
+  /* prototype */
+  .proto{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:background .45s ease}
+  .proto .stage{display:grid;place-items:center;padding:40px 24px;background:#3d78ec}
+  .screen{position:relative;width:300px;max-width:100%;aspect-ratio:405/864;user-select:none;-webkit-user-select:none}
+  .screen img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .22s ease;filter:drop-shadow(0 24px 34px rgba(0,0,0,.3))}
+  .screen img.on{opacity:1}
+  .hot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:8px;z-index:2}
+  .hot::after{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 2px #ffd400;opacity:0;animation:hint 1.8s ease-in-out infinite}
+  .proto.hinted .hot::after{animation:none;opacity:0}
+  @keyframes hint{0%,100%{opacity:0}50%{opacity:1}}
+  .hot[hidden]{display:none}
+  .toast{position:absolute;left:50%;top:15%;transform:translate(-50%,-6px);background:rgba(20,20,20,.9);color:#fff;font-size:12px;padding:6px 11px;border-radius:999px;opacity:0;transition:opacity .25s,transform .25s;z-index:3;white-space:nowrap;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .proto .info{padding:30px 30px;display:flex;flex-direction:column}
+  .tabs,.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;background:var(--bg)}
+  .tabs{margin-bottom:12px}
+  .seg{margin-bottom:26px}
+  .tabs button,.seg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 15px;border-radius:999px;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
+  .tabs button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .proto .tag{font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .proto h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 12px}
+  .proto p{font-size:16px;line-height:1.5}
+  .proto .try{margin-top:auto;padding-top:22px;font-size:14px;color:var(--muted)}
+  .proto .try::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd400;margin-right:8px;vertical-align:1px}
+  /* process */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px;counter-reset:s}
+  .steps li{border-top:1px solid var(--ink);padding-top:14px;font-size:15px;color:var(--muted)}
+  .steps li b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:4px}
+  .steps li::before{counter-increment:s;content:"0" counter(s);display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .big div{background:var(--soft);padding:26px 24px 28px;border-radius:4px;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(48px,5vw,84px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:16px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+  .lessons{list-style:none;margin:56px 0 0 80px;border-top:1px solid var(--line)}
+  .lessons li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .lessons li b{font-weight:500}
+  .lessons li span{color:var(--muted)}
+  @media (max-width:900px){
+    .tldr,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bars,.decide,.lessons{margin-left:0;width:100%}
+    .bar-row{grid-template-columns:120px minmax(0,1fr) 44px;font-size:14px}
+    .phones,.cons,.big,.stats{grid-template-columns:minmax(0,1fr)}
+    .phones img{width:min(70%,240px)}
+    .proto{grid-template-columns:minmax(0,1fr)}
+    .proto .info{padding:24px 20px}
+    .decide{font-size:14px}
+    .lessons li{grid-template-columns:minmax(0,1fr);gap:4px}
+  }
 </style>
 </head>
 <body>
@@ -253,35 +266,42 @@
   <header class="head">
     <p class="crumb rise"><a href="../#work">← Work</a></p>
     <h1 class="rise">Panopto — Player Customization</h1>
-    <p class="lede rise">Panopto turns recorded lectures and meetings into knowledge people can find and reuse. When its largest enterprise customer in Asia-Pacific was ready to walk away over a dated mobile player, I led a customer-specific redesign that modernized the player and kept the contract.</p>
-    <p class="outcome rise"><b>Outcome</b><span>Both fixes shipped to every Panopto customer, the contract was renewed, and $400K in annual revenue was retained.</span></p>
+    <p class="lede rise">Panopto’s video player was built for laptops. When our largest enterprise customer in Asia-Pacific started watching on their phones — and threatened not to renew — I led the work to find out what was really broken and fix the parts that mattered most.</p>
+    <p class="outcome rise"><b>Outcome</b><span>Two player improvements shipped to every Panopto customer within 13 weeks, the contract was renewed, and $400K in annual revenue was retained.</span></p>
     <dl class="meta" id="meta">
-      <div><dt>Role</dt><dd>Project Lead</dd></div>
+      <div><dt>Role</dt><dd>Project lead (Strategic Account Manager)</dd></div>
       <div><dt>Year</dt><dd>2023</dd></div>
       <div><dt>Timeline</dt><dd>13 weeks</dd></div>
-      <div><dt>Team</dt><dd>Product, Design &amp; Engineering</dd></div>
+      <div><dt>Team</dt><dd>Customer, Product &amp; Engineering in Korea and the US</dd></div>
     </dl>
   </header>
 
-  <figure class="fig rise"><img src="player-customization/hero.webp" alt="Redesigned Panopto mobile player showing a video quality menu with High, Medium, Low and Automatic" width="1433" height="806"></figure>
+  <div class="hero-comp rise">
+    <img class="desk" src="player-customization/fig/desktop.webp" alt="Panopto player on a desktop browser: a lecture with captions and the settings menu open" width="1540" height="1000">
+    <img class="ph" src="player-customization/fig/q-after-quality.webp" alt="Redesigned mobile player with a new Quality menu: High, Medium, Low, Automatic" width="405" height="864">
+  </div>
+
+  <div class="tldr rise">
+    <div><b>Problem</b><p>The player worked on desktop but fell short on phones, and a key customer was ready to leave over it.</p></div>
+    <div><b>My role</b><p>Sat between the customer and Product, owned the research, the case for change and the delivery plan.</p></div>
+    <div><b>What I did</b><p>Turned one escalation into evidence, prioritized 2 of 3 fixes within tight capacity, and kept everyone aligned.</p></div>
+    <div><b>Result</b><p>Both fixes shipped globally, the renewal was secured, and $400K in revenue was retained.</p></div>
+  </div>
 
   <!-- 01 -->
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">01</span>
-      <h2>A product that worked, but not for everyone</h2>
+      <h2>A player built for the default screen</h2>
       <div class="txt">
-        <p>Panopto's player was designed around desktop viewing in its largest markets, and there it did its job well. SK Group — Panopto's largest enterprise customer in Asia-Pacific — increasingly watched on phones, where the same player fell short.</p>
-        <p>The same lecture that read clearly on a laptop became hard to follow on a phone: captions covered the slides, and there was no control over how much data a video used.</p>
+        <p>Panopto turns recorded lectures and meetings into something people can search and rewatch. Its player was designed around desktop viewing in its biggest markets — and there, it worked.</p>
+        <p>Our largest enterprise customer in Asia-Pacific watched differently: on phones. The same recording that read clearly on a laptop became hard to use on a small screen, and the customer escalated in writing. If the issues weren’t addressed before their renewal evaluation, they wouldn’t renew.</p>
       </div>
     </div>
-    <div class="shots">
-      <div class="pair">
-        <figure class="fig rise"><img src="player-customization/context.webp" alt="Panopto product overview: Capture knowledge, unlock potential" width="1433" height="806" loading="lazy"></figure>
-        <figure class="fig rise"><img src="player-customization/worked.webp" alt="A product that worked, but not for everyone" width="1433" height="806" loading="lazy"></figure>
-      </div>
-      <figure class="rise"><div class="fig"><img src="player-customization/compare.webp" alt="The same lecture on a laptop, readable, and on a phone, where oversized captions cover the video" width="1433" height="806" loading="lazy"></div>
-        <figcaption>Same recording, two screens: fine on desktop, captions take over on mobile.</figcaption></figure>
+    <div class="stats rise">
+      <div class="stat"><b>4</b><span>months until the renewal evaluation</span></div>
+      <div class="stat"><b>~9%</b><span>of Panopto’s Asia-Pacific revenue at risk</span></div>
+      <div class="stat"><b>1</b><span>customer, writing on behalf of thousands of viewers</span></div>
     </div>
   </section>
 
@@ -289,13 +309,22 @@
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">02</span>
-      <h2>A renewal on the line</h2>
+      <h2>One email doesn’t move a roadmap</h2>
       <div class="txt">
-        <p>The customer escalated in writing: fix the mobile playback issues before the renewal evaluation, or the contract ends. That left four months, with about 9% of Panopto's Asia-Pacific revenue at risk.</p>
+        <p>Product priorities were set at headquarters for much larger markets. A single angry email from Korea would be read as one customer’s opinion — so before asking for anything, I needed to know whether this was a real pattern, and which part of it mattered most.</p>
+        <p>I logged every player issue the customer had raised and ranked them by how often they came up. Then I surveyed the people who actually used and ran the platform, from executives to everyday viewers.</p>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig rise"><img src="player-customization/escalation.webp" alt="The customer's escalation email, with the timeline of 4 months and 9% of APAC revenue at risk" width="1433" height="806" loading="lazy"></figure>
+    <div class="stats rise">
+      <div class="stat"><b>15</b><span>player issues logged and ranked by escalation frequency</span></div>
+      <div class="stat"><b>62</b><span>people surveyed — 3 executives, 9 platform managers, 50 end users</span></div>
+      <div class="stat"><b>68%</b><span>response rate</span></div>
+    </div>
+    <div class="bars rise" id="bars">
+      <small>Which fix would help you most?</small>
+      <div class="bar-row"><span>Manual video quality</span><span class="track"><i style="--v:46%"></i></span><b>46%</b></div>
+      <div class="bar-row"><span>Responsive subtitles</span><span class="track"><i style="--v:33%"></i></span><b>33%</b></div>
+      <div class="bar-row"><span>Thumbnail previews</span><span class="track"><i style="--v:17%"></i></span><b>17%</b></div>
     </div>
   </section>
 
@@ -303,18 +332,15 @@
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">03</span>
-      <h2>My role, between client and product</h2>
+      <h2>Three problems, seen on a phone</h2>
       <div class="txt">
-        <p>The client brought user needs, business urgency and feedback. Product brought feasibility, resources and a global roadmap. I sat in the middle and led the work end to end.</p>
-        <ul>
-          <li><b>Design</b> — framed the problems and shaped the solutions</li>
-          <li><b>Coordinate</b> — aligned teams in Korea and at headquarters across time zones</li>
-          <li><b>Advocate</b> — carried the customer's voice into product decisions</li>
-        </ul>
+        <p>The research narrowed fifteen complaints down to three moments where the mobile player let people down.</p>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig rise"><img src="player-customization/role.webp" alt="Diagram: Client (user needs, business urgency, feedback), Product (feasibility, resources, roadmap), and My Role in between (design, coordinate, advocate)" width="1433" height="806" loading="lazy"></figure>
+    <div class="phones">
+      <figure class="rise"><img src="player-customization/fig/q-before-settings.webp" alt="Mobile player settings menu with only Captions and Speed" width="405" height="864" loading="lazy"><figcaption><b>No quality control</b>Settings offered captions and speed, but no way to lower quality — so videos buffered and used more data.</figcaption></figure>
+      <figure class="rise"><img src="player-customization/fig/c-before.webp" alt="Oversized captions covering most of the video on a phone" width="405" height="864" loading="lazy"><figcaption><b>Captions that cover the content</b>Subtitles kept their desktop size and buried the slides people were trying to read.</figcaption></figure>
+      <figure class="rise"><img src="player-customization/fig/s-before.webp" alt="Scrubbing a 25-minute lecture with no preview" width="405" height="864" loading="lazy"><figcaption><b>Searching blind</b>In a 25-minute lecture, finding one moment meant jumping, checking and jumping again.</figcaption></figure>
     </div>
   </section>
 
@@ -322,148 +348,66 @@
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">04</span>
-      <h2>Turning a complaint into evidence</h2>
+      <h2>Deciding what not to build</h2>
       <div class="txt">
-        <p>A single angry email doesn't move a global roadmap, so I turned it into data. I logged every player issue by how often it was escalated, then surveyed the people who used and managed the platform.</p>
-        <p>Three problems stood out: video quality, subtitle sizing and seeking within long recordings.</p>
+        <p>Fixing all three wasn’t realistic. The request competed with priorities set far from Korea, so the plan had to fit inside them rather than fight them.</p>
+        <p>I used the survey to rank by demand and paired it with what Product could actually deliver this cycle. Two fixes covered almost 80% of what users asked for; the third went on the roadmap instead of being promised and missed.</p>
       </div>
     </div>
-    <div class="stats rise">
-      <div class="stat"><b>15</b><span>player issues logged and ranked by escalation frequency</span></div>
-      <div class="stat"><b>62</b><span>people surveyed: 3 executives, 9 platform managers, 50 end users</span></div>
-      <div class="stat"><b>68%</b><span>survey response rate</span></div>
-    </div>
-    <div class="shots">
-      <figure class="fig rise"><img src="player-customization/issues-log.webp" alt="Issue log of 15 player problems and an escalation frequency chart, with video quality, subtitle sizing and smart seek at the top" width="1433" height="806" loading="lazy"></figure>
-      <figure class="fig rise"><img src="player-customization/survey.webp" alt="Survey results: manual video quality 46%, responsive subtitles 33%, smart seek previews 17%" width="1433" height="806" loading="lazy"></figure>
-    </div>
+    <ul class="cons rise">
+      <li><b>Global roadmap</b>Larger markets came first.</li>
+      <li><b>A competing launch</b>Another product took priority that quarter.</li>
+      <li><b>Less capacity</b>Product and Engineering had 20% fewer people.</li>
+    </ul>
+    <table class="decide rise">
+      <thead><tr><th>Issue</th><th>Demand</th><th>Decision</th></tr></thead>
+      <tbody>
+        <tr><td>Manual video quality</td><td>46%</td><td><span class="pill ship">Ship</span></td></tr>
+        <tr><td>Responsive subtitles</td><td>33%</td><td><span class="pill ship">Ship</span></td></tr>
+        <tr><td>Thumbnail previews (Smart Seek)</td><td>17%</td><td><span class="pill">Defer</span> &nbsp;<span style="color:var(--muted)">logged as a roadmap candidate</span></td></tr>
+      </tbody>
+    </table>
   </section>
 
   <!-- 05 -->
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">05</span>
-      <h2>Three issues on mobile — try them</h2>
+      <h2>Small changes, in the places people already look</h2>
       <div class="txt">
-        <ul>
-          <li><b>No video quality selection</b> — more data, slow loading, less viewing</li>
-          <li><b>Oversized subtitles</b> — captions covered the content and were hard to read</li>
-          <li><b>No thumbnail preview</b> — finding a moment meant trial and error</li>
-        </ul>
+        <p>Both fixes lived inside the existing player instead of adding new screens. Quality became a third row in the settings menu people already used, defaulting to <i>Automatic</i> so nothing changed unless a viewer chose to. Captions now scale with the player, so a phone gets the same proportions as a laptop.</p>
+        <p>Try the Figma prototypes below — switch between <b>Before</b> and <b>After</b>, and tap the highlighted controls.</p>
       </div>
     </div>
-    <div class="demos">
-      <div class="demo rise" data-kind="quality" data-state="before">
-        <div class="stage"><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2.5" width="3" height="8.5"/><rect x="15" y="0" width="3" height="11"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></i></div>
-          <div class="vid "><div class="frame"></div><div class="spin"></div><span class="qbadge" data-show="after">Auto · 720p</span>
-            <div class="menu" role="menu">
-              <div class="pg main">
-                <button><span>Captions</span><span class="v">English ›</span></button>
-                <button><span>Speed</span><span class="v">1x ›</span></button>
-                <button class="toq" data-show="after"><span>Quality<span class="new">NEW</span></span><span class="v qv">Automatic ›</span></button>
-              </div>
-              <div class="pg q" hidden>
-                <button class="hd back"><span>‹ Quality</span></button>
-                <button data-q="High" data-r="1080p"><span>High</span><span class="ck">✓</span></button>
-                <button data-q="Medium" data-r="720p"><span>Medium</span><span class="ck">✓</span></button>
-                <button data-q="Low" data-r="360p"><span>Low</span><span class="ck">✓</span></button>
-                <button data-q="Automatic" data-r="720p" class="sel"><span>Automatic</span><span class="ck">✓</span></button>
-              </div>
-            </div>
-            <div class="ctl">
-              <div class="bar" data-dur="22:32"><div class="fill"></div><div class="knob"></div><div class="prev"><em>0:00</em></div></div>
-              <div class="row"><button class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="#fff" stroke="none"/></svg></button><button aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></button><button aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/></svg></button><button aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button><b class="t" data-start="0:00">0:00 <small>/ 22:32</small></b><span class="sp"></span><button aria-label="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><span class="div"></span><button class="cc" aria-label="Captions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/></svg></button><button class="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
-            </div>
-          </div>
-          <div class="sheet"><b>Lecture Recording – Week 3</b><small>Oct 26, 2026 · 22:32</small><hr><i></i><i></i><i></i></div>
-        </div></div></div>
-        <div class="info">
-          <div class="seg" role="group" aria-label="Compare versions"><button aria-pressed="true" data-set="before">Before</button><button aria-pressed="false" data-set="after">After</button></div>
-          <div data-show="before"><span class="tag">Issue 1</span><h3>No video quality selection</h3><p>Video always streamed at one quality, so on a phone it buffered, used more data and got watched less.</p><div class="chips"><span>More data</span><span>Slow loading</span><span>Less viewing</span></div><p class="try">Try it: press play, then open settings ⚙︎ — there's nothing to change.</p></div>
-          <div data-show="after"><span class="tag">Solution 1 · Shipped</span><h3>Manual video quality</h3><p>A new Quality option — High, Medium, Low or Automatic — lets viewers trade sharpness for data and speed, which mattered with Korea's mobile data costs.</p><p class="try">Try it: open settings ⚙︎ → Quality and pick Low or High.</p></div>
+    <div class="proto rise" id="proto">
+      <div class="stage"><div class="screen" id="screen"></div></div>
+      <div class="info">
+        <div class="tabs" role="tablist" aria-label="Prototype">
+          <button role="tab" aria-selected="true" data-tab="quality">Quality</button>
+          <button role="tab" aria-selected="false" data-tab="captions">Captions</button>
+          <button role="tab" aria-selected="false" data-tab="seek">Smart Seek</button>
         </div>
-      </div>
-      <div class="demo rise" data-kind="captions" data-state="before">
-        <div class="stage"><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2.5" width="3" height="8.5"/><rect x="15" y="0" width="3" height="11"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></i></div>
-          <div class="vid slides"><div class="frame"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="cap"><span>Hello, everyone. This is a test to check whether the subtitle size adjusts properly to the size of the video player.</span></div>
-            <div class="ctl">
-              <div class="bar" data-dur="1:30:41"><div class="fill"></div><div class="knob"></div><div class="prev"><em>0:00</em></div></div>
-              <div class="row"><button class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="#fff" stroke="none"/></svg></button><button aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></button><button aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/></svg></button><button aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button><b class="t" data-start="0:24">0:00 <small>/ 1:30:41</small></b><span class="sp"></span><button aria-label="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><span class="div"></span><button class="cc" aria-label="Captions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/></svg></button><button class="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
-            </div>
-          </div>
-          <div class="sheet"><b>Lecture Recording – Week 3</b><small>Oct 26, 2026 · 1:30:41</small><hr><i></i><i></i><i></i></div>
-        </div></div></div>
-        <div class="info">
-          <div class="seg" role="group" aria-label="Compare versions"><button aria-pressed="true" data-set="before">Before</button><button aria-pressed="false" data-set="after">After</button></div>
-          <div data-show="before"><span class="tag">Issue 2</span><h3>Oversized subtitles</h3><p>Captions kept their desktop size on a small screen, covering the slides people were trying to read.</p><div class="chips"><span>Obstructed content</span><span>Poor readability</span></div><p class="try">Try it: toggle captions with CC to see what they hide.</p></div>
-          <div data-show="after"><span class="tag">Solution 2 · Shipped</span><h3>Responsive subtitles</h3><p>Caption size now scales with the player, so mobile matches the desktop experience and the content stays visible.</p><p class="try">Switch back and forth to compare.</p></div>
-        </div>
-      </div>
-      <div class="demo rise" data-kind="seek" data-state="before">
-        <div class="stage"><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2.5" width="3" height="8.5"/><rect x="15" y="0" width="3" height="11"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></i></div>
-          <div class="vid "><div class="frame"></div>
-            <div class="ctl">
-              <div class="bar" data-dur="25:00"><div class="fill"></div><div class="knob"></div><div class="prev"><em>0:00</em></div></div>
-              <div class="row"><button class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="#fff" stroke="none"/></svg></button><button aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></button><button aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/></svg></button><button aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button><b class="t" data-start="12:00">0:00 <small>/ 25:00</small></b><span class="sp"></span><button aria-label="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><span class="div"></span><button class="cc" aria-label="Captions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/></svg></button><button class="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
-            </div>
-          </div>
-          <div class="sheet"><b>Lecture Recording – Week 3</b><small>Oct 26, 2026 · 25:00</small><hr><i></i><i></i><i></i></div>
-        </div></div></div>
-        <div class="info">
-          <div class="seg" role="group" aria-label="Compare versions"><button aria-pressed="true" data-set="before">Before</button><button aria-pressed="false" data-set="after">Concept</button></div>
-          <div data-show="before"><span class="tag">Issue 3</span><h3>No thumbnail preview</h3><p>In a 25-minute lecture, the only way to find a moment was to jump and check, again and again.</p><div class="chips"><span>Hard to navigate</span><span>Trial and error</span><span>Wasted time</span></div><p class="try">Try it: drag the progress bar.</p></div>
-          <div data-show="after"><span class="tag">Smart Seek · Deferred</span><h3>Thumbnail previews</h3><p>A preview frame follows your finger along the bar. It didn't fit this release's capacity, so it was logged as a roadmap candidate.</p><p class="try">Try it: drag the progress bar.</p></div>
-        </div>
+        <div class="seg" role="group" aria-label="Version"><button aria-pressed="false" data-v="before">Before</button><button aria-pressed="true" data-v="after">After</button></div>
+        <div id="copy"></div>
       </div>
     </div>
-    <p class="rise" style="color:var(--muted);font-size:14px;margin-top:10px">Interactive recreations of the Figma prototypes. Switch each one between before and after.</p>
   </section>
 
   <!-- 06 -->
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">06</span>
-      <h2>Working with constraints</h2>
+      <h2>Keeping two time zones moving together</h2>
       <div class="txt">
-        <p>Fixing all three wasn't possible. The request competed with priorities set far from Korea, so the plan had to fit inside them.</p>
+        <p>The hardest part wasn’t the design; it was keeping a customer in Seoul and a product team in the US moving at the same speed. I ran thirteen weekly alignment meetings, brought in the APAC VP and the Chief Product Officer as sponsors, and gave the customer a checkpoint at every stage so they could see progress before the renewal decision.</p>
       </div>
     </div>
-    <ol class="list rise">
-      <li><span class="n">01</span><span>Global roadmap</span><span class="d">Larger markets came first</span></li>
-      <li><span class="n">02</span><span>Competing launch</span><span class="d">Another product took priority</span></li>
-      <li><span class="n">03</span><span>Limited capacity</span><span class="d">20% fewer Product &amp; Engineering staff</span></li>
+    <ol class="steps rise">
+      <li><b>Understand</b>Issue log and survey</li>
+      <li><b>Prioritize</b>Demand vs. capacity</li>
+      <li><b>Align</b>Weekly meetings, executive sponsors</li>
+      <li><b>Deliver</b>Two fixes before the budget deadline</li>
     </ol>
-  </section>
-
-  <!-- 07 -->
-  <section class="sec">
-    <div class="sec-h rise">
-      <span class="no">07</span>
-      <h2>Two shipped, one deferred</h2>
-      <div class="txt">
-        <p>Using the survey ranking, we prioritized the two changes with the most impact for the effort.</p>
-        <ul>
-          <li><b>Manual video quality</b> — High, Medium, Low or Automatic, so viewers could manage data costs and loading</li>
-          <li><b>Responsive subtitles</b> — caption size scales with the player, matching the desktop experience</li>
-          <li><b>Smart Seek previews</b> — deferred for capacity and logged as a roadmap candidate</li>
-        </ul>
-      </div>
-    </div>
-    <p class="rise" style="margin-left:calc(56px + 24px);color:var(--muted);font-size:15px;margin-top:28px">Try each one in the players above — switch them to <b style="color:var(--ink);font-weight:500">After</b>.</p>
-  </section>
-
-  <!-- 08 -->
-  <section class="sec">
-    <div class="sec-h rise">
-      <span class="no">08</span>
-      <h2>Keeping everyone aligned</h2>
-      <div class="txt">
-        <p>The work moved through four stages — understand, prioritize, align, deliver — with checkpoints for the customer at each one. Thirteen weekly alignment meetings kept Korea and headquarters in step, with executive sponsorship from the APAC VP and the Chief Product Officer.</p>
-      </div>
-    </div>
-    <div class="shots">
-      <figure class="fig rise"><img src="player-customization/timeline.webp" alt="Project timeline: Understand, Prioritize, Align, Deliver, with checkpoints from weeks 1–2 to week 13" width="1433" height="806" loading="lazy"></figure>
-    </div>
   </section>
 
   <!-- Outcome -->
@@ -472,12 +416,13 @@
       <span class="no"></span>
       <h2>Outcome</h2>
       <div class="txt">
-        <p>Both improvements shipped before the customer's budgeting deadline, and the contract was renewed. Because they shipped in the core product, every Panopto customer got better mobile playback, not just SK Group.</p>
+        <p>Both improvements shipped before the customer’s budgeting deadline, and the contract was renewed. Because they shipped in the core product, every Panopto customer got a better mobile player — not just the one who asked.</p>
       </div>
     </div>
     <div class="big rise">
-      <div><b>2</b><h3>Improvements delivered</h3><p>Better mobile playback for every customer worldwide</p></div>
-      <div><b>$400K</b><h3>Annual revenue retained</h3><p>Renewal secured with a major APAC customer</p></div>
+      <div><b>$400K</b><h3>Annual revenue retained</h3><p>Renewal secured</p></div>
+      <div><b>2</b><h3>Improvements shipped</h3><p>To every customer, worldwide</p></div>
+      <div><b>13</b><h3>Weeks</h3><p>From escalation to delivery</p></div>
     </div>
   </section>
 
@@ -487,15 +432,15 @@
       <span class="no"></span>
       <h2>Who and what are we missing?</h2>
       <div class="txt">
-        <p>This project started with one customer's complaint, but the gap it exposed was broader: products designed for the default market can quietly fail everyone else. Next time I would:</p>
-        <ul>
-          <li>Widen the research beyond the loudest customer</li>
-          <li>Bring product leadership in earlier</li>
-          <li>Put prototypes in front of users sooner</li>
-          <li>Write down the process as a repeatable playbook</li>
-        </ul>
+        <p>This started as one customer’s complaint, but the gap it exposed was bigger: products designed for the default market can quietly fail everyone else. What I’d do differently:</p>
       </div>
     </div>
+    <ul class="lessons rise">
+      <li><b>Look beyond the loudest customer</b><span>Research other mobile-first markets before they escalate.</span></li>
+      <li><b>Bring product leadership in earlier</b><span>Sponsorship made the difference; it should start at week one.</span></li>
+      <li><b>Prototype sooner</b><span>Putting screens in front of users earlier would have shortened every discussion.</span></li>
+      <li><b>Turn it into a playbook</b><span>The same steps can help the next regional request move faster.</span></li>
+    </ul>
   </section>
 
   <nav class="pn" aria-label="More work">
@@ -551,83 +496,6 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
 
-  /* ---------- interactive players ---------- */
-  const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
-  const toS = t => t.split(':').reduce((a, v) => a * 60 + +v, 0);
-  document.querySelectorAll('.demo').forEach(demo => {
-    const kind = demo.dataset.kind, vid = demo.querySelector('.vid'), frame = vid.querySelector('.frame');
-    const bar = demo.querySelector('.bar'), fill = bar.querySelector('.fill'), knob = bar.querySelector('.knob'), prev = bar.querySelector('.prev');
-    const tEl = demo.querySelector('.t'), dur = toS(bar.dataset.dur), pp = demo.querySelector('.pp');
-    let t = toS(tEl.dataset.start), playing = false, last = 0, quality = 'Automatic';
-    const draw = () => { const p = t / dur * 100; fill.style.width = p + '%'; knob.style.left = p + '%'; tEl.firstChild.textContent = fmt(t) + ' '; };
-    draw();
-
-    demo.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-      demo.dataset.state = b.dataset.set;
-      demo.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      closeMenu(); applyQuality();
-    }));
-
-    /* play / pause, with buffering when quality can't adapt */
-    const icon = n => n === 'play' ? '<path d="M7 5l12 7-12 7z" fill="#fff" stroke="none"/>' : '<path d="M8 5v14M16 5v14"/>';
-    pp.addEventListener('click', () => { playing = !playing; pp.querySelector('svg').innerHTML = icon(playing ? 'pause' : 'play'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); last = performance.now(); if (playing) requestAnimationFrame(tick); });
-    function tick(now){
-      if (!playing) return;
-      const dt = (now - last) / 1000; last = now;
-      let stall = false;
-      if (kind === 'quality') {
-        const cycle = (now / 1000) % 4;
-        stall = demo.dataset.state === 'before' ? cycle > 2.2 : (quality === 'High' && cycle > 3.3);
-      }
-      vid.classList.toggle('buffering', stall);
-      if (!stall) { t = (t + dt * 8) % dur; draw(); }
-      requestAnimationFrame(tick);
-    }
-
-    /* settings menu (quality demo) */
-    const gear = demo.querySelector('.gear'), menu = demo.querySelector('.menu');
-    function closeMenu(){ if (!menu) return; menu.classList.remove('open'); gear.classList.remove('on'); menu.querySelector('.main').hidden = false; menu.querySelector('.q').hidden = true; }
-    function applyQuality(){
-      if (kind !== 'quality') return;
-      const q = demo.dataset.state === 'after' ? quality : 'Automatic';
-      frame.style.filter = q === 'Low' ? 'blur(1.6px) saturate(.85)' : q === 'Medium' ? 'blur(.5px)' : '';
-      const sel = menu.querySelector(`[data-q="${quality}"]`);
-      demo.querySelector('.qbadge').textContent = (quality === 'Automatic' ? 'Auto · ' : quality + ' · ') + sel.dataset.r;
-      menu.querySelector('.qv').textContent = quality + ' ›';
-    }
-    if (menu) {
-      gear.addEventListener('click', e => { e.stopPropagation(); const o = !menu.classList.contains('open'); closeMenu(); menu.classList.toggle('open', o); gear.classList.toggle('on', o); });
-      menu.addEventListener('click', e => e.stopPropagation());
-      menu.querySelector('.toq').addEventListener('click', () => { menu.querySelector('.main').hidden = true; menu.querySelector('.q').hidden = false; });
-      menu.querySelector('.back').addEventListener('click', () => { menu.querySelector('.main').hidden = false; menu.querySelector('.q').hidden = true; });
-      menu.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
-        quality = b.dataset.q; menu.querySelectorAll('[data-q]').forEach(x => x.classList.toggle('sel', x === b)); applyQuality(); setTimeout(closeMenu, 250);
-      }));
-      document.addEventListener('click', closeMenu);
-    } else gear.addEventListener('click', () => {});
-
-    /* captions on / off */
-    const cc = demo.querySelector('.cc'), cap = demo.querySelector('.cap');
-    cc.addEventListener('click', () => { if (!cap) return; cap.classList.toggle('hide'); cc.classList.toggle('off', cap.classList.contains('hide')); });
-
-    /* scrubbing, with a preview in the Smart Seek concept */
-    const ctl = demo.querySelector('.ctl');
-    const at = x => { const r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
-    const show = p => {
-      prev.style.left = Math.min(81, Math.max(19, p * 100)) + '%';
-      prev.style.backgroundPosition = (p * 100) + '% 30%';
-      prev.querySelector('em').textContent = fmt(p * dur);
-    };
-    bar.addEventListener('pointerdown', e => {
-      bar.setPointerCapture(e.pointerId); ctl.classList.add('seeking');
-      const move = ev => { const p = at(ev.clientX); t = p * dur; draw(); show(p); };
-      move(e);
-      const up = ev => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); ctl.classList.remove('seeking');
-        if (kind === 'seek') frame.style.backgroundPosition = (t / dur * 100) + '% 0'; };
-      bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
-    });
-    applyQuality();
-  });
 
 
   /* project details fade out as soon as scrolling starts, so they never run into the name */
@@ -641,6 +509,76 @@
     };
     addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
   })();
+
+
+  /* survey bars animate in */
+  const bars = document.getElementById('bars');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { bars.classList.add('in'); o.disconnect(); } }), { threshold: .4 }).observe(bars);
+
+  /* Figma prototype: screens + hotspots (coordinates in the 405 × 864 frame) */
+  const F = 'player-customization/fig/';
+  const P = {
+    quality: {
+      before: { start: 'q-before', screens: {
+        'q-before': [{ x: 346, y: 247, w: 26, h: 26, to: 'q-before-settings', label: 'Open settings' }],
+        'q-before-settings': [{ x: 346, y: 247, w: 26, h: 26, to: 'q-before', label: 'Close settings' }] } },
+      after: { start: 'q-after', screens: {
+        'q-after': [{ x: 346, y: 247, w: 26, h: 26, to: 'q-after-settings', label: 'Open settings' }],
+        'q-after-settings': [{ x: 160, y: 211, w: 210, h: 25, to: 'q-after-quality', label: 'Quality' }, { x: 346, y: 247, w: 26, h: 26, to: 'q-after', label: 'Close settings' }],
+        'q-after-quality': [{ x: 160, y: 120, w: 210, h: 24, to: 'q-after-settings', label: 'Back' },
+          { x: 160, y: 144, w: 210, h: 23, to: 'q-after', toast: 'Quality: High · 1080p', label: 'High' },
+          { x: 160, y: 167, w: 210, h: 23, to: 'q-after', toast: 'Quality: Medium · 720p', label: 'Medium' },
+          { x: 160, y: 190, w: 210, h: 23, to: 'q-after', toast: 'Quality: Low · 360p', label: 'Low' },
+          { x: 160, y: 213, w: 210, h: 23, to: 'q-after', toast: 'Quality: Automatic', label: 'Automatic' }] } },
+      copy: {
+        before: ['Issue 1', 'No way to change quality', 'Video always streamed at one quality. On a phone, that meant buffering and higher data use — and less watching.', 'Tap the settings icon: only Captions and Speed.'],
+        after: ['Shipped', 'A Quality option where people already look', 'A third row in the existing settings menu: High, Medium, Low or Automatic. Automatic stays the default, so nothing changes unless a viewer wants it to.', 'Tap settings → Quality, then pick a level.'] } },
+    captions: {
+      before: { start: 'c-before', screens: { 'c-before': [{ x: 297, y: 263, w: 26, h: 26, to: 'c-off', label: 'Captions off' }], 'c-off': [{ x: 297, y: 263, w: 26, h: 26, to: 'c-before', label: 'Captions on' }] } },
+      after: { start: 'c-after', screens: { 'c-after': [{ x: 297, y: 263, w: 26, h: 26, to: 'c-off', label: 'Captions off' }], 'c-off': [{ x: 297, y: 263, w: 26, h: 26, to: 'c-after', label: 'Captions on' }] } },
+      copy: {
+        before: ['Issue 2', 'Captions that bury the content', 'Subtitles kept their desktop size on a small screen, covering the slides people were trying to read.', 'Tap CC to see what the captions were hiding.'],
+        after: ['Shipped', 'Captions that scale with the player', 'Caption size now follows the size of the player, so a phone gets the same proportions as a laptop and the content stays visible.', 'Switch between Before and After to compare.'] } },
+    seek: {
+      before: { start: 's-before', screens: { 's-before': [] } },
+      after: { start: 's-after', screens: { 's-after': [] } },
+      copy: {
+        before: ['Issue 3', 'Searching blind', 'Scrubbing a 25-minute lecture showed only a time, so finding one moment meant trial and error.', 'This one wasn’t interactive — the frame shows scrubbing to 12:00.'],
+        after: ['Deferred · Concept', 'Smart Seek previews', 'A thumbnail follows your finger along the bar. It didn’t fit this release’s capacity, so it was logged as a roadmap candidate rather than promised.', 'Concept frame from the Figma file.'] } }
+  };
+  const screen = document.getElementById('screen'), copy = document.getElementById('copy'), proto = document.getElementById('proto');
+  const imgs = {}; let tab = 'quality', ver = 'after', cur = null, toastT;
+  const toast = document.createElement('div'); toast.className = 'toast'; screen.appendChild(toast);
+  function img(name){
+    if (!imgs[name]) { const i = document.createElement('img'); i.src = F + name + '.webp'; i.alt = ''; i.decoding = 'async'; screen.appendChild(i); imgs[name] = i; }
+    return imgs[name];
+  }
+  Object.values(P).forEach(t => ['before', 'after'].forEach(v => Object.keys(t[v].screens).forEach(img)));
+  function show(name, msg){
+    cur = name; Object.entries(imgs).forEach(([n, i]) => i.classList.toggle('on', n === name));
+    imgs[name].alt = name; screen.querySelectorAll('.hot').forEach(h => h.remove());
+    (P[tab][ver].screens[name] || []).forEach(h => {
+      const b = document.createElement('button'); b.className = 'hot'; b.setAttribute('aria-label', h.label);
+      b.style.cssText = `left:${h.x / 405 * 100}%;top:${h.y / 864 * 100}%;width:${h.w / 405 * 100}%;height:${h.h / 864 * 100}%`;
+      b.addEventListener('click', () => { proto.classList.add('hinted'); show(h.to, h.toast); });
+      screen.appendChild(b);
+    });
+    if (msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 1600); }
+  }
+  function render(){
+    const c = P[tab].copy[ver];
+    copy.innerHTML = `<span class="tag">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><p class="try">${c[3]}</p>`;
+    proto.classList.remove('hinted'); toast.classList.remove('on'); show(P[tab][ver].start);
+    proto.querySelector('.seg').children[0].textContent = 'Before';
+    proto.querySelector('.seg').children[1].textContent = tab === 'seek' ? 'Concept' : 'After';
+  }
+  proto.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    tab = b.dataset.tab; proto.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); render();
+  }));
+  proto.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    ver = b.dataset.v; proto.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+  }));
+  render();
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
