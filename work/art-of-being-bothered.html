@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Art of Being Bothered — 100 Days · Vivian Min</title>
+<meta name="description" content="100 days of documenting what bothered me — turned into 100 illustrations, a book and a virtual museum, the Museum of Minor Miseries.">
+<link rel="icon" href="../new/assets/favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter Tight';src:url(../new/assets/fonts/inter-tight.woff) format('woff');font-weight:100 900;font-display:swap}
+
+  :root{
+    --bg:#ffffff; --ink:#141414; --muted:#8c8a86; --line:#e4e2de; --soft:#f3f2ef;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    --side:31vw; --pad:32px;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- fixed frame (same as home) ---------- */
+  .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
+  .id span{display:block;color:var(--muted)}
+  .id span:first-child{color:var(--ink)}
+  .meta{position:fixed;left:var(--pad);bottom:var(--pad);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
+    max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
+  .meta dt{color:var(--muted)}
+  .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+  .theme:hover{background:var(--soft)}
+  .theme svg{width:22px;height:22px}
+  .theme .sun{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  :root[data-theme="dark"] .theme .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme .sun{display:block}
+    :root:not([data-theme="light"]) .theme .moon{display:none}
+  }
+
+  main{margin-left:var(--side);padding-right:96px}
+
+  /* ---------- header ---------- */
+  .head{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(40px,7vh,72px)}
+  .crumb{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .crumb a{text-decoration:none}
+  .crumb a:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,min(4.6vw,8vh),76px);line-height:1.02;letter-spacing:-.035em;
+    font-variation-settings:'opsz' 72;margin-bottom:clamp(16px,2.4vh,28px)}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.5vw,4vh),40px);line-height:1.16;letter-spacing:-.022em;
+    font-variation-settings:'opsz' 60;max-width:25em}
+
+  /* ---------- figures ---------- */
+  .fig{background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;transition:background .45s ease}
+  .fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fig:hover img{transform:scale(1.012)}
+  figure{margin:0}
+  figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stack{display:grid;gap:14px}
+  .shots{margin-top:56px;display:grid;gap:14px}
+
+  /* ---------- numbered sections: no. | title | text ---------- */
+  .sec{padding-top:clamp(120px,20vh,200px)}
+  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
+  .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
+    font-variation-settings:'opsz' 60}
+  .sec-h .txt p{font-size:17px;line-height:1.5}
+  .sec-h .txt p + p{margin-top:12px}
+  .sec-h .txt ul{list-style:none;margin-top:14px;font-size:16px;line-height:1.5}
+  .sec-h .txt li{position:relative;padding-left:15px}
+  .sec-h .txt li + li{margin-top:6px}
+  .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+  blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
+    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
+
+  /* stat rows */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+
+  /* constraints list */
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .list .d{color:var(--muted)}
+
+  /* outcome */
+  .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .big div{background:var(--soft);padding:28px 26px 30px;border-radius:4px;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:18px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* prev / next */
+  .pn{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(120px,20vh,200px);padding:22px 0 0;border-top:1px solid var(--line);font-size:15px}
+  .pn a,.pn span{text-decoration:none;display:grid;gap:2px}
+  .pn small{color:var(--muted);font-size:13px}
+  .pn .nx{text-align:right;color:var(--muted)}
+  .pn a:hover b{text-decoration:underline;text-underline-offset:3px}
+  .pn b{font-weight:400}
+
+  /* contact band */
+  .contact{margin-top:18vh;background:#000;color:#f1efeb;padding:36px var(--pad) 20px;min-height:26vh;min-height:26svh;display:flex;flex-direction:column}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;font-variation-settings:'opsz' 60}
+  .contact ul{list-style:none;margin-top:18px;font-size:15px;display:grid;gap:8px}
+  .contact a{color:#f1efeb;text-underline-offset:3px}
+  .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0;display:flex;justify-content:space-between}
+  .contact .foot a{color:#b9b6b0;text-decoration:none}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.92);display:grid;place-items:center;padding:4vh 4vw;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
+
+  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .id{position:absolute}
+    .meta{position:static;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
+    .theme{top:14px;right:12px}
+    main{margin-left:0;padding:0 var(--pad)}
+    .head{min-height:0;padding-top:140px}
+    h1{font-size:clamp(36px,10vw,52px)}
+    .lede{font-size:clamp(20px,5.4vw,26px);line-height:1.2}
+    .sec{padding-top:110px}
+    .sec-h{grid-template-columns:minmax(0,1fr);gap:10px}
+    .sec-h .no{padding-top:0}
+    blockquote,.list{margin-left:0}
+    .pair,.stats,.big{grid-template-columns:minmax(0,1fr)}
+    .list li{grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+    .list .d{grid-column:2}
+    .contact{margin-top:120px;padding:32px var(--pad) 20px}
+  }
+
+  .fig.free img{aspect-ratio:auto}
+  .sec-h .txt ul + p{margin-top:14px}
+  .video{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
+  .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
+  .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .shift .ar{color:var(--muted)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+  .flow i{font-style:normal;color:var(--muted);align-self:center}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end span{display:block}
+  .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
+  @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
+  .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .rooms div{padding:26px 22px 28px;border-radius:4px;min-height:240px;display:flex;flex-direction:column;border:1px solid var(--line)}
+  .rooms b{font-size:13px;letter-spacing:.14em}
+  .rooms h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.2vw,34px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 auto}
+  .rooms p{font-size:14px;line-height:1.45;opacity:.8;margin-top:22px}
+  .hundred{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:56px}
+  .hundred a{display:block;aspect-ratio:288/504;border-radius:2px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .hundred a:hover{transform:translateY(-4px)}
+  .hundred img{width:100%;height:100%;object-fit:cover}
+  .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .pairs figure{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .pairs img{width:100%;aspect-ratio:3/4.4;object-fit:cover;border-radius:3px}
+  .pairs figcaption{grid-column:1/-1}
+  .visit{display:inline-flex;gap:10px;align-items:center;margin-top:28px;padding:12px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;transition:background .25s,color .25s}
+  .visit:hover{background:var(--ink);color:var(--bg)}
+  @media (max-width:900px){ .rooms,.pairs{grid-template-columns:minmax(0,1fr)} .hundred{grid-template-columns:repeat(5,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+
+<a class="id" href="../" aria-label="Vivian Min — home">
+  <span>Vivian Min</span>
+  <span>Product Designer</span>
+  <span>In Pittsburgh Now</span>
+</a>
+
+<button class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<main>
+  <header class="head">
+    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <h1 class="rise">The Art of Being Bothered</h1>
+    <p class="lede rise">For 100 days, I documented one thing that bothered me and asked what I would do differently. It became 100 illustrations, a book, and a virtual museum — the Museum of Minor Miseries.</p>
+    <dl class="meta" id="meta">
+      <div><dt>Role</dt><dd>Designer, illustrator &amp; curator</dd></div>
+      <div><dt>Timeline</dt><dd>Aug 25 – Dec 2, 2026</dd></div>
+      <div><dt>Context</dt><dd>CMU School of Design</dd></div>
+      <div><dt>Tools</dt><dd>Illustrator, InDesign, AI-assisted coding</dd></div>
+    </dl>
+  </header>
+
+  <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*1PBxDhciitjsWWbvNCgHAA.gif" alt="Walking through the virtual Museum of Minor Miseries" loading="lazy"></figure>
+  <p class="rise"><a class="visit" href="../art-of-being-bothered/">Visit the Museum of Minor Miseries <span aria-hidden="true">→</span></a></p>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">01</span>
+      <h2>Why discomfort?</h2>
+      <div class="txt">
+        <p>My first instinct was to draw things that made me happy — or redraw myself exactly the way I had before. I realized I was running toward what I already knew, when the whole reason I came to design school was to explore.</p>
+        <p>In Korean there's an expression, <i>흐린 눈</i> — a "blurry eye," deliberately overlooking what you don't want to see. For 100 days, I wanted to stop doing that. Each day I documented two things:</p>
+        <ul>
+          <li><b>Observation</b> — what exactly bothered me, and why?</li>
+          <li><b>Fix</b> — what would I do differently, or did anything actually need fixing?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*NH1iqcvxmKdhFEiw58j-VA.jpeg" alt="Two self-portraits in the style of Magritte, drawn months apart" loading="lazy"></div><figcaption>Returning to something I already knew how to do.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">02</span>
+      <h2>The first things that bugged me</h2>
+      <div class="txt">
+        <p>A dent where a door kept hitting the wall. A crack painted over, again and again, until the peeling paint became a bigger mess. A poster in class I couldn't bring myself to look at.</p>
+        <p>None of these were revolutionary. That was exactly the point.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*onB-hjDyx_ErkQLITedUyA.png" alt="Photos, sketches and notes from the first three days" loading="lazy"></div><figcaption>Days 1–3: observations, sketches and reflections.</figcaption></figure>
+      <div class="pairs"><figure class="rise"><img src="../art-of-being-bothered/assets/photos/day-001.webp" alt="Day 1 photo: Door Hitting Wall" loading="lazy"><img src="../art-of-being-bothered/assets/art/day-001.svg" alt="Day 1 illustration: Door Hitting Wall" loading="lazy" style="background:#f5c5dd"><figcaption>Day 1 · Door Hitting Wall</figcaption></figure><figure class="rise"><img src="../art-of-being-bothered/assets/photos/day-002.webp" alt="Day 2 photo: A Crack on the Wall" loading="lazy"><img src="../art-of-being-bothered/assets/art/day-002.svg" alt="Day 2 illustration: A Crack on the Wall" loading="lazy" style="background:#3b9559"><figcaption>Day 2 · A Crack on the Wall</figcaption></figure><figure class="rise"><img src="../art-of-being-bothered/assets/photos/day-010.webp" alt="Day 10 photo: A Fallen Bike" loading="lazy"><img src="../art-of-being-bothered/assets/art/day-010.svg" alt="Day 10 illustration: A Fallen Bike" loading="lazy" style="background:#facd29"><figcaption>Day 10 · A Fallen Bike</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">03</span>
+      <h2>From drawing what I saw to drawing what bothered me</h2>
+      <div class="txt">
+        <p>Working on posters at the same time taught me to simplify. Instead of asking how to draw the photograph, I asked: <i>what is the one thing in it that actually bothers me?</i></p>
+        <p>Then I left Procreate for Illustrator — and chose the two things I never liked: abstract art and lots of color. Each observation became basic shapes, in a color picked from the photo and paired by complementary, analogous or triadic relationships.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*4dxhRSVzABqqfRsQ_mXbNw.png" alt="The same observation drawn as a sketch, then simplified" loading="lazy"></div><figcaption>Seven days in: less representation, more interpretation.</figcaption></figure>
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*8jghJzfxICHMEq_U9ip3HQ.png" alt="Early sketches next to the new geometric, colorful illustrations" loading="lazy"></div><figcaption>A change in medium, visual language — and maybe my taste.</figcaption></figure>
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*wZeWfEMT1OCYQdCDV-o_XQ.png" alt="A daily spread: the photo of a fallen bike and its abstract illustration" loading="lazy"></div><figcaption>The photo documents what happened. The illustration communicates what bothered me.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">04</span>
+      <h2>A museum gave me a reason to look</h2>
+      <div class="txt">
+        <p>At the Guggenheim over fall break, I kept looking at photographs I'd normally look away from. Not because they changed — because a museum gave me a reason to keep looking.</p>
+        <p>What if I framed my 100 discomforts and hung them on a wall? The spiral, where you walk the same curve but arrive somewhere new, felt just like my daily routine. That became the <b>Museum of Minor Miseries</b>: a museum for things that probably wouldn't make it into a real one.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="grid4">
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*MwoxUFNwi1c974yr34kZIA.png" alt="Looking up into the Guggenheim rotunda" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*kEvZSwKgePaS57zqEDauuA.png" alt="Moodboard of gallery spaces and museum experiences" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">05</span>
+      <h2>Vibe coding a museum</h2>
+      <div class="txt">
+        <p>I built the museum with AI-assisted coding, starting with only seven illustrations to get the movement right before adding all 100. The first version was a flat wall with nowhere to go; it became a continuous curved walk.</p>
+        <p>AI could build, but it couldn't decide. I still had to define how fast visitors move, when the camera stops, how to tell a scroll from a tap — and add a spotlight that lights up whatever you're paying attention to.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*Xr1ndov3FLreVpfTpzdriw.png" alt="First rendering: seven artworks on a flat wall" loading="lazy"></div><figcaption>The first rendering — a flat wall with nowhere to go.</figcaption></figure>
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*pOuTVtO5bpwPtGfbdIC8Cg.gif" alt="Iterating on the gallery: artworks along a curved path with spotlights" loading="lazy"></div><figcaption>After days of iterations: a curved walk with a spotlight on hover.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">06</span>
+      <h2>Curating 100 days into three rooms</h2>
+      <div class="txt">
+        <p>A museum doesn't hang work in the order it was made. Rereading my observations, I found three different ways I had responded to discomfort — and arranged the museum around them, moving from black to grey to white as the view gets a little clearer.</p>
+      </div>
+    </div>
+    <div class="rooms rise">
+      <div style="background:#141414;color:#f1efeb;border-color:#141414"><b>I · NOTICE</b><h3>What bothers me?</h3><p>A broken coat hook, a confusing door, a sign that disappears into its surroundings.</p></div>
+      <div style="background:#8c8a86;color:#fff;border-color:#8c8a86"><b>II · QUESTION</b><h3>Why does it bother me?</h3><p>A pumpkin that didn't turn out as imagined, a dog that didn't like me right away, a Costco I forgot was closed.</p></div>
+      <div style="background:#fff;color:#141414"><b>III · ACCEPT</b><h3>Does everything need fixing?</h3><p>The end of autumn, missing my dog and parents, becoming a student again.</p></div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*RyJU5R87YtcrKXATdY5gYw.png" alt="Spreadsheet sorting all 100 days into Notice, Question and Accept" loading="lazy"></figure>
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*YpYW2G6uxKVJkQJ9efxTBw.png" alt="The three rooms of the museum in black, grey and white" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">07</span>
+      <h2>The catalogue: a record, not an interpretation</h2>
+      <div class="txt">
+        <p>The museum is curated by theme. The book keeps the original order, Day 1 to Day 100 — because the real process was messier than three neat rooms.</p>
+        <p>In feedback someone asked: why is a book about discomfort so visually comfortable? So I let the layouts misbehave — shifted photos, overlapping text, sideways paragraphs. My professor said she felt desperate to fix my typesetting before realizing I was bothering her on purpose.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="bothered/spread-003.webp" alt="Book spread for Day 1, Door Hitting Wall" loading="lazy"></figure>
+      <div class="grid4">
+        <figure class="fig free rise"><img src="bothered/spread-011.webp" alt="Book spread with text set on an angle" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="bothered/spread-021.webp" alt="Book spread with a sideways paragraph" loading="lazy"></figure>
+      </div>
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*a2ugwKgVAoNJS7xd2oeImg.gif" alt="Flipping through the digital catalogue" loading="lazy"></div><figcaption>When printing fell through, the catalogue went digital — one that travels with me.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">08</span>
+      <h2>Taking the museum home</h2>
+      <div class="txt">
+        <p>I didn't want people to just watch me click through a website. So the exhibition got the things that make a museum visit memorable: an admission ticket with a QR code into the museum, a brochure that walks through the three rooms, and 15 postcards to take home.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="grid4">
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*HVTs3R2kqUKLXumGhQd7cQ.png" alt="Admission ticket design" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*ejHA79lhTuTXid-JXGYboQ.png" alt="Exhibition brochure design" loading="lazy"></figure>
+      </div>
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*yrmz1958OFYM-XuLmPQsWA.png" alt="Printed tickets, brochures and postcards on a cutting mat" loading="lazy"></figure>
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*qhvY4NiYamOmLgE-2x57hg.png" alt="The full set of printed exhibition materials" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no"></span>
+      <h2>One hundred things I once disliked</h2>
+      <div class="txt">
+        <p>Turned into something I wanted to keep. Hover to see each day; click to visit them in the museum.</p>
+      </div>
+    </div>
+    <div class="hundred rise"><a href="../art-of-being-bothered/" title="Day 1 · Door Hitting Wall"><img src="../art-of-being-bothered/assets/art/day-001.svg" alt="Day 1: Door Hitting Wall" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 2 · A Crack on the Wall"><img src="../art-of-being-bothered/assets/art/day-002.svg" alt="Day 2: A Crack on the Wall" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 3 · Graphic (!) Poster"><img src="../art-of-being-bothered/assets/art/day-003.svg" alt="Day 3: Graphic (!) Poster" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 4 · Abandoned Delivery"><img src="../art-of-being-bothered/assets/art/day-004.svg" alt="Day 4: Abandoned Delivery" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 5 · The Invisible Slope"><img src="../art-of-being-bothered/assets/art/day-005.svg" alt="Day 5: The Invisible Slope" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 6 · Time That Keeps Slipping"><img src="../art-of-being-bothered/assets/art/day-006.svg" alt="Day 6: Time That Keeps Slipping" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 7 · Bug Screen with Holes"><img src="../art-of-being-bothered/assets/art/day-007.svg" alt="Day 7: Bug Screen with Holes" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 8 · People on a Pole"><img src="../art-of-being-bothered/assets/art/day-008.svg" alt="Day 8: People on a Pole" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 9 · Broken Coat Hook"><img src="../art-of-being-bothered/assets/art/day-009.svg" alt="Day 9: Broken Coat Hook" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 10 · A Fallen Bike"><img src="../art-of-being-bothered/assets/art/day-010.svg" alt="Day 10: A Fallen Bike" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 11 · A Flipped Sandwich Bun"><img src="../art-of-being-bothered/assets/art/day-011.svg" alt="Day 11: A Flipped Sandwich Bun" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 12 · Wrong Color Choice Pt 1"><img src="../art-of-being-bothered/assets/art/day-012.svg" alt="Day 12: Wrong Color Choice Pt 1" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 13 · Wrong Color Choice Pt 2"><img src="../art-of-being-bothered/assets/art/day-013.svg" alt="Day 13: Wrong Color Choice Pt 2" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 14 · Better to Be Feared?"><img src="../art-of-being-bothered/assets/art/day-014.svg" alt="Day 14: Better to Be Feared?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 15 · Statues That Move"><img src="../art-of-being-bothered/assets/art/day-015.svg" alt="Day 15: Statues That Move" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 16 · “Handle” with care"><img src="../art-of-being-bothered/assets/art/day-016.svg" alt="Day 16: “Handle” with care" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 17 · Oops I did it again"><img src="../art-of-being-bothered/assets/art/day-017.svg" alt="Day 17: Oops I did it again" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 18 · Why did I look?"><img src="../art-of-being-bothered/assets/art/day-018.svg" alt="Day 18: Why did I look?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 19 · A Missing Tooth"><img src="../art-of-being-bothered/assets/art/day-019.svg" alt="Day 19: A Missing Tooth" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 20 · Slightly Off"><img src="../art-of-being-bothered/assets/art/day-020.svg" alt="Day 20: Slightly Off" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 21 · Pick a temperature!"><img src="../art-of-being-bothered/assets/art/day-021.svg" alt="Day 21: Pick a temperature!" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 22 · Watch where you hang!"><img src="../art-of-being-bothered/assets/art/day-022.svg" alt="Day 22: Watch where you hang!" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 23 · A Nervous Habit"><img src="../art-of-being-bothered/assets/art/day-023.svg" alt="Day 23: A Nervous Habit" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 24 · Too Much of a Good Thing"><img src="../art-of-being-bothered/assets/art/day-024.svg" alt="Day 24: Too Much of a Good Thing" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 25 · Push or Pull?"><img src="../art-of-being-bothered/assets/art/day-025.svg" alt="Day 25: Push or Pull?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 26 · Room for More"><img src="../art-of-being-bothered/assets/art/day-026.svg" alt="Day 26: Room for More" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 27 · Bad Hair Day, Every Day"><img src="../art-of-being-bothered/assets/art/day-027.svg" alt="Day 27: Bad Hair Day, Every Day" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 28 · It Keeps Coming Back"><img src="../art-of-being-bothered/assets/art/day-028.svg" alt="Day 28: It Keeps Coming Back" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 29 · Wrong Side"><img src="../art-of-being-bothered/assets/art/day-029.svg" alt="Day 29: Wrong Side" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 30 · Is This Really a Route?"><img src="../art-of-being-bothered/assets/art/day-030.svg" alt="Day 30: Is This Really a Route?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 31 · Nature Finds a Way"><img src="../art-of-being-bothered/assets/art/day-031.svg" alt="Day 31: Nature Finds a Way" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 32 · Fall Already?"><img src="../art-of-being-bothered/assets/art/day-032.svg" alt="Day 32: Fall Already?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 33 · Crane in the View"><img src="../art-of-being-bothered/assets/art/day-033.svg" alt="Day 33: Crane in the View" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 34 · Almost Level"><img src="../art-of-being-bothered/assets/art/day-034.svg" alt="Day 34: Almost Level" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 35 · Where Did My Runs Go?"><img src="../art-of-being-bothered/assets/art/day-035.svg" alt="Day 35: Where Did My Runs Go?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 36 · Side by Side"><img src="../art-of-being-bothered/assets/art/day-036.svg" alt="Day 36: Side by Side" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 37 · Why SO Blue?"><img src="../art-of-being-bothered/assets/art/day-037.svg" alt="Day 37: Why SO Blue?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 38 · Almost Gone"><img src="../art-of-being-bothered/assets/art/day-038.svg" alt="Day 38: Almost Gone" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 39 · Emergency Corkscrew"><img src="../art-of-being-bothered/assets/art/day-039.svg" alt="Day 39: Emergency Corkscrew" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 40 · Close Enough"><img src="../art-of-being-bothered/assets/art/day-040.svg" alt="Day 40: Close Enough" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 41 · New to Me"><img src="../art-of-being-bothered/assets/art/day-041.svg" alt="Day 41: New to Me" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 42 · Not an Outdoor Cat"><img src="../art-of-being-bothered/assets/art/day-042.svg" alt="Day 42: Not an Outdoor Cat" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 43 · Someone Read My Mind"><img src="../art-of-being-bothered/assets/art/day-043.svg" alt="Day 43: Someone Read My Mind" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 44 · They Were Young Once, Too"><img src="../art-of-being-bothered/assets/art/day-044.svg" alt="Day 44: They Were Young Once, Too" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 45 · Autumn Blooms Too"><img src="../art-of-being-bothered/assets/art/day-045.svg" alt="Day 45: Autumn Blooms Too" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 46 · The Tree That Stole My Sunset"><img src="../art-of-being-bothered/assets/art/day-046.svg" alt="Day 46: The Tree That Stole My Sunset" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 47 · Hanging on!"><img src="../art-of-being-bothered/assets/art/day-047.svg" alt="Day 47: Hanging on!" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 48 · An Invitation I Never Got"><img src="../art-of-being-bothered/assets/art/day-048.svg" alt="Day 48: An Invitation I Never Got" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 49 · 15 Is Not 17"><img src="../art-of-being-bothered/assets/art/day-049.svg" alt="Day 49: 15 Is Not 17" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 50 · The Eyes I Miss Most"><img src="../art-of-being-bothered/assets/art/day-050.svg" alt="Day 50: The Eyes I Miss Most" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 51 · Who Designed These Stairs?"><img src="../art-of-being-bothered/assets/art/day-051.svg" alt="Day 51: Who Designed These Stairs?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 52 · Art or Eyesore"><img src="../art-of-being-bothered/assets/art/day-052.svg" alt="Day 52: Art or Eyesore" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 53 · One Wrong Turn"><img src="../art-of-being-bothered/assets/art/day-053.svg" alt="Day 53: One Wrong Turn" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 54 · Free, But at What Cost?"><img src="../art-of-being-bothered/assets/art/day-054.svg" alt="Day 54: Free, But at What Cost?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 55 · Life Lessons from an Uncooked Lunch"><img src="../art-of-being-bothered/assets/art/day-055.svg" alt="Day 55: Life Lessons from an Uncooked Lunch" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 56 · Too Cute to Concentrate"><img src="../art-of-being-bothered/assets/art/day-056.svg" alt="Day 56: Too Cute to Concentrate" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 57 · Even Costco Rejected Me"><img src="../art-of-being-bothered/assets/art/day-057.svg" alt="Day 57: Even Costco Rejected Me" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 58 · Fifty Shades of Distraction"><img src="../art-of-being-bothered/assets/art/day-058.svg" alt="Day 58: Fifty Shades of Distraction" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 59 · The Apples Were Never the Point"><img src="../art-of-being-bothered/assets/art/day-059.svg" alt="Day 59: The Apples Were Never the Point" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 60 · Too Scary for Daylight"><img src="../art-of-being-bothered/assets/art/day-060.svg" alt="Day 60: Too Scary for Daylight" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 61 · Two Likes, One Maybe"><img src="../art-of-being-bothered/assets/art/day-061.svg" alt="Day 61: Two Likes, One Maybe" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 62 · A Marker That Won’t Mark"><img src="../art-of-being-bothered/assets/art/day-062.svg" alt="Day 62: A Marker That Won’t Mark" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 63 · Looks Can Be Deceiving"><img src="../art-of-being-bothered/assets/art/day-063.svg" alt="Day 63: Looks Can Be Deceiving" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 64 · A $900 Flower"><img src="../art-of-being-bothered/assets/art/day-064.svg" alt="Day 64: A $900 Flower" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 65 · The Price of Being a Student"><img src="../art-of-being-bothered/assets/art/day-065.svg" alt="Day 65: The Price of Being a Student" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 66 · The Art of Not Drawing"><img src="../art-of-being-bothered/assets/art/day-066.svg" alt="Day 66: The Art of Not Drawing" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 67 · The Leica I Can’t Afford"><img src="../art-of-being-bothered/assets/art/day-067.svg" alt="Day 67: The Leica I Can’t Afford" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 68 · Pumpkin Expectations vs. Reality"><img src="../art-of-being-bothered/assets/art/day-068.svg" alt="Day 68: Pumpkin Expectations vs. Reality" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 69 · Dead Serious About Halloween"><img src="../art-of-being-bothered/assets/art/day-069.svg" alt="Day 69: Dead Serious About Halloween" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 70 · The Two People Missing from My Birthday"><img src="../art-of-being-bothered/assets/art/day-070.svg" alt="Day 70: The Two People Missing from My Birthday" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 71 · One Last Picnic"><img src="../art-of-being-bothered/assets/art/day-071.svg" alt="Day 71: One Last Picnic" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 72 · Small Book, Big Struggle"><img src="../art-of-being-bothered/assets/art/day-072.svg" alt="Day 72: Small Book, Big Struggle" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 73 · Trust the Process, Even in a Cup"><img src="../art-of-being-bothered/assets/art/day-073.svg" alt="Day 73: Trust the Process, Even in a Cup" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 74 · A Heavy Mistake"><img src="../art-of-being-bothered/assets/art/day-074.svg" alt="Day 74: A Heavy Mistake" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 75 · The Combination Was in My Genes"><img src="../art-of-being-bothered/assets/art/day-075.svg" alt="Day 75: The Combination Was in My Genes" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 76 · Looks Can Be Deceiving"><img src="../art-of-being-bothered/assets/art/day-076.svg" alt="Day 76: Looks Can Be Deceiving" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 77 · The Last Yellow Leaf"><img src="../art-of-being-bothered/assets/art/day-077.svg" alt="Day 77: The Last Yellow Leaf" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 78 · Out of Sight, Out of Mind"><img src="../art-of-being-bothered/assets/art/day-078.svg" alt="Day 78: Out of Sight, Out of Mind" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 79 · A Thin Line Between Right and Wrong"><img src="../art-of-being-bothered/assets/art/day-079.svg" alt="Day 79: A Thin Line Between Right and Wrong" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 80 · Autumn, Are You Leaving or Not?"><img src="../art-of-being-bothered/assets/art/day-080.svg" alt="Day 80: Autumn, Are You Leaving or Not?" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 81 · Too Complicated for a Tiny Book"><img src="../art-of-being-bothered/assets/art/day-081.svg" alt="Day 81: Too Complicated for a Tiny Book" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 82 · My Life in 30 Minutes"><img src="../art-of-being-bothered/assets/art/day-082.svg" alt="Day 82: My Life in 30 Minutes" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 83 · Dining Out Is a Luxury Now"><img src="../art-of-being-bothered/assets/art/day-083.svg" alt="Day 83: Dining Out Is a Luxury Now" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 84 · One Door, One Direction"><img src="../art-of-being-bothered/assets/art/day-084.svg" alt="Day 84: One Door, One Direction" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 85 · A Slippery Situation"><img src="../art-of-being-bothered/assets/art/day-085.svg" alt="Day 85: A Slippery Situation" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 86 · A Cart Full of Home"><img src="../art-of-being-bothered/assets/art/day-086.svg" alt="Day 86: A Cart Full of Home" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 87 · Running Back to Myself"><img src="../art-of-being-bothered/assets/art/day-087.svg" alt="Day 87: Running Back to Myself" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 88 · Beautiful While It Lasts"><img src="../art-of-being-bothered/assets/art/day-088.svg" alt="Day 88: Beautiful While It Lasts" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 89 · Please Come Home, Luca"><img src="../art-of-being-bothered/assets/art/day-089.svg" alt="Day 89: Please Come Home, Luca" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 90 · A Camera That Needed More Time"><img src="../art-of-being-bothered/assets/art/day-090.svg" alt="Day 90: A Camera That Needed More Time" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 91 · Mild, My Foot!"><img src="../art-of-being-bothered/assets/art/day-091.svg" alt="Day 91: Mild, My Foot!" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 92 · Too Short to Tie Up"><img src="../art-of-being-bothered/assets/art/day-092.svg" alt="Day 92: Too Short to Tie Up" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 93 · Lost in the Background"><img src="../art-of-being-bothered/assets/art/day-093.svg" alt="Day 93: Lost in the Background" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 94 · One Door Fits All? Apparently Not."><img src="../art-of-being-bothered/assets/art/day-094.svg" alt="Day 94: One Door Fits All? Apparently Not." loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 95 · Designing Myself Is the Hardest Part"><img src="../art-of-being-bothered/assets/art/day-095.svg" alt="Day 95: Designing Myself Is the Hardest Part" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 96 · A Tale of Two Eras"><img src="../art-of-being-bothered/assets/art/day-096.svg" alt="Day 96: A Tale of Two Eras" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 97 · The Art of Getting It Exactly Right"><img src="../art-of-being-bothered/assets/art/day-097.svg" alt="Day 97: The Art of Getting It Exactly Right" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 98 · A Photo Isn’t Enough"><img src="../art-of-being-bothered/assets/art/day-098.svg" alt="Day 98: A Photo Isn’t Enough" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 99 · Home, in a Photograph"><img src="../art-of-being-bothered/assets/art/day-099.svg" alt="Day 99: Home, in a Photograph" loading="lazy"></a><a href="../art-of-being-bothered/" title="Day 100 · Growing Up Is Bittersweet"><img src="../art-of-being-bothered/assets/art/day-100.svg" alt="Day 100: Growing Up Is Bittersweet" loading="lazy"></a></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no"></span>
+      <h2>What it means to find a fix</h2>
+      <div class="txt">
+        <p>Sometimes a fix meant acting — like finally cleaning up a delivery abandoned in my building for eleven days. Sometimes it meant questioning my own expectations. And some things, like missing home, couldn't be fixed at all.</p>
+        <p>Have I become less sensitive? Probably not. But I've learned to look a little longer before looking away. Maybe design doesn't always begin with a good idea. Sometimes it begins with being bothered enough to pay attention.</p>
+      </div>
+    </div>
+    <p class="rise" style="margin-left:calc(56px + 24px)"><a class="visit" href="../art-of-being-bothered/">Visit the Museum of Minor Miseries <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <nav class="pn" aria-label="More work">
+    <a href="end-child-marriage.html"><small>← Previous</small><b>End Child Marriage</b></a>
+    <span class="nx"><small>Next →</small><b>Coming soon</b></span>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Let's connect the dots.</h2>
+  <ul>
+    <li><a href="mailto:vivian.h.min@gmail.com">Email</a></li>
+    <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <p class="foot"><span>Vivian Min © 2026</span><a href="#top" id="top-link">↑ Top</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  const btn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* keep the fixed project details above the black footer */
+  const meta = document.getElementById('meta'), foot = document.getElementById('contact');
+  function lift(){
+    if (getComputedStyle(meta).position !== 'fixed') { meta.style.transform = ''; return; }
+    const over = innerHeight - foot.getBoundingClientRect().top;
+    meta.style.transform = over > 0 ? `translateY(${-over}px)` : '';
+  }
+  addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); lift();
+
+  document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
+
+  /* click an image to see it larger */
+  const lb = document.getElementById('lb'), big = lb.querySelector('img');
+  document.querySelectorAll('.fig img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; lb.classList.add('on');
+  }));
+  const close = () => lb.classList.remove('on');
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
