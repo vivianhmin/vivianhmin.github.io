@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End Child Marriage — Animated Video · Vivian Min</title>
+<meta name="description" content="A one-minute animated video for UN SDG 5 by Vivian Min: a birthday cake, a veil, and the legal loopholes that let child marriage continue.">
+<link rel="icon" href="../new/assets/favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter Tight';src:url(../new/assets/fonts/inter-tight.woff) format('woff');font-weight:100 900;font-display:swap}
+
+  :root{
+    --bg:#ffffff; --ink:#141414; --muted:#8c8a86; --line:#e4e2de; --soft:#f3f2ef;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    --side:31vw; --pad:32px;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- fixed frame (same as home) ---------- */
+  .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
+  .id span{display:block;color:var(--muted)}
+  .id span:first-child{color:var(--ink)}
+  .meta{position:fixed;left:var(--pad);bottom:var(--pad);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
+    max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
+  .meta dt{color:var(--muted)}
+  .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+  .theme:hover{background:var(--soft)}
+  .theme svg{width:22px;height:22px}
+  .theme .sun{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  :root[data-theme="dark"] .theme .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme .sun{display:block}
+    :root:not([data-theme="light"]) .theme .moon{display:none}
+  }
+
+  main{margin-left:var(--side);padding-right:96px}
+
+  /* ---------- header ---------- */
+  .head{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(40px,7vh,72px)}
+  .crumb{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .crumb a{text-decoration:none}
+  .crumb a:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,min(4.6vw,8vh),76px);line-height:1.02;letter-spacing:-.035em;
+    font-variation-settings:'opsz' 72;margin-bottom:clamp(16px,2.4vh,28px)}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.5vw,4vh),40px);line-height:1.16;letter-spacing:-.022em;
+    font-variation-settings:'opsz' 60;max-width:25em}
+
+  /* ---------- figures ---------- */
+  .fig{background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;transition:background .45s ease}
+  .fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fig:hover img{transform:scale(1.012)}
+  figure{margin:0}
+  figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stack{display:grid;gap:14px}
+  .shots{margin-top:56px;display:grid;gap:14px}
+
+  /* ---------- numbered sections: no. | title | text ---------- */
+  .sec{padding-top:clamp(120px,20vh,200px)}
+  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
+  .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
+    font-variation-settings:'opsz' 60}
+  .sec-h .txt p{font-size:17px;line-height:1.5}
+  .sec-h .txt p + p{margin-top:12px}
+  .sec-h .txt ul{list-style:none;margin-top:14px;font-size:16px;line-height:1.5}
+  .sec-h .txt li{position:relative;padding-left:15px}
+  .sec-h .txt li + li{margin-top:6px}
+  .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+  blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
+    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
+
+  /* stat rows */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+
+  /* constraints list */
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .list .d{color:var(--muted)}
+
+  /* outcome */
+  .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .big div{background:var(--soft);padding:28px 26px 30px;border-radius:4px;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:18px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* prev / next */
+  .pn{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(120px,20vh,200px);padding:22px 0 0;border-top:1px solid var(--line);font-size:15px}
+  .pn a,.pn span{text-decoration:none;display:grid;gap:2px}
+  .pn small{color:var(--muted);font-size:13px}
+  .pn .nx{text-align:right;color:var(--muted)}
+  .pn a:hover b{text-decoration:underline;text-underline-offset:3px}
+  .pn b{font-weight:400}
+
+  /* contact band */
+  .contact{margin-top:18vh;background:#000;color:#f1efeb;padding:36px var(--pad) 20px;min-height:26vh;min-height:26svh;display:flex;flex-direction:column}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;font-variation-settings:'opsz' 60}
+  .contact ul{list-style:none;margin-top:18px;font-size:15px;display:grid;gap:8px}
+  .contact a{color:#f1efeb;text-underline-offset:3px}
+  .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0;display:flex;justify-content:space-between}
+  .contact .foot a{color:#b9b6b0;text-decoration:none}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.92);display:grid;place-items:center;padding:4vh 4vw;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
+
+  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .id{position:absolute}
+    .meta{position:static;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
+    .theme{top:14px;right:12px}
+    main{margin-left:0;padding:0 var(--pad)}
+    .head{min-height:0;padding-top:140px}
+    h1{font-size:clamp(36px,10vw,52px)}
+    .lede{font-size:clamp(20px,5.4vw,26px);line-height:1.2}
+    .sec{padding-top:110px}
+    .sec-h{grid-template-columns:minmax(0,1fr);gap:10px}
+    .sec-h .no{padding-top:0}
+    blockquote,.list{margin-left:0}
+    .pair,.stats,.big{grid-template-columns:minmax(0,1fr)}
+    .list li{grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+    .list .d{grid-column:2}
+    .contact{margin-top:120px;padding:32px var(--pad) 20px}
+  }
+
+  .fig.free img{aspect-ratio:auto}
+  .sec-h .txt ul + p{margin-top:14px}
+  .video{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
+  .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
+  .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .shift .ar{color:var(--muted)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+  .flow i{font-style:normal;color:var(--muted);align-self:center}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end span{display:block}
+  .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
+  @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
+</style>
+</head>
+<body>
+
+<a class="id" href="../" aria-label="Vivian Min — home">
+  <span>Vivian Min</span>
+  <span>Product Designer</span>
+  <span>In Pittsburgh Now</span>
+</a>
+
+<button class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<main>
+  <header class="head">
+    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <h1 class="rise">End Child Marriage, Before It Ends Childhood</h1>
+    <p class="lede rise">A one-minute animated video for UN Sustainable Development Goal 5. I had never made a video before — and learned that more time, motion and sound don't make an idea easier to communicate.</p>
+    <dl class="meta" id="meta">
+      <div><dt>Role</dt><dd>Designer &amp; animator</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Context</dt><dd>CMU · MA Studio I</dd></div>
+      <div><dt>Tools</dt><dd>Illustrator, After Effects, Firefly</dd></div>
+    </dl>
+  </header>
+
+  <div class="video rise"><iframe src="https://player.vimeo.com/video/1250962080?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="End Child Marriage, Before It Ends Childhood" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">01</span>
+      <h2>From one frame to sixty seconds</h2>
+      <div class="txt">
+        <p>My last project was a poster: one frame to get someone's attention. This time I had 45–60 seconds, plus motion, sound and time, to turn a global issue into something people could understand and remember.</p>
+        <p>The poster had taught me that clarity comes from taking things away, so I started with the same question: <i>how much do I actually need to show?</i> Scott McCloud's <i>Understanding Comics</i> helped — simple, iconic figures invite viewers to see themselves, and "closure" lets them fill the gaps between moments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">02</span>
+      <h2>Restarting from the right place</h2>
+      <div class="txt">
+        <p>I was assigned Goal 10, Reduced Inequalities, and narrowed it with a Lotus Flower exercise toward women and immigrants. Midway, I realized I had misread the brief: the video had to start from the UN's own goals, targets and data, not from an outside organization.</p>
+        <p>So I went back to the beginning. My early ideation had already pointed to forced marriage — which sits under Target 5.3 of Goal 5, Gender Equality.</p>
+      </div>
+    </div>
+    <ul class="shift rise">
+      <li><span class="from">Goal 10: Reduced Inequalities</span><span class="ar">→</span><span>Goal 5: Gender Equality</span></li>
+      <li><span class="from">Immigrant women and many forms of violence</span><span class="ar">→</span><span>Child, early and forced marriage</span></li>
+      <li><span class="from">A story led by one organization</span><span class="ar">→</span><span>UN research and SDG targets</span></li>
+    </ul>
+    <div class="shots">
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*D7FCui1GjvJp1F9-g3oq4A.png" alt="Lotus Flower ideation grid expanding Reduced Inequalities into related themes" loading="lazy"></div><figcaption>Lotus Flower ideation: one topic in the middle, eight themes around it.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">03</span>
+      <h2>Storyboards that were too ambitious</h2>
+      <div class="txt">
+        <p>My first idea followed one circle through every scene — ball, clock, wedding ring, globe, legal seal — morphing continuously. Seventeen scenes later, I had a storyboard I could never animate after a week of learning After Effects.</p>
+        <p>I simplified it to a single green line: a girl's life moving toward adulthood, until it drops at 15. Critique pushed further — pick one fact to emphasize, give key moments room to breathe, and don't storyboard what you can't realistically make.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*2UImrz3mm_Bm9nCc5MjY3A.png" alt="Story plan table: issue, hook, imagery, metaphor, voice, tone, goal, audience, call to action" loading="lazy"></figure>
+      <div class="grid4">
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*I4CCunpBKbbr_KeFhLDLow.png" alt="First pencil storyboard with seventeen scenes" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*KxmVgtcpl4UsM6-gB_hLSw.png" alt="Second storyboard built around a continuous timeline" loading="lazy"></figure>
+      </div>
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*IST23HALuQ0jfJvzbwTdBw.png" alt="Drawing warm-up: lines, curves, basic forms and gesture sketches" loading="lazy"></div><figcaption>Warm-up before storyboarding — gesture drawing was the hardest part.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">04</span>
+      <h2>Mood, figures and sound</h2>
+      <div class="txt">
+        <p>The video is about girls who should be seen as girls, not brides, so the tone had to feel youthful. I collected references for the mood, simple human figures, hand-drawn lines and a call to action, then drew a new storyboard and planned sound for every scene: children laughing, a pencil, a thud, pages flipping, a single drop of water.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="grid4">
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*QlBqH2uBCS_nRf2xnt3tmA.png" alt="Moodboard: youthful, playful illustration" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*AMVeuUUeT1X00_UQzaKSMg.png" alt="Moodboard: simple human figures" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*HXPsVcZ_0GhxyydnCYfhsA.png" alt="Moodboard: lines and paths" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*iPuCqCWF0uEIC6BEuzntzQ.png" alt="Moodboard: people forming shapes for the call to action" loading="lazy"></figure>
+      </div>
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*wlXUMKNLz1QS4WgKir5tig.png" alt="Procreate storyboard: a girl walking along a green line toward 18" loading="lazy"></figure>
+      <div class="grid4">
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*6s88wOBYVUP3a7GnuRF0mA.png" alt="Sound effects search on Pixabay" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*WYGlYDvMALkuekSe3Mu2Wg.png" alt="First animatic in After Effects" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">05</span>
+      <h2>What the first animatic told me</h2>
+      <div class="txt">
+        <ul>
+          <li>The diamond ring read as a happy wedding, not an interruption</li>
+          <li>The colors were too bright for the subject</li>
+          <li>"18" alone isn't the goal — eighteen is still young</li>
+          <li>The ending felt commanding instead of centering the girl's choice</li>
+        </ul>
+        <p>And honestly, a line with a stick figure walking on it didn't carry much meaning — nor could I animate a girl walking through life. I needed an object everyone could relate to.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">06</span>
+      <h2>A birthday cake</h2>
+      <div class="txt">
+        <p>Everyone has birthdays. The cake became the main device for time: the camera moves in while the candle counts 12, 13, 14, 15, 16 — then a veil falls over the girl, and the bright celebration turns muted and restrained.</p>
+        <p>I moved from Procreate to Illustrator to keep myself from overdrawing, defined keywords for each part of the story, and limited the palette to eight colors used differently in each section.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="grid4">
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*ukm2wLXS2ppuyxLfAIDQPA.png" alt="First birthday cake draft, side view" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*dKk3lxP1qBFCrs5yJ1_Uxg.png" alt="Second draft from a closer, warmer angle" loading="lazy"></figure>
+      </div>
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*wq_Qj9wKFZZvoqHljpsUOw.png" alt="Birthday moodboard: cakes, candles and number lettering" loading="lazy"></figure>
+    </div>
+    <div class="swatch rise" aria-label="Color palette"><div style="background:#F4BF32;color:#141414">Warm yellow<small>#F4BF32</small></div><div style="background:#E95245;color:#fff">Coral red<small>#E95245</small></div><div style="background:#F3A6B8;color:#141414">Soft pink<small>#F3A6B8</small></div><div style="background:#1554A3;color:#fff">Cobalt blue<small>#1554A3</small></div><div style="background:#17243A;color:#fff">Deep navy<small>#17243A</small></div><div style="background:#2E7D55;color:#fff">Leaf green<small>#2E7D55</small></div><div style="background:#F6EBD3;color:#141414">Warm cream<small>#F6EBD3</small></div><div style="background:#8B8177;color:#fff">Muted taupe<small>#8B8177</small></div></div>
+    <p class="rise" style="color:var(--muted);font-size:14px;margin-top:10px">Childhood, celebration → forced marriage, loss of choice → time, protection, hope. One palette, used differently in each part.</p>
+    <div class="shots">
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*WqHVol6_EWWG51g84qVy3A.png" alt="Storyboard frames: the cake, the veil, the tear and the globe" loading="lazy"></figure>
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*mC87YmxD5t7eh9d29eW44g.png" alt="Voiceover draft lined up scene by scene with the visuals" loading="lazy"></figure>
+      <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*2D0FpGEz3c9E7sbT2MCKhQ.png" alt="Second animatic built from vector artwork" loading="lazy"></figure>
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*vparcdUMVPDZcdAbqAOYmg.png" alt="A veil placed over the girl, a tear on her cheek" loading="lazy"></div><figcaption>The veil scene: the moment the birthday is interrupted.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">07</span>
+      <h2>Can it work without words?</h2>
+      <div class="txt">
+        <p>In the last review I stopped asking how to polish transitions and started asking whether each scene needed to exist. The test became simple: the story should make sense with the sound off.</p>
+        <p>I finished the visuals first, then rewrote the voiceover to fit them — leaving silence where the image or sound could do the work. Sound effects from Pixabay marked each key moment, and I generated music in Adobe Firefly to follow the shift from celebration to seriousness to hope.</p>
+      </div>
+    </div>
+    <div class="flow rise">
+      <span>Candles count up</span><i>→</i><span>The veil</span><i>→</i><span>A tear becomes the globe</span><i>→</i><span>78%</span><i>→</i><span>Marriage papers at 14, 15, 16</span><i>→</i><span>Torn apart</span><i>→</i><span>The cake returns</span>
+    </div>
+    <div class="shots">
+      <figure class="rise"><div class="fig free"><img src="https://miro.medium.com/v2/resize:fit:1600/1*G6f469h0OMGZqIjiLduXVw.png" alt="Generating music in Adobe Firefly" loading="lazy"></div><figcaption>Music generated in Adobe Firefly — calm enough not to compete with the narration.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">08</span>
+      <h2>Polishing by removing</h2>
+      <div class="txt">
+        <p>The final rounds were mostly subtraction. I switched the serious scenes to the plain sans serif from the marriage papers, turned the background warm yellow as the veil lifts, removed the balloons, and took most of the text off screen so it no longer repeated the narration.</p>
+        <p>Even "Make a wish" had to go — on its own it read like the Make-A-Wish charity. And the ending still bothered me: it built empathy, but didn't give it anywhere to go. So the last edit closes a dark circle around the cake — the loophole — until childhood disappears, then points to a real next step.</p>
+      </div>
+    </div>
+    <p class="end rise"><span>“Let children be children.</span><span>Together, let's close the loopholes.</span><span>End child marriage before it ends childhood.”</span><small>LEARN MORE. TAKE ACTION. GIRLSNOTBRIDES.ORG</small></p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no"></span>
+      <h2>Change early, then commit</h2>
+      <div class="txt">
+        <p>This project changed direction many times, and at first that felt like losing progress. I learned the opposite: the moment something feels wrong is the cheapest moment to change it. Waiting just means polishing something that isn't working.</p>
+        <p>But endless revision is its own trap. Once the idea felt right, I had to trust it enough to execute it fully.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pn" aria-label="More work">
+    <a href="attention-please.html"><small>← Previous</small><b>Attention, Please!</b></a>
+    <span class="nx"><small>Next →</small><b>Coming soon</b></span>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Let's connect the dots.</h2>
+  <ul>
+    <li><a href="mailto:vivian.h.min@gmail.com">Email</a></li>
+    <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <p class="foot"><span>Vivian Min © 2026</span><a href="#top" id="top-link">↑ Top</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  const btn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* keep the fixed project details above the black footer */
+  const meta = document.getElementById('meta'), foot = document.getElementById('contact');
+  function lift(){
+    if (getComputedStyle(meta).position !== 'fixed') { meta.style.transform = ''; return; }
+    const over = innerHeight - foot.getBoundingClientRect().top;
+    meta.style.transform = over > 0 ? `translateY(${-over}px)` : '';
+  }
+  addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); lift();
+
+  document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
+
+  /* click an image to see it larger */
+  const lb = document.getElementById('lb'), big = lb.querySelector('img');
+  document.querySelectorAll('.fig img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; lb.classList.add('on');
+  }));
+  const close = () => lb.classList.remove('on');
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
