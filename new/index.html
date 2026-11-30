@@ -253,6 +253,29 @@
   @keyframes caret{50%{opacity:0}}
   .hello .typed:empty + .caret{margin-left:0}
   @media (prefers-reduced-motion: reduce){ .hello .caret{display:none} }
+  /* time-of-day switcher */
+  .timesw{position:fixed;left:calc(var(--pad) - 8px);top:calc(var(--pad) + 17px * 1.3 * 3 + 12px);z-index:20;display:flex;gap:2px;
+    color:var(--ink);transition:color .9s ease,opacity .2s linear}
+  :root[data-time="night"] .timesw{color:#eef1ff}
+  .timesw button{position:relative;width:34px;height:34px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%;
+    display:grid;place-items:center;opacity:.45;transition:opacity .25s,background .25s}
+  .timesw button:hover{opacity:.9;background:color-mix(in srgb,currentColor 12%,transparent)}
+  .timesw button[aria-pressed="true"]{opacity:1}
+  .timesw button[aria-pressed="true"]::before{content:"";position:absolute;bottom:1px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+  .timesw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .timesw button::after{content:attr(data-label);position:absolute;top:calc(100% + 6px);left:50%;transform:translate(-50%,-4px);
+    background:#1d1d1f;color:#f5f5f7;font-size:13px;line-height:1;padding:7px 10px;border-radius:7px;white-space:nowrap;pointer-events:none;
+    opacity:0;transition:opacity .2s,transform .2s}
+  .timesw button:hover::after,.timesw button:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:900px){ .timesw{position:absolute;top:calc(var(--pad) + 17px * 1.3 * 3 + 8px)} }
+
+  /* smooth change between times of day */
+  @property --sky1{syntax:'<color>';inherits:true;initial-value:transparent}
+  @property --sky2{syntax:'<color>';inherits:true;initial-value:transparent}
+  :root{transition:--sky1 1s ease,--sky2 1s ease}
+  .sky-layer{position:absolute;inset:0;transition:opacity .9s ease}
+  .sky-layer.out{opacity:0}
+  .time-shift .intro,.time-shift .face .lines,.time-shift .face .pupil,.time-shift .face .glint{transition:color .9s ease,background .9s ease,fill .9s ease,filter .9s ease}
 </style>
 </head>
 <body>
@@ -265,6 +288,12 @@
   <span>Product Designer</span>
   <span>In Pittsburgh Now</span>
 </header>
+<div class="timesw" id="timesw" role="group" aria-label="Time of day">
+  <button type="button" data-t="morning" data-label="Morning" aria-label="Morning"><svg viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.5 6.5 12 4l2.5 2.5"/></svg></button>
+  <button type="button" data-t="noon" data-label="Afternoon" aria-label="Afternoon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <button type="button" data-t="evening" data-label="Evening" aria-label="Evening"><svg viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 9V4M9.5 6.5 12 9l2.5-2.5M5 21h14"/></svg></button>
+  <button type="button" data-t="night" data-label="Night" aria-label="Night"><svg viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button>
+</div>
 
 <nav aria-label="Sections">
   <ol class="nav" id="nav">
@@ -418,25 +447,25 @@
 
   /* greeting by the visitor's local time */
   const h = new Date().getHours();
-  const greeting =
-    h >= 5 && h < 12 ? 'Good morning!' :
-    h >= 12 && h < 17 ? 'Good afternoon!' :
-    h >= 17 && h < 21 ? 'Good evening!' : 'Hi, night owl.';
+  const GREET = { morning: 'Good morning!', noon: 'Good afternoon!', evening: 'Good evening!', night: 'Hi, night owl.' };
   // typed out one letter at a time behind a bar cursor, finishing within 1.5s
-  (function type(){
-    const el = document.getElementById('hello');
-    el.setAttribute('aria-label', greeting);
+  let typeRun = 0;
+  function type(greeting, delay){
+    const run = ++typeRun, el = document.getElementById('hello');
+    el.setAttribute('aria-label', greeting); el.classList.remove('typed-done');
     el.innerHTML = '<span class="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>';
     const out = el.querySelector('.typed');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { out.textContent = greeting; return; }
     const step = Math.min(85, 1150 / greeting.length);
     let i = 0;
     setTimeout(function tick(){
+      if (run !== typeRun) return;
       out.textContent = greeting.slice(0, ++i);
       if (i < greeting.length) setTimeout(tick, step * (greeting[i - 1] === ',' ? 2 : 1) * (.75 + Math.random() * .5));
       else el.classList.add('typed-done');
-    }, 300);
-  })();
+    }, delay);
+  }
+  type(GREET[root.dataset.time], 300);
 
   /* light / dark */
   const btn = document.getElementById('theme');
@@ -473,35 +502,56 @@
     const c = (dx, dy, k) => puffs.map(([cx, cy, r]) => `<circle cx="${(cx + dx).toFixed(1)}" cy="${(cy + dy).toFixed(1)}" r="${(r * k).toFixed(1)}"/>`).join('');
     return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><g class="c-lit">${c(0, 0, 1)}</g><g class="c-body">${c(h * .07, h * .08, .95)}</g></svg>`;
   }
-  (function(){
-    const sky = document.querySelector('.sky'), t = root.dataset.time, r = (a, b) => a + Math.random() * (b - a);
+  const skyBox = document.querySelector('.sky');
+  function buildSky(t, animate){
+    const r = (a, b) => a + Math.random() * (b - a);
+    const layer = document.createElement('div'); layer.className = 'sky-layer';
     if (t === 'night') {
       for (let i = 0; i < 60; i++) {
         const st = document.createElement('span'), y = Math.pow(Math.random(), 1.6) * 62;
         st.className = 'star' + (Math.random() < .28 ? ' big' : '');
         st.style.cssText = `left:${r(1, 99)}%;top:${y}%;--o:${Math.max(.35, 1 - y / 90).toFixed(2)};--d:${r(2.5, 6).toFixed(1)}s;--w:${r(0, 5).toFixed(1)}s`;
-        sky.appendChild(st);
+        layer.appendChild(st);
       }
-      return;
+    } else if (t === 'morning' || t === 'noon') {
+      const many = t === 'morning';
+      const bank = document.createElement('div'); bank.className = 'bank';
+      bank.innerHTML = cloud(1600, many ? 120 : 80, many ? 7 : 3, many ? 5 : 3);
+      if (!many) bank.style.setProperty('--o', .8);
+      layer.appendChild(bank);
+      (many ? [[16, 260, 1, 170, -30, 1], [30, 190, .95, 210, -120, 2], [20, 150, .9, 240, -70, 3], [42, 220, .9, 190, -160, 4], [12, 120, .85, 260, -200, 5]]
+            : [[16, 200, .75, 240, -60, 6], [34, 140, .7, 280, -170, 8]])
+        .forEach(([top, w, o, d, start, seed]) => {
+          const c = document.createElement('span'); c.className = 'cloud';
+          c.innerHTML = cloud(320, 150, seed, 1 + seed % 2);
+          c.style.cssText = `top:${top}%;left:0;width:${w}px;--o:${o};--d:${d}s;--s:${start}s`;
+          layer.appendChild(c);
+        });
     }
-    if (t !== 'morning' && t !== 'noon') return;
-    const many = t === 'morning';
-    // a bank of clouds along the bottom of the sky
-    const bank = document.createElement('div'); bank.className = 'bank';
-    bank.innerHTML = cloud(1600, many ? 120 : 80, many ? 7 : 3, many ? 5 : 3);
-    if (!many) bank.style.setProperty('--o', .8);
-    sky.appendChild(bank);
-    // and a few drifting ones
-    (many ? [[16, 260, 1, 170, -30, 1], [30, 190, .95, 210, -120, 2], [20, 150, .9, 240, -70, 3], [42, 220, .9, 190, -160, 4], [12, 120, .85, 260, -200, 5]]
-          : [[16, 200, .75, 240, -60, 6], [34, 140, .7, 280, -170, 8]])
-      .forEach(([top, w, o, d, start, seed]) => {
-        const c = document.createElement('span'); c.className = 'cloud';
-        c.innerHTML = cloud(320, 150, seed, 1 + seed % 2);
-        c.style.cssText = `top:${top}%;left:0;width:${w}px;--o:${o};--d:${d}s;--s:${start}s`;
-        sky.appendChild(c);
-      });
-    const fc = document.querySelector('.face .fc'); if (fc) fc.innerHTML = cloud(320, 150, 11, 2);
-  })();
+    // cross-fade the old sky details out and the new ones in
+    skyBox.querySelectorAll('.sky-layer').forEach(old => { old.classList.add('out'); setTimeout(() => old.remove(), 1000); });
+    if (animate) { layer.classList.add('out'); skyBox.appendChild(layer); requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.remove('out'))); }
+    else skyBox.appendChild(layer);
+  }
+  buildSky(root.dataset.time, false);
+  const fcEl = document.querySelector('.face .fc'); if (fcEl) fcEl.innerHTML = cloud(320, 150, 11, 2);
+
+  /* time-of-day switcher: preview the page in any light */
+  const timeSw = document.getElementById('timesw');
+  function setTime(t){
+    if (t === root.dataset.time) return;
+    root.classList.add('time-shift'); clearTimeout(setTime._t); setTime._t = setTimeout(() => root.classList.remove('time-shift'), 1100);
+    root.dataset.time = t;
+    timeSw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+    buildSky(t, true); type(GREET[t], 120);
+    dispatchEvent(new Event('scroll'));
+  }
+  timeSw.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.t === root.dataset.time);
+    b.addEventListener('click', () => setTime(b.dataset.t));
+  });
+  const fadeSw = () => { const o = Math.max(0, 1 - scrollY / (innerHeight * .35)); timeSw.style.opacity = o; timeSw.style.visibility = o ? '' : 'hidden'; };
+  addEventListener('scroll', fadeSw, { passive: true }); fadeSw();
 
   /* work cards: on hover (or when centred on a phone) the cover plays as a soft cross-fading clip */
   document.querySelectorAll('.ph[data-frames]').forEach(ph => {
