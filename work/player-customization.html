@@ -153,6 +153,82 @@
     .list .d{grid-column:2}
     .contact{margin-top:120px;padding:32px var(--pad) 20px}
   }
+
+  /* ---------- interactive players ---------- */
+  .demos{display:grid;gap:14px;margin-top:56px}
+  .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:background .45s ease}
+  .demo .stage{display:grid;place-items:center;padding:44px 24px;background:#4a8bff;transition:background .45s ease}
+  .demo[data-state="after"] .stage{background:#2f6fe4}
+  .demo .info{padding:34px 32px;display:flex;flex-direction:column}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;align-self:flex-start;background:var(--bg);margin-bottom:28px}
+  .seg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .info .tag{font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .info h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 14px}
+  .info p{font-size:16px;line-height:1.5}
+  .info .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .info .chips span{font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px}
+  .info .try{margin-top:auto;padding-top:24px;font-size:13px;color:var(--muted)}
+  .demo [data-show]{display:none}
+  .demo[data-state="before"] [data-show="before"],.demo[data-state="after"] [data-show="after"]{display:revert}
+  .demo[data-state="after"] .menu button.toq{display:flex}
+
+  .phone{width:300px;max-width:100%;background:#0c0c0c;border-radius:46px;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);font-family:-apple-system,BlinkMacSystemFont,'Inter Tight',sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+  .phone .scr{border-radius:37px;overflow:hidden;background:#fff}
+  .phone .sb{display:flex;justify-content:space-between;align-items:center;background:#000;padding:14px 24px 10px;font-size:14px;font-weight:600}
+  .phone .sb i{display:flex;gap:5px;align-items:center}
+  .phone .sb svg{height:11px;fill:#fff}
+  .vid{position:relative;aspect-ratio:16/9;background:#2b2b2b url(player-customization/frame.webp) 72% 0 / cover no-repeat;overflow:hidden}
+  .vid .frame{position:absolute;inset:0;background:inherit;transition:filter .5s ease}
+  .vid.slides{background:#9aa5b1}
+  .vid.slides .frame{background:#9aa5b1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:8% 8% 22%}
+  .vid.slides .frame span{background:#c2cbd5;border:1px solid #7d8894;display:grid;place-items:center}
+  .vid.slides .frame span::after{content:"";width:70%;height:36%;background:#f4f5f7;opacity:.9}
+  .vid.slides .frame span:nth-child(3n)::after{background:#efe6d6}
+  .ctl{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.72));z-index:2}
+  .bar{position:relative;height:14px;margin:0 4px;cursor:pointer;touch-action:none}
+  .bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:rgba(255,255,255,.35);border-radius:2px}
+  .bar .fill{position:absolute;left:0;top:6px;height:2px;background:#fff;border-radius:2px}
+  .bar .knob{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff}
+  .row{display:flex;align-items:center;gap:7px;font-size:10px;padding:0 3px}
+  .row b{font-weight:500;font-size:10.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row b small{opacity:.7;font-size:8px}
+  .row .sp{flex:1}
+  .row button{background:none;border:0;color:#fff;padding:2px;display:grid;place-items:center;cursor:pointer;border-radius:4px}
+  .row button svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .row button.gear.on{background:rgba(255,255,255,.18)}
+  .row button.cc.off{opacity:.45}
+  .row .div{width:1px;height:11px;background:rgba(255,255,255,.4)}
+  .menu{position:absolute;right:8px;bottom:36px;width:56%;background:rgba(20,20,20,.94);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:3px 0;font-size:9.5px;z-index:3;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
+  .menu.open{opacity:1;transform:none;pointer-events:auto}
+  .menu button{display:flex;width:100%;align-items:center;gap:6px;background:none;border:0;color:#fff;font:inherit;padding:5px 9px;cursor:pointer;text-align:left}
+  .menu button:hover{background:rgba(255,255,255,.1)}
+  .menu button .v{margin-left:auto;opacity:.65}
+  .menu .hd{opacity:.9;border-bottom:1px solid rgba(255,255,255,.12)}
+  .menu .ck{margin-left:auto;visibility:hidden}
+  .menu .sel .ck{visibility:visible}
+  .menu .new{background:#2f6fe4;border-radius:2px;padding:0 3px;font-size:7.5px;margin-left:4px}
+  .spin{position:absolute;left:50%;top:42%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:rot .8s linear infinite;z-index:2;display:none}
+  .vid.buffering .spin{display:block}
+  .vid.buffering .frame{filter:brightness(.7)}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .qbadge{position:absolute;top:7px;right:8px;font-size:8.5px;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:3px;z-index:2}
+  .cap{position:absolute;left:0;right:0;z-index:1;text-align:center;transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .cap span{background:rgba(0,0,0,.78);color:#fff;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px 4px}
+  .demo[data-state="before"] .cap{top:0;font-size:16px;line-height:1.24;padding:0 6px}
+  .demo[data-state="after"] .cap{bottom:46px;font-size:8px;line-height:1.35;padding:0 14%}
+  .cap.hide{opacity:0}
+  .prev{position:absolute;bottom:34px;width:38%;aspect-ratio:16/9;margin-left:-19%;border:2px solid #2f6fe4;border-radius:3px;background:#2b2b2b url(player-customization/frame.webp) 0 30% / 170% auto no-repeat;z-index:3;opacity:0;transition:opacity .15s;pointer-events:none}
+  .prev em{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font-style:normal;font-size:8.5px;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:3px}
+  .demo[data-state="after"] .seeking .prev{opacity:1}
+  .sheet{color:#141414;padding:16px 18px 22px}
+  .sheet b{display:block;font-size:14px;font-weight:600}
+  .sheet small{display:block;color:#7a7f87;font-size:11px;margin-top:3px}
+  .sheet hr{border:0;border-top:1px solid #e6e8eb;margin:14px 0}
+  .sheet i{display:block;height:7px;border-radius:4px;background:#eef0f3;margin-top:8px}
+  .sheet i:nth-of-type(2){width:80%}
+  .sheet i:nth-of-type(3){width:60%}
+  @media (max-width:900px){ .demo{grid-template-columns:minmax(0,1fr)} .demo .info{padding:26px 22px} .demo .stage{padding:32px 16px} }
 </style>
 </head>
 <body>
@@ -261,7 +337,7 @@
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">05</span>
-      <h2>Three issues on mobile</h2>
+      <h2>Three issues on mobile — try them</h2>
       <div class="txt">
         <ul>
           <li><b>No video quality selection</b> — more data, slow loading, less viewing</li>
@@ -270,13 +346,71 @@
         </ul>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig rise"><img src="player-customization/issue-1.webp" alt="Issue 1: No video quality selection — the settings menu only offers captions and speed" width="1433" height="806" loading="lazy"></figure>
-      <div class="pair">
-        <figure class="fig rise"><img src="player-customization/issue-2.webp" alt="Issue 2: Oversized subtitles covering the video" width="1433" height="806" loading="lazy"></figure>
-        <figure class="fig rise"><img src="player-customization/issue-3.webp" alt="Issue 3: No thumbnail preview while scrubbing" width="1433" height="806" loading="lazy"></figure>
+    <div class="demos">
+      <div class="demo rise" data-kind="quality" data-state="before">
+        <div class="stage"><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2.5" width="3" height="8.5"/><rect x="15" y="0" width="3" height="11"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></i></div>
+          <div class="vid "><div class="frame"></div><div class="spin"></div><span class="qbadge" data-show="after">Auto · 720p</span>
+            <div class="menu" role="menu">
+              <div class="pg main">
+                <button><span>Captions</span><span class="v">English ›</span></button>
+                <button><span>Speed</span><span class="v">1x ›</span></button>
+                <button class="toq" data-show="after"><span>Quality<span class="new">NEW</span></span><span class="v qv">Automatic ›</span></button>
+              </div>
+              <div class="pg q" hidden>
+                <button class="hd back"><span>‹ Quality</span></button>
+                <button data-q="High" data-r="1080p"><span>High</span><span class="ck">✓</span></button>
+                <button data-q="Medium" data-r="720p"><span>Medium</span><span class="ck">✓</span></button>
+                <button data-q="Low" data-r="360p"><span>Low</span><span class="ck">✓</span></button>
+                <button data-q="Automatic" data-r="720p" class="sel"><span>Automatic</span><span class="ck">✓</span></button>
+              </div>
+            </div>
+            <div class="ctl">
+              <div class="bar" data-dur="22:32"><div class="fill"></div><div class="knob"></div><div class="prev"><em>0:00</em></div></div>
+              <div class="row"><button class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="#fff" stroke="none"/></svg></button><button aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></button><button aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/></svg></button><button aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button><b class="t" data-start="0:00">0:00 <small>/ 22:32</small></b><span class="sp"></span><button aria-label="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><span class="div"></span><button class="cc" aria-label="Captions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/></svg></button><button class="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
+            </div>
+          </div>
+          <div class="sheet"><b>Lecture Recording – Week 3</b><small>Oct 26, 2026 · 22:32</small><hr><i></i><i></i><i></i></div>
+        </div></div></div>
+        <div class="info">
+          <div class="seg" role="group" aria-label="Compare versions"><button aria-pressed="true" data-set="before">Before</button><button aria-pressed="false" data-set="after">After</button></div>
+          <div data-show="before"><span class="tag">Issue 1</span><h3>No video quality selection</h3><p>Video always streamed at one quality, so on a phone it buffered, used more data and got watched less.</p><div class="chips"><span>More data</span><span>Slow loading</span><span>Less viewing</span></div><p class="try">Try it: press play, then open settings ⚙︎ — there's nothing to change.</p></div>
+          <div data-show="after"><span class="tag">Solution 1 · Shipped</span><h3>Manual video quality</h3><p>A new Quality option — High, Medium, Low or Automatic — lets viewers trade sharpness for data and speed, which mattered with Korea's mobile data costs.</p><p class="try">Try it: open settings ⚙︎ → Quality and pick Low or High.</p></div>
+        </div>
+      </div>
+      <div class="demo rise" data-kind="captions" data-state="before">
+        <div class="stage"><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2.5" width="3" height="8.5"/><rect x="15" y="0" width="3" height="11"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></i></div>
+          <div class="vid slides"><div class="frame"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="cap"><span>Hello, everyone. This is a test to check whether the subtitle size adjusts properly to the size of the video player.</span></div>
+            <div class="ctl">
+              <div class="bar" data-dur="1:30:41"><div class="fill"></div><div class="knob"></div><div class="prev"><em>0:00</em></div></div>
+              <div class="row"><button class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="#fff" stroke="none"/></svg></button><button aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></button><button aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/></svg></button><button aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button><b class="t" data-start="0:24">0:00 <small>/ 1:30:41</small></b><span class="sp"></span><button aria-label="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><span class="div"></span><button class="cc" aria-label="Captions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/></svg></button><button class="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
+            </div>
+          </div>
+          <div class="sheet"><b>Lecture Recording – Week 3</b><small>Oct 26, 2026 · 1:30:41</small><hr><i></i><i></i><i></i></div>
+        </div></div></div>
+        <div class="info">
+          <div class="seg" role="group" aria-label="Compare versions"><button aria-pressed="true" data-set="before">Before</button><button aria-pressed="false" data-set="after">After</button></div>
+          <div data-show="before"><span class="tag">Issue 2</span><h3>Oversized subtitles</h3><p>Captions kept their desktop size on a small screen, covering the slides people were trying to read.</p><div class="chips"><span>Obstructed content</span><span>Poor readability</span></div><p class="try">Try it: toggle captions with CC to see what they hide.</p></div>
+          <div data-show="after"><span class="tag">Solution 2 · Shipped</span><h3>Responsive subtitles</h3><p>Caption size now scales with the player, so mobile matches the desktop experience and the content stays visible.</p><p class="try">Switch back and forth to compare.</p></div>
+        </div>
+      </div>
+      <div class="demo rise" data-kind="seek" data-state="before">
+        <div class="stage"><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2.5" width="3" height="8.5"/><rect x="15" y="0" width="3" height="11"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/><rect x="24" y="4" width="1.6" height="4" rx=".8"/></svg></i></div>
+          <div class="vid "><div class="frame"></div>
+            <div class="ctl">
+              <div class="bar" data-dur="25:00"><div class="fill"></div><div class="knob"></div><div class="prev"><em>0:00</em></div></div>
+              <div class="row"><button class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="#fff" stroke="none"/></svg></button><button aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></button><button aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/></svg></button><button aria-label="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button><b class="t" data-start="12:00">0:00 <small>/ 25:00</small></b><span class="sp"></span><button aria-label="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button><span class="div"></span><button class="cc" aria-label="Captions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/></svg></button><button class="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
+            </div>
+          </div>
+          <div class="sheet"><b>Lecture Recording – Week 3</b><small>Oct 26, 2026 · 25:00</small><hr><i></i><i></i><i></i></div>
+        </div></div></div>
+        <div class="info">
+          <div class="seg" role="group" aria-label="Compare versions"><button aria-pressed="true" data-set="before">Before</button><button aria-pressed="false" data-set="after">Concept</button></div>
+          <div data-show="before"><span class="tag">Issue 3</span><h3>No thumbnail preview</h3><p>In a 25-minute lecture, the only way to find a moment was to jump and check, again and again.</p><div class="chips"><span>Hard to navigate</span><span>Trial and error</span><span>Wasted time</span></div><p class="try">Try it: drag the progress bar.</p></div>
+          <div data-show="after"><span class="tag">Smart Seek · Deferred</span><h3>Thumbnail previews</h3><p>A preview frame follows your finger along the bar. It didn't fit this release's capacity, so it was logged as a roadmap candidate.</p><p class="try">Try it: drag the progress bar.</p></div>
+        </div>
       </div>
     </div>
+    <p class="rise" style="color:var(--muted);font-size:14px;margin-top:10px">Interactive recreations of the Figma prototypes. Switch each one between before and after.</p>
   </section>
 
   <!-- 06 -->
@@ -309,13 +443,7 @@
         </ul>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig rise"><img src="player-customization/solution-1.webp" alt="Solution 1: Add manual video quality selection — a Quality option in settings with High, Medium, Low and Automatic" width="1433" height="806" loading="lazy"></figure>
-      <div class="pair">
-        <figure class="fig rise"><img src="player-customization/solution-2.webp" alt="Solution 2: Optimize subtitle size for mobile" width="1433" height="806" loading="lazy"></figure>
-        <figure class="fig rise"><img src="player-customization/deferred.webp" alt="Deferred: Smart Seek with thumbnail previews" width="1433" height="806" loading="lazy"></figure>
-      </div>
-    </div>
+    <p class="rise" style="margin-left:calc(56px + 24px);color:var(--muted);font-size:15px;margin-top:28px">Try each one in the players above — switch them to <b style="color:var(--ink);font-weight:500">After</b>.</p>
   </section>
 
   <!-- 08 -->
@@ -415,6 +543,85 @@
   const close = () => lb.classList.remove('on');
   lb.addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+
+  /* ---------- interactive players ---------- */
+  const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+  const toS = t => t.split(':').reduce((a, v) => a * 60 + +v, 0);
+  document.querySelectorAll('.demo').forEach(demo => {
+    const kind = demo.dataset.kind, vid = demo.querySelector('.vid'), frame = vid.querySelector('.frame');
+    const bar = demo.querySelector('.bar'), fill = bar.querySelector('.fill'), knob = bar.querySelector('.knob'), prev = bar.querySelector('.prev');
+    const tEl = demo.querySelector('.t'), dur = toS(bar.dataset.dur), pp = demo.querySelector('.pp');
+    let t = toS(tEl.dataset.start), playing = false, last = 0, quality = 'Automatic';
+    const draw = () => { const p = t / dur * 100; fill.style.width = p + '%'; knob.style.left = p + '%'; tEl.firstChild.textContent = fmt(t) + ' '; };
+    draw();
+
+    demo.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+      demo.dataset.state = b.dataset.set;
+      demo.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      closeMenu(); applyQuality();
+    }));
+
+    /* play / pause, with buffering when quality can't adapt */
+    const icon = n => n === 'play' ? '<path d="M7 5l12 7-12 7z" fill="#fff" stroke="none"/>' : '<path d="M8 5v14M16 5v14"/>';
+    pp.addEventListener('click', () => { playing = !playing; pp.querySelector('svg').innerHTML = icon(playing ? 'pause' : 'play'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); last = performance.now(); if (playing) requestAnimationFrame(tick); });
+    function tick(now){
+      if (!playing) return;
+      const dt = (now - last) / 1000; last = now;
+      let stall = false;
+      if (kind === 'quality') {
+        const cycle = (now / 1000) % 4;
+        stall = demo.dataset.state === 'before' ? cycle > 2.2 : (quality === 'High' && cycle > 3.3);
+      }
+      vid.classList.toggle('buffering', stall);
+      if (!stall) { t = (t + dt * 8) % dur; draw(); }
+      requestAnimationFrame(tick);
+    }
+
+    /* settings menu (quality demo) */
+    const gear = demo.querySelector('.gear'), menu = demo.querySelector('.menu');
+    function closeMenu(){ if (!menu) return; menu.classList.remove('open'); gear.classList.remove('on'); menu.querySelector('.main').hidden = false; menu.querySelector('.q').hidden = true; }
+    function applyQuality(){
+      if (kind !== 'quality') return;
+      const q = demo.dataset.state === 'after' ? quality : 'Automatic';
+      frame.style.filter = q === 'Low' ? 'blur(1.6px) saturate(.85)' : q === 'Medium' ? 'blur(.5px)' : '';
+      const sel = menu.querySelector(`[data-q="${quality}"]`);
+      demo.querySelector('.qbadge').textContent = (quality === 'Automatic' ? 'Auto · ' : quality + ' · ') + sel.dataset.r;
+      menu.querySelector('.qv').textContent = quality + ' ›';
+    }
+    if (menu) {
+      gear.addEventListener('click', e => { e.stopPropagation(); const o = !menu.classList.contains('open'); closeMenu(); menu.classList.toggle('open', o); gear.classList.toggle('on', o); });
+      menu.addEventListener('click', e => e.stopPropagation());
+      menu.querySelector('.toq').addEventListener('click', () => { menu.querySelector('.main').hidden = true; menu.querySelector('.q').hidden = false; });
+      menu.querySelector('.back').addEventListener('click', () => { menu.querySelector('.main').hidden = false; menu.querySelector('.q').hidden = true; });
+      menu.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+        quality = b.dataset.q; menu.querySelectorAll('[data-q]').forEach(x => x.classList.toggle('sel', x === b)); applyQuality(); setTimeout(closeMenu, 250);
+      }));
+      document.addEventListener('click', closeMenu);
+    } else gear.addEventListener('click', () => {});
+
+    /* captions on / off */
+    const cc = demo.querySelector('.cc'), cap = demo.querySelector('.cap');
+    cc.addEventListener('click', () => { if (!cap) return; cap.classList.toggle('hide'); cc.classList.toggle('off', cap.classList.contains('hide')); });
+
+    /* scrubbing, with a preview in the Smart Seek concept */
+    const ctl = demo.querySelector('.ctl');
+    const at = x => { const r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
+    const show = p => {
+      prev.style.left = Math.min(81, Math.max(19, p * 100)) + '%';
+      prev.style.backgroundPosition = (p * 100) + '% 30%';
+      prev.querySelector('em').textContent = fmt(p * dur);
+    };
+    bar.addEventListener('pointerdown', e => {
+      bar.setPointerCapture(e.pointerId); ctl.classList.add('seeking');
+      const move = ev => { const p = at(ev.clientX); t = p * dur; draw(); show(p); };
+      move(e);
+      const up = ev => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); ctl.classList.remove('seeking');
+        if (kind === 'seek') frame.style.backgroundPosition = (t / dur * 100) + '% 0'; };
+      bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+    });
+    applyQuality();
+  });
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
