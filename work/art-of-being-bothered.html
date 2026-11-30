@@ -36,7 +36,7 @@
   .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
   .id span{display:block;color:var(--muted)}
   .id span:first-child{color:var(--ink)}
-  .meta{position:fixed;left:var(--pad);bottom:var(--pad);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
+  .meta{position:absolute;left:var(--pad);top:calc(100vh - var(--pad));top:calc(100svh - var(--pad));transform:translateY(-100%);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
     max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
   .meta dt{color:var(--muted)}
   .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
@@ -138,7 +138,7 @@
   @media (max-width:900px){
     :root{--pad:20px}
     .id{position:absolute}
-    .meta{position:static;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
+    .meta{position:static;transform:none;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
     .theme{top:14px;right:12px}
     main{margin-left:0;padding:0 var(--pad)}
     .head{min-height:0;padding-top:140px}
@@ -415,9 +415,9 @@
   /* keep the fixed project details above the black footer */
   const meta = document.getElementById('meta'), foot = document.getElementById('contact');
   function lift(){
-    if (getComputedStyle(meta).position !== 'fixed') { meta.style.transform = ''; return; }
+    return;
     const over = innerHeight - foot.getBoundingClientRect().top;
-    meta.style.transform = over > 0 ? `translateY(${-over}px)` : '';
+    
   }
   addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); lift();
 
