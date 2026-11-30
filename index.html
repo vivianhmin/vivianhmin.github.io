@@ -179,7 +179,8 @@
 
   /* night: the hero turns into a night sky and the drawing into a constellation */
   :root[data-time="night"] .intro{--ink:#eef1ff;color:#eef1ff}
-  :root[data-time="night"] .face .lines{background:#eef1ff;filter:drop-shadow(0 0 2px rgba(190,210,255,.9)) drop-shadow(0 0 8px rgba(120,150,255,.35))}
+  :root[data-time="night"] .face .lines{-webkit-mask-image:url(new/assets/face-lines-thin.png);mask-image:url(new/assets/face-lines-thin.png);
+    background:#eef1ff;filter:drop-shadow(0 0 1.5px rgba(190,210,255,.8)) drop-shadow(0 0 7px rgba(120,150,255,.3))}
   :root[data-time="night"] .face .pupil{fill:#eef1ff}
   :root[data-time="night"] .face .glint{fill:#101a42}
   .face .nodes{display:none}
