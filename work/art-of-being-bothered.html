@@ -34,8 +34,13 @@
 
   /* ---------- fixed frame (same as home) ---------- */
   .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
-  .id span{display:block;color:var(--muted)}
-  .id span:first-child{color:var(--ink)}
+  .id a,.id span{display:block;color:var(--muted);text-decoration:none}
+  .id a{color:var(--ink)}
+  .id a:hover{text-decoration:underline;text-underline-offset:3px}
+  .id .disc{margin-top:1.3em}
+  .id{max-width:calc(var(--side) - 2 * var(--pad))}
+  .outcome{margin-top:clamp(18px,2.6vh,28px);max-width:44em;font-size:17px;line-height:1.45;display:flex;gap:14px;align-items:baseline}
+  .outcome b{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:none}
   .meta{position:absolute;left:var(--pad);top:calc(100vh - var(--pad));top:calc(100svh - var(--pad));transform:translateY(-100%);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
     max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
   .meta dt{color:var(--muted)}
@@ -137,11 +142,11 @@
 
   @media (max-width:900px){
     :root{--pad:20px}
-    .id{position:absolute}
+    .id{position:absolute;max-width:calc(100% - 90px)}
     .meta{position:static;transform:none;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
     .theme{top:14px;right:12px}
     main{margin-left:0;padding:0 var(--pad)}
-    .head{min-height:0;padding-top:140px}
+    .head{min-height:0;padding-top:190px}
     h1{font-size:clamp(36px,10vw,52px)}
     .lede{font-size:clamp(20px,5.4vw,26px);line-height:1.2}
     .sec{padding-top:110px}
@@ -193,11 +198,11 @@
 </head>
 <body>
 
-<a class="id" href="../" aria-label="Vivian Min — home">
-  <span>Vivian Min</span>
-  <span>Product Designer</span>
-  <span>In Pittsburgh Now</span>
-</a>
+<div class="id">
+  <a href="../" aria-label="Vivian Min — home">Vivian Min</a>
+  <span>The Art of Being Bothered</span>
+  <span class="disc">Book and Website Design</span>
+</div>
 
 <button class="theme" id="theme" aria-label="Switch to dark mode">
   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
@@ -209,6 +214,7 @@
     <p class="crumb rise"><a href="../#work">← Work</a></p>
     <h1 class="rise">The Art of Being Bothered</h1>
     <p class="lede rise">For 100 days, I documented one thing that bothered me and asked what I would do differently. It became 100 illustrations, a book, and a virtual museum — the Museum of Minor Miseries.</p>
+    <p class="outcome rise"><b>Outcome</b><span>100 illustrations, a digital catalogue and a walkable virtual museum — with printed tickets, brochures and 15 postcards.</span></p>
     <dl class="meta" id="meta">
       <div><dt>Role</dt><dd>Designer, illustrator &amp; curator</dd></div>
       <div><dt>Timeline</dt><dd>Aug 25 – Dec 2, 2026</dd></div>
