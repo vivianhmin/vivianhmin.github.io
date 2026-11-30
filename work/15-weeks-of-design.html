@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Weeks of Design — Vivian Min</title>
+<meta name="description" content="A semester as a 15-stop trip: fifteen illustrated souvenir magnets, a playable 3D journey and a refrigerator that holds them all.">
+<meta property="og:title" content="15 Weeks of Design — Vivian Min">
+<meta property="og:description" content="A semester of learning. A world of souvenirs.">
+<meta property="og:image" content="https://vivianmin.me/assets/15-weeks-of-design/social-preview.webp">
+<link rel="icon" href="../new/assets/favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter Tight';src:url(../new/assets/fonts/inter-tight.woff) format('woff');font-weight:100 900;font-display:swap}
+
+  :root{
+    --bg:#ffffff; --ink:#141414; --muted:#8c8a86; --line:#e4e2de; --soft:#f3f2ef;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    --side:31vw; --pad:32px;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- fixed frame (same as home) ---------- */
+  .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
+  .id a,.id span{display:block;color:var(--muted);text-decoration:none}
+  .id a{color:var(--ink)}
+  .id a:hover{text-decoration:underline;text-underline-offset:3px}
+  .id .disc{margin-top:1.3em}
+  .id{max-width:calc(var(--side) - 2 * var(--pad))}
+  .outcome{margin-top:clamp(18px,2.6vh,28px);max-width:44em;font-size:17px;line-height:1.45;display:flex;gap:14px;align-items:baseline}
+  .outcome b{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:none}
+  .meta{position:absolute;left:var(--pad);top:calc(100vh - var(--pad));top:calc(100svh - var(--pad));transform:translateY(-100%);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
+    max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
+  .meta dt{color:var(--muted)}
+  .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+  .theme:hover{background:var(--soft)}
+  .theme svg{width:22px;height:22px}
+  .theme .sun{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  :root[data-theme="dark"] .theme .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme .sun{display:block}
+    :root:not([data-theme="light"]) .theme .moon{display:none}
+  }
+
+  main{margin-left:var(--side);padding-right:96px}
+
+  /* ---------- header ---------- */
+  .head{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(40px,7vh,72px)}
+  .crumb{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .crumb a{text-decoration:none}
+  .crumb a:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,min(4.6vw,8vh),76px);line-height:1.02;letter-spacing:-.035em;
+    font-variation-settings:'opsz' 72;margin-bottom:clamp(16px,2.4vh,28px)}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.5vw,4vh),40px);line-height:1.16;letter-spacing:-.022em;
+    font-variation-settings:'opsz' 60;max-width:25em}
+
+  /* ---------- figures ---------- */
+  .fig{background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;transition:background .45s ease}
+  .fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fig:hover img{transform:scale(1.012)}
+  figure{margin:0}
+  figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stack{display:grid;gap:14px}
+  .shots{margin-top:56px;display:grid;gap:14px}
+
+  /* ---------- numbered sections: no. | title | text ---------- */
+  .sec{padding-top:clamp(120px,20vh,200px)}
+  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
+  .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
+    font-variation-settings:'opsz' 60}
+  .sec-h .txt p{font-size:17px;line-height:1.5}
+  .sec-h .txt p + p{margin-top:12px}
+  .sec-h .txt ul{list-style:none;margin-top:14px;font-size:16px;line-height:1.5}
+  .sec-h .txt li{position:relative;padding-left:15px}
+  .sec-h .txt li + li{margin-top:6px}
+  .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+  blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
+    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
+
+  /* stat rows */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+
+  /* constraints list */
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .list .d{color:var(--muted)}
+
+  /* outcome */
+  .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .big div{background:var(--soft);padding:28px 26px 30px;border-radius:4px;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:18px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* prev / next */
+  .pn{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(120px,20vh,200px);padding:22px 0 0;border-top:1px solid var(--line);font-size:15px}
+  .pn a,.pn span{text-decoration:none;display:grid;gap:2px}
+  .pn small{color:var(--muted);font-size:13px}
+  .pn .nx{text-align:right;color:var(--muted)}
+  .pn a:hover b{text-decoration:underline;text-underline-offset:3px}
+  .pn b{font-weight:400}
+
+  /* contact band */
+  .contact{margin-top:18vh;background:#000;color:#f1efeb;padding:36px var(--pad) 20px;min-height:26vh;min-height:26svh;display:flex;flex-direction:column}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;font-variation-settings:'opsz' 60}
+  .contact ul{list-style:none;margin-top:18px;font-size:15px;display:grid;gap:8px}
+  .contact a{color:#f1efeb;text-underline-offset:3px}
+  .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0;display:flex;justify-content:space-between}
+  .contact .foot a{color:#b9b6b0;text-decoration:none}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.92);display:grid;place-items:center;padding:4vh 4vw;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
+
+  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .id{position:absolute;max-width:calc(100% - 90px)}
+    .meta{position:static;transform:none;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
+    .theme{top:14px;right:12px}
+    main{margin-left:0;padding:0 var(--pad)}
+    .head{min-height:0;padding-top:190px}
+    h1{font-size:clamp(36px,10vw,52px)}
+    .lede{font-size:clamp(20px,5.4vw,26px);line-height:1.2}
+    .sec{padding-top:110px}
+    .sec-h{grid-template-columns:minmax(0,1fr);gap:10px}
+    .sec-h .no{padding-top:0}
+    blockquote,.list{margin-left:0}
+    .pair,.stats,.big{grid-template-columns:minmax(0,1fr)}
+    .list li{grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+    .list .d{grid-column:2}
+    .contact{margin-top:120px;padding:32px var(--pad) 20px}
+  }
+
+  .fig.free img{aspect-ratio:auto}
+  .sec-h .txt ul + p{margin-top:14px}
+  .video{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
+  .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
+  .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .shift .ar{color:var(--muted)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+  .flow i{font-style:normal;color:var(--muted);align-self:center}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end span{display:block}
+  .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
+  @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
+  .fig.free img{aspect-ratio:auto}
+  .visit{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
+  .visit:hover{background:var(--ink);color:var(--bg)}
+  .hero-action{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;margin-left:80px;max-width:24em}
+  .souvenirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:56px}
+  .souvenir{background:var(--soft);border:1px solid var(--line);padding:0 0 13px;text-align:left;min-width:0;cursor:pointer;color:inherit;font:inherit;border-radius:3px;overflow:hidden;transition:border-color .3s,transform .3s}
+  .souvenir:hover,.souvenir:focus-visible{border-color:var(--ink);transform:translateY(-3px)}
+  .souvenir img{aspect-ratio:1;object-fit:cover;width:100%}
+  .souvenir small{display:block;color:var(--muted);font-size:12px;line-height:1.3;margin:12px 12px 4px}
+  .souvenir strong{display:block;font-size:14px;font-weight:500;line-height:1.35;margin:0 12px;min-height:2.6em}
+  .souvenir[data-selected="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .week-detail{margin-top:14px;border-top:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px}
+  .week-detail strong{font-weight:500}
+  .week-detail .week-info{color:var(--muted)}
+  .game-visual{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.65fr);gap:14px;align-items:stretch}
+  .game-visual .fig{height:100%}.game-visual .fig img{height:100%;object-fit:cover}
+  .link-line{margin-top:28px;border-top:1px solid var(--line);padding-top:19px;display:flex;align-items:center;justify-content:space-between;gap:22px;font-size:16px}
+  .link-line strong{font-weight:500}
+  .link-line .sub{font-size:15px;color:var(--muted);margin-top:3px}
+  .final-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:14px;align-items:start}
+  .outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .outcomes div{border-top:1px solid var(--line);padding-top:16px}
+  .outcomes b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,62px);letter-spacing:-.03em;line-height:1.05}
+  .outcomes span{display:block;font-size:15px;color:var(--muted);margin-top:10px}
+  @media (max-width:1100px){ .souvenirs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:900px){ .pull{margin-left:0} .game-visual,.final-photo,.outcomes{grid-template-columns:minmax(0,1fr)} .week-detail{flex-direction:column;gap:4px} .souvenir strong{font-size:13px} }
+</style>
+</head>
+<body>
+
+<div class="id">
+  <a href="../" aria-label="Vivian Min — home">Vivian Min</a>
+  <span>15 Weeks of Design</span>
+  <span class="disc">Experience Design</span>
+</div>
+
+<button class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<main>
+  <header class="head">
+    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <h1 class="rise">15 Weeks of Design</h1>
+    <p class="lede rise">A semester of learning, a world of souvenirs. I turned my first fifteen weeks of design school into a trip — one destination and one illustrated magnet per week — and brought it home on a refrigerator.</p>
+    <p class="outcome rise"><b>Outcome</b><span>Fifteen handmade 5 × 5 cm magnets, a playable 3D journey used as the final presentation, and a refrigerator board that holds the whole semester.</span></p>
+    <div class="hero-action rise"><a class="visit" href="../15-weeks-of-design/" target="_blank" rel="noopener">Experience the 3D journey <span aria-hidden="true">↗</span></a><span style="color:var(--muted);font-size:15px">Interactive · Sound on</span></div>
+    <dl class="meta" id="meta">
+      <div><dt>Role</dt><dd>Designer, illustrator &amp; maker</dd></div>
+      <div><dt>Year</dt><dd>Fall 2026</dd></div>
+      <div><dt>Context</dt><dd>CMU · Design Principles &amp; Practices</dd></div>
+      <div><dt>Deliverables</dt><dd>15 magnets, 3D game, physical display</dd></div>
+    </dl>
+  </header>
+
+  <figure class="fig free rise"><img src="../assets/15-weeks-of-design/cover.webp" alt="Fifteen colorful illustrated magnets on a printed pale-blue retro refrigerator mounted on a black steel board" width="900" height="1200" style="max-height:88vh;object-fit:cover;object-position:center 40%;width:100%"></figure>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">01</span>
+      <h2>A semester as a journey</h2>
+      <div class="txt">
+        <p>For the Design Principles &amp; Practices final, we were asked to reflect on what it means to design — and to express it in a way that felt personal.</p>
+        <p>I collect fridge magnets when I travel. They're small, ordinary objects, but each holds the memory of a place and what I found there. So I asked: <b>what if every week were a destination, and every lesson a souvenir?</b></p>
+      </div>
+    </div>
+    <blockquote class="pull rise">I didn't want to simply summarize fifteen weeks. I wanted to bring the journey home.</blockquote>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">02</span>
+      <h2>One week, one souvenir</h2>
+      <div class="txt">
+        <p>Each week became a small, recognizable object: a measuring tape for anthropometry, a camera for 3D modeling, an hourglass for transition design, my own face inside a sketchbook for drawing class.</p>
+        <p>All fifteen share a risograph-inspired texture, but each stop has its own color and identity. Tap a souvenir to see its week.</p>
+      </div>
+    </div>
+    <div class="souvenirs rise" id="souvenir-grid" aria-label="Fifteen illustrated weekly souvenirs"></div>
+    <div class="week-detail rise" id="week-detail" aria-live="polite"><strong>Week 01 · First Week of Class</strong><span class="week-info">Aug 24 · World map</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">03</span>
+      <h2>From screen to object</h2>
+      <div class="txt">
+        <p>Each illustration was printed, trimmed and made into a 5 × 5 cm magnet. A collection of digital images became something I could touch, rearrange and keep.</p>
+        <p>The small size made every detail matter — each object had to stay clear next to fourteen others.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/making-magnets.webp" alt="Hand-cutting and assembling printed magnets on a black gridded cutting mat" width="1152" height="1536" loading="lazy"></div><figcaption>Cutting and assembling the magnets.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/printed-magnets.webp" alt="Fifteen finished colorful square magnets arranged on a gridded cutting mat" width="1152" height="1536" loading="lazy"></div><figcaption>All fifteen, before they found their place.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">04</span>
+      <h2>Making the journey playable</h2>
+      <div class="txt">
+        <p>I wanted the presentation itself to feel like travel, so I built a small 3D game: a planet with fifteen destinations, an explorer, and a landmark for each week.</p>
+        <p>On arrival, a flag marks the stop and a Polaroid reveals the souvenir, while the sky shifts from morning to sunset to night as the semester unfolds. Instead of clicking through slides, I traveled — and placed each matching magnet on the real refrigerator as I went.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="game-visual">
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/game-planet.webp" alt="3D travel-game planet with miniature destinations and an explorer" width="1600" height="759" loading="lazy"></div><figcaption>A playable world for the fifteen weekly stops.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/game-start.webp" alt="15 Weeks of Design game title screen with Click to travel" width="518" height="550" loading="lazy"></div><figcaption>The title screen.</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/game-week-1.webp" alt="Game showing the first souvenir collected: a world map Polaroid" width="1142" height="730" loading="lazy"></div><figcaption>Each destination rewards a souvenir Polaroid.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/game-week-3.webp" alt="Week three in the game: the explorer with the sketchbook Polaroid" width="1154" height="750" loading="lazy"></div><figcaption>Every landmark connects to a real magnet.</figcaption></figure>
+      </div>
+      <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/presentation-setup.webp" alt="The game on a monitor beside a black steel board where the magnets are being placed" width="576" height="323" loading="lazy"></div><figcaption>Presenting: travel on the screen, collect on the board.</figcaption></figure>
+    </div>
+    <div class="link-line rise"><div><strong>Try the journey</strong><p class="sub">Explore fifteen stops and collect the whole semester.</p></div><a class="visit" href="../15-weeks-of-design/" target="_blank" rel="noopener">Launch game <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">05</span>
+      <h2>Bringing it home</h2>
+      <div class="txt">
+        <p>At the end of the trip, the souvenirs came home. I printed a pale-blue retro refrigerator, mounted it on an 11 × 17 inch steel board, and the fifteen magnets found their places on its doors.</p>
+        <p>The game and the board told the same story in two ways: one animated and navigable, the other quiet and tangible.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="final-photo">
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/finished-fridge.webp" alt="Completed steel board with a pale-blue refrigerator and fifteen colorful magnets" width="1152" height="1536" loading="lazy"></div><figcaption>The finished board: fifteen lessons on one refrigerator.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/game-complete.webp" alt="Game completion screen showing all fifteen souvenir Polaroids" width="709" height="1536" loading="lazy"></div><figcaption>The digital journey, complete.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">06</span>
+      <h2>What stayed with me</h2>
+      <div class="txt">
+        <p>The project started with something I already loved — collecting souvenirs — and became a way to make sense of everything I'd learned, moving between illustration, fabrication, storytelling and interaction.</p>
+        <p>I came to design school from a very different background. Fifteen weeks later, I had fifteen small reminders that design doesn't have to stay in one medium: it can turn an experience into an object, a story into an interaction, and a semester into something I can carry with me.</p>
+      </div>
+    </div>
+    <div class="outcomes rise">
+      <div><b>15</b><span>Weeks translated into illustrated objects</span></div>
+      <div><b>2</b><span>Connected experiences: a playable journey and a physical collection</span></div>
+      <div><b>1</b><span>Refrigerator holding the whole semester</span></div>
+    </div>
+    <blockquote class="pull rise">The value of a souvenir isn't in the object alone. It's in what it lets you remember.</blockquote>
+  </section>
+
+  <nav class="pn" aria-label="More work">
+    <a href="art-of-being-bothered.html"><small>← Previous</small><b>The Art of Being Bothered</b></a>
+    <span class="nx"><small>Next →</small><b>Coming soon</b></span>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Let's connect the dots.</h2>
+  <ul>
+    <li><a href="mailto:vivian.h.min@gmail.com">Email</a></li>
+    <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <p class="foot"><span>Vivian Min © 2026</span><a href="#top" id="top-link">↑ Top</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  const btn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* keep the fixed project details above the black footer */
+  const meta = document.getElementById('meta'), foot = document.getElementById('contact');
+  function lift(){
+    return;
+    const over = innerHeight - foot.getBoundingClientRect().top;
+    
+  }
+  addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); lift();
+
+  document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
+
+  /* click an image to see it larger */
+  const lb = document.getElementById('lb'), big = lb.querySelector('img');
+  document.querySelectorAll('.fig img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; lb.classList.add('on');
+  }));
+  const close = () => lb.classList.remove('on');
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+
+
+
+  /* weekly souvenirs */
+  const weeks=[
+['08/24','First Week of Class','World map'],['08/31','Systematic Design','Gear'],['09/09','Drawing with Matt','Sketchbook & pencil'],['09/14','Meaningful Stuff','Blue travel book'],['09/21','Anthropometry Lab','Measuring tape'],['09/28','Emotions & Objects','Scotty plush'],['10/05','Human Factors Poster','Activity rings'],['10/14','Fall Break','Statue of Liberty'],['10/19','Photography with Dylan','Polaroid'],['10/26','3D Modeling','Camera'],['11/02','Service Design','Service map'],['11/09','Transition Design','Hourglass'],['11/16','Mapping','Life curve graph'],['11/23','Thanksgiving','Pumpkin pie'],['11/30','Last Week of Class','Presentation screen']];
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const sgrid = document.getElementById('souvenir-grid'), sdetail = document.getElementById('week-detail');
+  weeks.forEach(([date, course, object], i) => {
+    const n = String(i + 1).padStart(2, '0'), [m, d] = date.split('/'), when = `${MONTHS[+m - 1]} ${+d}`;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'souvenir'; b.dataset.selected = i === 0;
+    b.setAttribute('aria-label', `Week ${i + 1}: ${course}, ${object}`);
+    b.innerHTML = `<img loading="lazy" src="../assets/15-weeks-of-design/week-${n}.webp" alt="${object} souvenir illustration"><small>WEEK ${n}</small><strong>${object}</strong>`;
+    b.addEventListener('click', () => {
+      sgrid.querySelectorAll('.souvenir').forEach(x => x.dataset.selected = 'false'); b.dataset.selected = 'true';
+      sdetail.innerHTML = `<strong>Week ${n} · ${course}</strong><span class="week-info">${when} · ${object}</span>`;
+    });
+    sgrid.appendChild(b);
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+</body>
+</html>

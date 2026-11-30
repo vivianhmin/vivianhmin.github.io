@@ -1,0 +1,107 @@
+[
+  {
+    "week": 1,
+    "date": "8/24",
+    "course": "First Week of Class",
+    "object": "World map",
+    "image": "week-01.webp"
+  },
+  {
+    "week": 2,
+    "date": "8/31",
+    "course": "Systematic Design",
+    "object": "Gear",
+    "image": "week-02.webp"
+  },
+  {
+    "week": 3,
+    "date": "9/9",
+    "course": "Drawing with Matt",
+    "object": "Sketchbook & pencil",
+    "image": "week-03.webp"
+  },
+  {
+    "week": 4,
+    "date": "9/14",
+    "course": "Meaningful Stuff",
+    "object": "Travel book",
+    "image": "week-04.webp"
+  },
+  {
+    "week": 5,
+    "date": "9/21",
+    "course": "Anthropometry Lab",
+    "object": "Measuring tape",
+    "image": "week-05.webp"
+  },
+  {
+    "week": 6,
+    "date": "9/28",
+    "course": "Emotions & Objects",
+    "object": "Scotty plush",
+    "image": "week-06.webp"
+  },
+  {
+    "week": 7,
+    "date": "10/5",
+    "course": "Human Factors Poster",
+    "object": "Activity rings",
+    "image": "week-07.webp"
+  },
+  {
+    "week": 8,
+    "date": "10/14",
+    "course": "Fall Break",
+    "object": "Statue of Liberty",
+    "image": "week-08.webp"
+  },
+  {
+    "week": 9,
+    "date": "10/19",
+    "course": "Photography with Dylan",
+    "object": "Polaroid",
+    "image": "week-09.webp"
+  },
+  {
+    "week": 10,
+    "date": "10/26",
+    "course": "3D Modeling",
+    "object": "Camera",
+    "image": "week-10.webp"
+  },
+  {
+    "week": 11,
+    "date": "11/2",
+    "course": "Service Design",
+    "object": "Service map",
+    "image": "week-11.webp"
+  },
+  {
+    "week": 12,
+    "date": "11/9",
+    "course": "Transition Design",
+    "object": "Hourglass",
+    "image": "week-12.webp"
+  },
+  {
+    "week": 13,
+    "date": "11/16",
+    "course": "Mapping",
+    "object": "Life curve graph",
+    "image": "week-13.webp"
+  },
+  {
+    "week": 14,
+    "date": "11/23",
+    "course": "Thanksgiving",
+    "object": "Pumpkin pie",
+    "image": "week-14.webp"
+  },
+  {
+    "week": 15,
+    "date": "11/30",
+    "course": "Last Week of Class",
+    "object": "Presentation screen",
+    "image": "week-15.webp"
+  }
+]
