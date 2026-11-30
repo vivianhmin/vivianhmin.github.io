@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fac4dc">
+  <meta name="description" content="A semester of learning, a world of souvenirs. Travel through Vivian's fifteen weeks of design and collect a little memory from every stop.">
+  <title>15 Weeks of Design — Vivian Min</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='%23a9dacf'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23eaa8b6' stroke='%23522a43' stroke-width='2'/%3E%3Cpath d='M14 32h36M32 14c-14 10-14 26 0 36M32 14c14 10 14 26 0 36' fill='none' stroke='%23522a43' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" href="./assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body data-state="intro" data-sky="day">
+  <main id="app" aria-label="15 Weeks of Design travel game">
+    <div id="sky-backdrop" aria-hidden="true">
+      <div class="sky-layer sky-day"><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="cloud cloud-three"></span></div>
+      <div class="sky-layer sky-sunset"><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="cloud cloud-three"></span></div>
+      <div class="sky-layer sky-night"><span class="sky-moon"></span></div>
+    </div>
+    <canvas id="world-canvas" tabindex="0" aria-label="A three-dimensional planet with fifteen design destinations. Use the arrow keys to explore and Space to jump."></canvas>
+    <div class="screen-grain" aria-hidden="true"></div>
+    <div class="screen-frame" aria-hidden="true"></div>
+
+    <section id="intro" class="intro" aria-labelledby="game-title">
+      <div class="intro-copy">
+        <h1 id="game-title" class="game-logo" aria-label="15 Weeks of Design">
+          <span class="title-line" aria-hidden="true">
+            <span class="title-word"><span class="title-letter letter-yellow" data-letter="1">1</span><span class="title-letter letter-orange" data-letter="5">5</span></span>
+            <span class="title-word"><span class="title-letter letter-pink" data-letter="W">W</span><span class="title-letter letter-blue" data-letter="E">E</span><span class="title-letter letter-green" data-letter="E">E</span><span class="title-letter letter-yellow" data-letter="K">K</span><span class="title-letter letter-orange" data-letter="S">S</span></span>
+          </span>
+          <span class="title-line" aria-hidden="true">
+            <span class="title-word"><span class="title-letter letter-blue" data-letter="O">O</span><span class="title-letter letter-pink" data-letter="F">F</span></span>
+            <span class="title-word"><span class="title-letter letter-green" data-letter="D">D</span><span class="title-letter letter-yellow" data-letter="E">E</span><span class="title-letter letter-orange" data-letter="S">S</span><span class="title-letter letter-pink" data-letter="I">I</span><span class="title-letter letter-blue" data-letter="G">G</span><span class="title-letter letter-green" data-letter="N">N</span></span>
+          </span>
+        </h1>
+        <p class="intro-description">A semester of learning.<br>A world of souvenirs.</p>
+        <button id="start-btn" class="button button-primary start-button" type="button">
+          <span>Click to travel</span>
+          <span class="button-spark" aria-hidden="true">✦</span>
+        </button>
+        <p class="sound-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9 13 5v14l-4-4H5V9h4Zm7-1c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg> A little music for the journey</p>
+      </div>
+    </section>
+
+    <header id="hud" class="hud" aria-label="Collection and game settings" hidden>
+      <div class="hud-actions">
+        <div class="camera-controls" role="group" aria-label="Camera controls">
+          <button id="zoom-out-btn" class="icon-button" data-camera-action="zoom-out" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button id="zoom-in-btn" class="icon-button" data-camera-action="zoom-in" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button id="reset-view-btn" class="icon-button" data-camera-action="reset" type="button" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+        </div>
+        <button id="collection-btn" class="collection-counter" type="button" aria-label="Open your souvenir collection">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 7h18v17H5zM10 7V4h8v3"/><path d="M10 14h8m-8 5h5"/></svg>
+          <span class="counter-copy"><strong id="collection-count">0 / 15</strong><span>souvenirs</span></span>
+        </button>
+        <button id="music-btn" class="icon-button music-button" type="button" aria-label="Mute music and sound" aria-pressed="true" title="Music on / off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9 13 5v14l-4-4H5V9h4Zm7-1c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg><span class="sr-only button-label">Music on</span></button>
+        <button id="fullscreen-btn" class="icon-button" type="button" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span class="sr-only">Fullscreen</span></button>
+      </div>
+    </header>
+
+    <div id="controls-bar" class="controls-bar tutorial-overlay" aria-labelledby="tutorial-title" hidden>
+      <section class="tutorial-card">
+        <span class="tutorial-badge" aria-hidden="true">✦</span>
+        <h2 id="tutorial-title">Your journey starts here.</h2>
+        <p class="tutorial-description">Explore the planet. Collect a souvenir from every week.</p>
+        <div class="keyboard-hints" aria-label="Keyboard controls">
+          <div class="key-hint"><span class="tutorial-key"><span class="arrow-key-cluster" aria-hidden="true"><kbd>↑</kbd><span><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span></span></span><span><span class="sr-only">Arrow keys: </span>Move</span></div>
+          <div class="key-hint"><span class="tutorial-key"><kbd class="space-key">Space</kbd></span><span>Jump</span></div>
+          <div class="key-hint"><span class="tutorial-key"><kbd class="enter-key">Enter</kbd></span><span>Travel</span></div>
+        </div>
+        <p class="camera-hints"><span>Scroll / drag to rotate</span><span>Pinch or + / − to zoom</span></p>
+        <button id="travel-btn" class="button button-primary travel-button" type="button">Start the journey</button>
+      </section>
+    </div>
+
+    <nav id="touch-controls" class="touch-controls" aria-label="Movement controls">
+      <div class="d-pad">
+        <button type="button" data-key="ArrowUp" class="d-up" aria-label="Move forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+        <button type="button" data-key="ArrowLeft" class="d-left" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button type="button" data-key="ArrowDown" class="d-down" aria-label="Move backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" data-key="ArrowRight" class="d-right" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <button type="button" data-key="Space" class="touch-jump">Jump</button>
+    </nav>
+
+    <aside id="arrival" class="arrival-panel" hidden aria-labelledby="souvenir-title souvenir-course">
+      <figure class="polaroid-card">
+        <div class="polaroid-photo"><img id="souvenir-image" src="./assets/magnets/week-01.webp" alt="A souvenir from this week's destination" width="768" height="768"></div>
+        <figcaption>
+          <p id="souvenir-title" class="souvenir-title">Week 1</p>
+          <p id="souvenir-course" class="souvenir-course">First Week of Class</p>
+        </figcaption>
+      </figure>
+      <div class="arrival-actions">
+        <p class="next-question">Ready to travel to the next city?</p>
+        <button id="next-btn" class="button button-primary" type="button">Let’s go</button>
+      </div>
+    </aside>
+
+    <div id="camera-flash" class="camera-flash" aria-hidden="true"></div>
+    <p id="travel-status" class="travel-status" hidden aria-live="polite"></p>
+    <p id="loading-status" class="loading-status" aria-live="polite">Packing your souvenirs<span class="loading-dots" aria-hidden="true">…</span></p>
+
+    <section id="ending" class="ending" hidden aria-labelledby="ending-title">
+      <div class="ending-content">
+        <p class="eyebrow ending-eyebrow"><span aria-hidden="true">✦</span> FIFTEEN LITTLE SOUVENIRS <span aria-hidden="true">✦</span></p>
+        <h2 id="ending-title">You have completed<br>your journey.</h2>
+        <p class="ending-thought">A semester to carry with you.</p>
+        <div id="ending-gallery" class="ending-gallery" aria-label="Your fifteen collected souvenirs"></div>
+        <p class="ending-question">Bring your souvenirs home.</p>
+        <button id="fridge-btn" class="button button-primary fridge-entry-button" type="button">Let’s put them on your fridge</button>
+        <div class="ending-actions">
+          <button id="restart-btn" class="button button-quiet" type="button">Travel again</button>
+          <button id="ending-close-btn" class="button button-quiet" type="button">Back to the planet</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection-modal" class="collection-modal" role="dialog" aria-modal="true" aria-labelledby="collection-title" hidden>
+      <div class="collection-sheet">
+        <button id="collection-close" class="icon-button collection-close" type="button" aria-label="Close collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <p class="eyebrow">A LITTLE SOMETHING FROM EVERY STOP</p>
+        <h2 id="collection-title">Your souvenir collection</h2>
+        <p class="collection-subtitle">A world of things to take with you.</p>
+        <div id="collection-grid" class="collection-grid"></div>
+        <button id="collection-fridge-btn" class="button button-primary collection-fridge-button" type="button" hidden>Let’s put them on your fridge</button>
+      </div>
+    </section>
+
+    <section id="fridge-game" class="fridge-game" hidden aria-label="Put your fifteen souvenirs on your fridge in week order">
+      <header class="fridge-header">
+        <button id="fridge-back" class="button button-quiet fridge-back" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>
+          <span>Back to the planet</span>
+        </button>
+        <div class="fridge-heading"><h2>Your semester, at home.</h2></div>
+        <div class="fridge-tools">
+          <button id="fridge-music" class="icon-button music-button" type="button" aria-label="Mute music and sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9 13 5v14l-4-4H5V9h4Zm7-1c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg></button>
+          <button id="fridge-fullscreen" class="icon-button" type="button" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+        </div>
+      </header>
+      <div class="fridge-progress" aria-label="Fridge progress"><strong id="fridge-count">0 / 15</strong><span>on your fridge</span></div>
+      <aside id="fridge-tray" class="fridge-tray" aria-label="Choose a souvenir">
+        <div class="fridge-next"><span class="fridge-next-label">NEXT SOUVENIR</span><h3 id="fridge-next-week">Week 1</h3><p id="fridge-next-course">First Week of Class</p></div>
+        <p class="fridge-instruction">Drag to the fridge, or tap. In week order!</p>
+        <div id="fridge-rack" class="fridge-rack" role="group" aria-label="Your shuffled souvenirs"></div>
+        <p id="fridge-feedback" class="fridge-feedback" role="status" aria-live="polite">Start with your first week.</p>
+      </aside>
+      <div id="fridge-confetti" class="fridge-confetti" aria-hidden="true"></div>
+      <section id="fridge-finish" class="fridge-finish" hidden aria-labelledby="fridge-finish-title">
+        <div class="fridge-finish-card">
+          <span class="fridge-finish-badge" aria-hidden="true">✦ 15 / 15 ✦</span>
+          <h2 id="fridge-finish-title">You brought your<br>semester home!</h2>
+          <p>All fifteen souvenirs found their place.</p>
+          <button id="fridge-finish-back" class="button button-primary" type="button">Back to the planet</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="./js/game.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62852305aff67bc',t:'MTc5NjAyNTY1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62852305aff67bc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,2 @@
+Arrival cheer: yay.mp3 is an unchanged copy of Vivian's uploaded freesound_community-yay-6120.mp3, supplied for use as the game's collection sound. It plays at its original pitch and speed.
+Completion applause, tonal accents, and crowd whoops are generated procedurally by celebration-audio.js. No runtime speech service is used.
