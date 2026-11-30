@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivian Min — Product Designer</title>
+<meta name="description" content="Vivian Min is a product designer in Pittsburgh with a decade of experience across hospitality, travel and enterprise technology.">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<script>
+  // apply the saved theme before first paint
+  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  @font-face{font-family:'Newsreader';src:url(assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter Tight';src:url(assets/fonts/inter-tight.woff) format('woff');font-weight:100 900;font-display:swap}
+
+  :root{
+    --bg:#ffffff; --ink:#141414; --muted:#8c8a86; --line:#e4e2de; --soft:#f3f2ef;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    --side:31vw; --pad:32px;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+  a{color:inherit}
+
+  /* ---------- fixed frame ---------- */
+  .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3}
+  .id span{display:block;color:var(--muted)}
+  .id span:first-child{color:var(--ink)}
+  .nav{position:fixed;left:var(--pad);bottom:var(--pad);z-index:20;list-style:none;font-size:17px;line-height:1.35;will-change:transform}
+  .nav a{text-decoration:none;color:var(--muted);transition:color .3s}
+  .nav a:hover,.nav a.on{color:var(--ink)}
+  .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+  .theme:hover{background:var(--soft)}
+  .theme svg{width:22px;height:22px}
+  .theme .sun{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  :root[data-theme="dark"] .theme .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme .sun{display:block}
+    :root:not([data-theme="light"]) .theme .moon{display:none}
+  }
+
+  /* ---------- content column ---------- */
+  main{margin-left:var(--side);padding-right:var(--pad)}
+  section{scroll-margin-top:24px}
+
+  /* 01 intro */
+  .intro{height:calc(100vh - 96px);height:calc(100svh - 96px);min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:100px 0 clamp(36px,6vh,64px)}
+  .face{position:relative;width:min(24vw,30vh,330px);min-width:140px;aspect-ratio:460/540;margin:0 0 clamp(10px,2vh,26px) -1%}
+  .face .lines{position:absolute;inset:0;background:var(--ink);transition:background .45s ease;
+    -webkit-mask:url(assets/face-lines.png) center / 100% 100% no-repeat;mask:url(assets/face-lines.png) center / 100% 100% no-repeat}
+  .face svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .face .pupil{fill:var(--ink);transition:fill .45s ease}
+  .face .glint{fill:var(--bg);transition:fill .45s ease}
+  .hello{font-family:var(--serif);font-weight:300;font-size:clamp(44px,min(5.6vw,9vh),90px);line-height:1;letter-spacing:-.035em;
+    font-variation-settings:'opsz' 72;margin-bottom:clamp(14px,2vh,28px)}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.9vw,4.4vh),46px);line-height:1.13;letter-spacing:-.025em;
+    font-variation-settings:'opsz' 60;max-width:24em}
+
+  /* 02 work: three columns that peek in under the intro */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 14px}
+  .card .ph{aspect-ratio:3/4;background:var(--soft);display:grid;place-items:center;color:var(--muted);
+    font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:background .45s ease}
+  .card h3{font-weight:400;font-size:16px;margin-top:12px}
+  .card p{color:var(--muted);font-size:16px}
+
+  /* 03 about + experiences: label | text inside the content column */
+  .split{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:24px}
+  .split > .label{color:var(--muted);font-size:20px;font-weight:400}
+  .about{padding-top:24vh}
+  .about .say{font-size:19px;line-height:1.45;max-width:30em}
+  .about .say + .say{margin-top:14px}
+  .exp{padding-top:22vh}
+  .rows{list-style:none;border-top:1px solid var(--line)}
+  .row{border-bottom:1px solid var(--line)}
+  .row-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 104px;gap:16px;align-items:center;
+    padding:28px 0;font-size:16px;transition:color .3s}
+  .row-h .when{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row-h .role small{display:block;color:var(--muted);font-size:inherit}
+  .rows:hover .row:not(.open) .row-h{color:var(--muted)}
+  .row-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+  .row-d > div{overflow:hidden}
+  .row-d .in{padding:0 0 28px;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease}
+  .row-d .where{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .row-d ul{list-style:none;font-size:15px;line-height:1.5}
+  .row-d li{position:relative;padding-left:15px}
+  .row-d li + li{margin-top:7px}
+  .row-d li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+  .row-d li.sub{padding-left:0;color:var(--muted);font-size:13px;letter-spacing:.04em;margin-top:14px}
+  .row-d li.sub:first-child{margin-top:0}
+  .row-d li.sub::before{display:none}
+  .row.open .row-d{grid-template-rows:1fr}
+  .row.open .row-d .in{opacity:1;transform:none;transition-delay:.08s}
+  .hint{color:var(--muted);font-size:13px;margin-top:14px}
+
+  /* 04 contact: black band across the full width */
+  .contact{margin-top:22vh;background:#000;color:#f1efeb;padding:64px var(--pad) var(--pad);min-height:52vh;min-height:52svh;
+    display:flex;flex-direction:column}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;
+    font-variation-settings:'opsz' 60}
+  .contact ul{list-style:none;margin-top:34px;font-size:15px;display:grid;gap:8px}
+  .contact a{color:#f1efeb;text-underline-offset:3px}
+  .contact .foot{margin-top:auto;padding-top:60px;font-size:14px;color:#b9b6b0}
+
+  .rise{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+  /* ---------- tablet & phone ---------- */
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .id{position:absolute}
+    .nav{display:none}
+    .theme{top:14px;right:12px}
+    main{margin-left:0;padding:0 var(--pad)}
+    .intro{height:auto;min-height:calc(100svh - 70px);padding-top:120px}
+    .face{width:min(50vw,26vh,250px)}
+    .hello{font-size:clamp(38px,11vw,56px)}
+    .lede{font-size:clamp(20px,5.6vw,26px);line-height:1.18}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
+    .split{grid-template-columns:minmax(0,1fr);gap:18px}
+    .about{padding-top:110px} .exp{padding-top:90px}
+    .about .say{font-size:18px}
+    .row-h{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:20px 0}
+    .row-h .role{grid-column:1;grid-row:2;color:var(--muted);font-size:15px}
+    .row-h .when{grid-column:2;grid-row:1 / 3;align-self:start;font-size:15px}
+    .contact{margin-top:120px;padding:56px var(--pad) var(--pad)}
+  }
+  @media (max-width:520px){ .grid{grid-template-columns:minmax(0,1fr)} }
+</style>
+</head>
+<body>
+
+<header class="id" aria-label="Vivian Min">
+  <span>Vivian Min</span>
+  <span>Product Designer</span>
+  <span>In Pittsburgh Now</span>
+</header>
+
+<nav aria-label="Sections">
+  <ol class="nav" id="nav">
+    <li><a href="#intro" data-for="intro" class="on">01. Intro</a></li>
+    <li><a href="#work" data-for="work">02. Work</a></li>
+    <li><a href="#about" data-for="about">03. About</a></li>
+    <li><a href="#contact" data-for="contact">04. Contact</a></li>
+  </ol>
+</nav>
+
+<button class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<main>
+  <!-- 01 Intro -->
+  <section class="intro" id="intro">
+    <div class="face rise" id="face" role="img" aria-label="Line drawing of Vivian">
+      <svg viewBox="0 0 460 540" aria-hidden="true">
+        <defs>
+          <clipPath id="eyeL"><path d="M166.1 339.5 L165.8 340.7 L165.5 341.9 L165.1 343.0 L164.7 344.2 L164.4 345.3 L164.0 346.4 L163.7 347.5 L163.3 348.6 L162.9 349.7 L162.5 350.8 L162.1 351.9 L161.7 352.9 L161.2 354.0 L160.7 355.0 L160.2 356.1 L159.6 357.1 L159.0 358.1 L158.4 359.1 L157.7 360.0 L157.0 360.9 L156.3 361.8 L155.5 362.7 L154.7 363.5 L153.9 364.3 L153.0 365.1 L152.1 365.9 L151.2 366.6 L150.2 367.3 L149.3 368.0 L148.3 368.6 L147.3 369.3 L146.3 369.9 L145.3 370.5 L144.3 371.1 L143.2 371.6 L142.1 372.2 L141.0 372.7 L139.9 373.1 L138.7 373.6 L137.6 374.0 L136.4 374.3 L135.2 374.6 L134.0 374.9 L132.7 375.1 L131.5 375.2 L130.3 375.3 L129.0 375.3 L127.7 375.2 L126.5 375.0 L125.3 374.8 L124.0 374.6 L122.8 374.2 L121.6 373.9 L120.5 373.4 L119.3 373.0 L118.2 372.5 L117.1 371.9 L116.0 371.4 L114.9 370.8 L113.8 370.2 L112.7 369.6 L111.7 368.9 L110.6 368.3 L109.6 367.6 L108.5 366.9 L107.5 366.2 L106.4 365.5 L105.4 364.7 L104.4 363.9 L103.4 363.1 L102.4 362.2 L101.4 361.3 L100.5 360.4 L99.6 359.4 L98.7 358.4 L97.9 357.4 L97.1 356.3 L96.3 355.2 L95.6 354.0 L95.0 352.8 L94.4 351.5 L93.9 350.3 L93.4 349.0 L93.0 347.7 L92.7 346.3 L92.4 345.0 L92.1 343.6 L91.9 342.3 L91.8 340.9 L91.8 339.5 L91.8 338.1 L91.8 336.7 L91.9 335.3 L92.1 334.0 L92.4 332.6 L92.7 331.2 L93.1 329.9 L93.5 328.6 L94.0 327.3 L94.6 326.1 L95.3 324.9 L96.0 323.7 L96.9 322.6 L97.7 321.5 L98.6 320.5 L99.6 319.6 L100.6 318.7 L101.7 317.9 L102.8 317.1 L103.9 316.4 L105.1 315.7 L106.2 315.1 L107.3 314.5 L108.5 313.9 L109.6 313.4 L110.7 312.9 L111.8 312.4 L112.9 311.9 L114.0 311.4 L115.0 311.0 L116.1 310.4 L117.1 309.9 L118.1 309.4 L119.1 308.9 L120.1 308.3 L121.2 307.8 L122.2 307.2 L123.3 306.7 L124.4 306.1 L125.5 305.7 L126.7 305.2 L127.9 304.8 L129.0 304.4 L130.3 304.1 L131.5 303.9 L132.7 303.7 L134.0 303.6 L135.3 303.6 L136.5 303.7 L137.8 303.8 L139.0 304.0 L140.3 304.3 L141.5 304.6 L142.7 305.0 L143.9 305.4 L145.1 305.9 L146.2 306.4 L147.4 307.0 L148.5 307.5 L149.6 308.1 L150.7 308.7 L151.8 309.3 L152.9 310.0 L154.0 310.6 L155.1 311.3 L156.2 312.1 L157.3 312.8 L158.3 313.6 L159.3 314.4 L160.3 315.3 L161.3 316.2 L162.2 317.2 L163.0 318.2 L163.8 319.3 L164.6 320.4 L165.2 321.6 L165.8 322.8 L166.3 324.0 L166.7 325.3 L167.0 326.6 L167.2 327.9 L167.3 329.2 L167.4 330.6 L167.4 331.9 L167.3 333.2 L167.1 334.5 L166.9 335.8 L166.7 337.0 L166.4 338.3Z"/></clipPath>
+          <clipPath id="eyeR"><path d="M327.4 341.0 L327.2 342.3 L327.0 343.7 L326.8 345.0 L326.5 346.3 L326.1 347.5 L325.6 348.8 L325.2 350.0 L324.6 351.2 L324.0 352.4 L323.4 353.5 L322.7 354.6 L322.0 355.7 L321.3 356.7 L320.5 357.8 L319.8 358.8 L319.0 359.7 L318.2 360.7 L317.3 361.6 L316.5 362.5 L315.7 363.4 L314.9 364.3 L314.0 365.2 L313.2 366.0 L312.3 366.9 L311.5 367.8 L310.6 368.6 L309.7 369.5 L308.8 370.3 L307.8 371.2 L306.9 372.0 L305.9 372.8 L304.9 373.6 L303.8 374.3 L302.7 375.0 L301.6 375.7 L300.5 376.2 L299.3 376.8 L298.0 377.2 L296.8 377.6 L295.5 378.0 L294.2 378.2 L292.9 378.3 L291.6 378.4 L290.3 378.3 L289.0 378.2 L287.7 378.0 L286.4 377.8 L285.2 377.4 L283.9 377.0 L282.7 376.5 L281.6 376.0 L280.4 375.4 L279.3 374.7 L278.3 374.1 L277.2 373.4 L276.2 372.6 L275.2 371.9 L274.3 371.1 L273.4 370.4 L272.5 369.6 L271.7 368.8 L270.8 367.9 L270.0 367.1 L269.2 366.3 L268.5 365.4 L267.8 364.6 L267.1 363.7 L266.4 362.9 L265.7 362.0 L265.1 361.1 L264.5 360.1 L263.9 359.2 L263.4 358.3 L262.9 357.3 L262.4 356.4 L262.0 355.4 L261.5 354.4 L261.1 353.4 L260.8 352.4 L260.4 351.4 L260.1 350.4 L259.8 349.4 L259.5 348.3 L259.3 347.3 L259.0 346.3 L258.8 345.2 L258.6 344.2 L258.5 343.1 L258.3 342.1 L258.2 341.0 L258.2 339.9 L258.1 338.8 L258.1 337.8 L258.1 336.7 L258.2 335.6 L258.3 334.5 L258.4 333.4 L258.6 332.3 L258.9 331.2 L259.2 330.1 L259.5 329.1 L259.9 328.0 L260.3 327.0 L260.8 326.0 L261.3 325.0 L261.8 324.0 L262.4 323.1 L263.0 322.1 L263.7 321.2 L264.3 320.3 L265.0 319.4 L265.7 318.5 L266.5 317.7 L267.3 316.8 L268.0 316.0 L268.8 315.2 L269.7 314.4 L270.5 313.6 L271.4 312.9 L272.3 312.1 L273.3 311.4 L274.3 310.8 L275.3 310.1 L276.3 309.5 L277.4 309.0 L278.4 308.5 L279.6 308.1 L280.7 307.7 L281.9 307.4 L283.0 307.2 L284.2 307.0 L285.4 306.9 L286.6 306.9 L287.8 306.9 L289.0 307.0 L290.2 307.2 L291.4 307.4 L292.5 307.6 L293.6 307.9 L294.8 308.3 L295.9 308.6 L297.0 309.0 L298.1 309.4 L299.1 309.9 L300.2 310.3 L301.2 310.7 L302.3 311.2 L303.3 311.6 L304.4 312.0 L305.5 312.5 L306.5 312.9 L307.6 313.4 L308.7 313.9 L309.8 314.4 L310.9 314.9 L312.0 315.5 L313.1 316.1 L314.2 316.7 L315.3 317.4 L316.3 318.1 L317.4 318.8 L318.4 319.7 L319.4 320.5 L320.3 321.4 L321.2 322.4 L322.1 323.4 L322.9 324.5 L323.6 325.6 L324.3 326.7 L324.9 327.9 L325.5 329.1 L326.0 330.4 L326.4 331.7 L326.7 333.0 L327.0 334.3 L327.2 335.6 L327.4 337.0 L327.4 338.3 L327.4 339.7Z"/></clipPath>
+        </defs>
+        <g class="eye" data-cx="131.5" data-cy="339.5" data-mx="10" data-my="8" clip-path="url(#eyeL)">
+          <g class="move">
+            <ellipse class="pupil" cx="131.5" cy="339.5" rx="32" ry="32.5"/>
+            <circle class="glint" cx="112" cy="334" r="4.6"/>
+          </g>
+        </g>
+        <g class="eye" data-cx="289" data-cy="341" data-mx="10" data-my="8" clip-path="url(#eyeR)">
+          <g class="move">
+            <ellipse class="pupil" cx="289" cy="341" rx="30" ry="32.5"/>
+            <circle class="glint" cx="268.75" cy="345" r="4.6"/>
+          </g>
+        </g>
+      </svg>
+      <div class="lines"></div>
+    </div>
+    <h1 class="hello rise" id="hello">Hello.</h1>
+    <p class="lede rise">I'm Vivian, a product designer based in Pittsburgh, bringing a decade of experience across hospitality, travel, and enterprise technology to design experiences that work for both people and businesses.</p>
+  </section>
+
+  <!-- 02 Work -->
+  <section class="work" id="work" aria-label="Work">
+    <div class="grid">
+      <article class="card"><div class="ph">Project 01</div><h3>Project 01</h3><p>Category</p></article>
+      <article class="card"><div class="ph">Project 02</div><h3>Project 02</h3><p>Category</p></article>
+      <article class="card"><div class="ph">Project 03</div><h3>Project 03</h3><p>Category</p></article>
+      <article class="card"><div class="ph">Project 04</div><h3>Project 04</h3><p>Category</p></article>
+      <article class="card"><div class="ph">Project 05</div><h3>Project 05</h3><p>Category</p></article>
+      <article class="card"><div class="ph">Project 06</div><h3>Project 06</h3><p>Category</p></article>
+    </div>
+  </section>
+
+  <!-- 03 About -->
+  <section class="about split" id="about">
+    <h2 class="label">About</h2>
+    <div>
+      <p class="say rise">I'm a product designer pursuing my MA in Design at Carnegie Mellon University. Over the past decade, I've helped global companies uncover overlooked user needs, shape product decisions, and improve customer experiences.</p>
+      <p class="say rise">I approach design as curation — connecting people, perspectives, and systems to untangle complex problems. I focus on creating intuitive, purposeful experiences that balance human needs with measurable business impact.</p>
+      <p class="say rise">In another life, I'd run a museum dedicated to beautifully ordinary things.</p>
+    </div>
+  </section>
+
+  <section class="exp split" id="experiences">
+    <h2 class="label">Experiences</h2>
+    <div>
+      <ul class="rows">
+        <li class="row">
+          <div class="row-h" tabindex="0"><span class="who">Carnegie Mellon University</span><span class="role">M.A. in Design</span><span class="when">2026 - 2027</span></div>
+          <div class="row-d"><div><div class="in">
+            <p class="where">Pittsburgh, PA · Sep 2026 – May 2027</p>
+            <ul><li>Interaction Design, Design Research, Systems &amp; Communication Design</li></ul>
+          </div></div></div>
+        </li>
+        <li class="row">
+          <div class="row-h" tabindex="0"><span class="who">Panopto</span><span class="role">Strategic Account Manager</span><span class="when">2022 - 2026</span></div>
+          <div class="row-d"><div><div class="in">
+            <p class="where">Seoul, Korea · Nov 2022 – Aug 2026</p>
+            <ul>
+              <li>Managed top APAC/EMEA enterprise accounts, aligning technical, financial, and user needs across global and local teams.</li>
+              <li>Identified mobile playback issues through user research and partnered with Product and Engineering to prioritize fixes, securing $400K+ in annual revenue.</li>
+              <li>Led a five-month redesign of Panopto's global service agreement for Korea, creating its first localized version that balanced customer, legal, and operational needs.</li>
+            </ul>
+          </div></div></div>
+        </li>
+        <li class="row">
+          <div class="row-h" tabindex="0"><span class="who">data.ai</span><span class="role">Customer Success Manager</span><span class="when">2021 - 2022</span></div>
+          <div class="row-d"><div><div class="in">
+            <p class="where">Formerly App Annie · Seoul, Korea · Jul 2021 – Oct 2022</p>
+            <ul>
+              <li>Guided 120+ enterprise clients through onboarding and product insights, driving user adoption, renewals, and expansions.</li>
+              <li>Analyzed customer behavior with a custom Tableau report to uncover underused features, then designed targeted campaigns to increase adoption.</li>
+              <li>Adapted a U.S.-designed webinar program to better serve Korean audiences, increasing average attendance by 500% and achieving a satisfaction score of 9/10.</li>
+            </ul>
+          </div></div></div>
+        </li>
+        <li class="row">
+          <div class="row-h" tabindex="0"><span class="who">Expedia Group</span><span class="role">Business Development Manager<small>Account Manager</small></span><span class="when">2017 - 2021</span></div>
+          <div class="row-d"><div><div class="in">
+            <p class="where">Seoul, Korea · Jul 2017 – Jul 2021</p>
+            <ul>
+              <li class="sub">Business Development Manager</li>
+              <li>Ranked among the top 10 performers globally out of 300+ managers in Q2–Q3 2019.</li>
+              <li>Redesigned email-based contract signing and onboarding into a mobile-first experience for lodging partners, exceeding acquisition targets by 110%.</li>
+              <li>Led research and design of a chatbot in a local messaging app, enabling Korean partners to find answers independently and reducing repetitive inquiries by 70%.</li>
+              <li class="sub">Account Manager</li>
+              <li>Communicated the value of exclusive discounts through real hotel success stories, driving 89% adoption across 120 partners, above the 70% team average.</li>
+              <li>Visualized travel trends in monthly newsletters, prompting partner engagement 130% above the global average.</li>
+            </ul>
+          </div></div></div>
+        </li>
+        <li class="row">
+          <div class="row-h" tabindex="0"><span class="who">The William Vale Hotel</span><span class="role">Sales Coordinator</span><span class="when">2016 - 2017</span></div>
+          <div class="row-d"><div><div class="in">
+            <p class="where">New York, NY · May 2016 – May 2017</p>
+            <ul>
+              <li>Joined a Brooklyn luxury hotel's opening team, coordinating group contracts, proposals, and events across sales, marketing, and operations.</li>
+              <li>Streamlined group booking proposals and coordinated over 190 contracts to meet guest needs and hotel requirements.</li>
+              <li>Created shared VIP guest profiles to help teams deliver more personalized service; recognized as Employee of the Month.</li>
+            </ul>
+          </div></div></div>
+        </li>
+        <li class="row">
+          <div class="row-h" tabindex="0"><span class="who">New York University</span><span class="role">B.S. in Hospitality Management</span><span class="when">2011 - 2016</span></div>
+          <div class="row-d"><div><div class="in">
+            <p class="where">New York, NY · Sep 2011 – May 2016</p>
+            <ul><li>Marketing &amp; Revenue Management</li></ul>
+          </div></div></div>
+        </li>
+      </ul>
+      <p class="hint" id="hint">Hover a row for details.</p>
+    </div>
+  </section>
+</main>
+
+<!-- 04 Contact -->
+<footer class="contact" id="contact">
+  <h2>Feel free to reach out!</h2>
+  <ul>
+    <li><a href="mailto:vmin@andrew.cmu.edu">Email</a></li>
+    <li><a href="https://drive.google.com/file/d/1c6DMm8Z1MP-MToHDBZrGJSLy36__Mzmx/view?usp=drive_link" target="_blank" rel="noopener">Résumé</a></li>
+  </ul>
+  <p class="foot">Vivian Min © 2026</p>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  /* greeting by the visitor's local time */
+  const h = new Date().getHours();
+  document.getElementById('hello').textContent =
+    h >= 5 && h < 12 ? 'Good morning.' :
+    h >= 12 && h < 17 ? 'Good afternoon.' :
+    h >= 17 && h < 21 ? 'Good evening.' : 'Hi, night owl.';
+
+  /* light / dark */
+  const btn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* eyes follow the cursor (or finger) */
+  const svg = document.querySelector('#face svg'), eyes = [...svg.querySelectorAll('.eye')];
+  let tx = innerWidth * .5, ty = innerHeight * .5;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  addEventListener('touchmove', e => { const t = e.touches[0]; if (t) { tx = t.clientX; ty = t.clientY; } }, { passive: true });
+  (function look(){
+    const box = svg.getBoundingClientRect(), k = box.width / 460;
+    if (box.bottom > 0) eyes.forEach(eye => {
+      const ex = box.left + eye.dataset.cx * k, ey = box.top + eye.dataset.cy * k;
+      // like the reference: direction to the cursor, scaled by distance across the window, capped per axis
+      const ux = Math.max(-1, Math.min(1, (tx - ex) / (innerWidth * .45)));
+      const uy = Math.max(-1, Math.min(1, (ty - ey) / (innerHeight * .45)));
+      const p = eye._p || [0, 0], nx = p[0] + (ux * eye.dataset.mx - p[0]) * .14, ny = p[1] + (uy * eye.dataset.my - p[1]) * .14;
+      eye._p = [nx, ny];
+      eye.querySelector('.move').setAttribute('transform', `translate(${nx.toFixed(2)} ${ny.toFixed(2)})`);
+    });
+    requestAnimationFrame(look);
+  })();
+
+  /* nav: active section, and lift it above the black footer */
+  const nav = document.getElementById('nav'), links = [...nav.querySelectorAll('a')];
+  const foot = document.getElementById('contact');
+  const order = ['intro', 'work', 'about', 'experiences', 'contact'].map(id => document.getElementById(id));
+  function spy(){
+    const y = innerHeight * .5; let cur = 'intro';
+    order.forEach(s => { if (s.getBoundingClientRect().top <= y) cur = s.id; });
+    if (cur === 'experiences') cur = 'about';
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = 'contact';
+    links.forEach(a => a.classList.toggle('on', a.dataset.for === cur));
+    const over = innerHeight - foot.getBoundingClientRect().top;
+    nav.style.transform = over > 0 ? `translateY(${-over}px)` : '';
+  }
+  addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
+
+  /* entrance */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.intro')) el.style.transitionDelay = (i * .12) + 's'; io.observe(el); });
+
+  /* experiences: open on hover, or tap on touch screens */
+  const rows = [...document.querySelectorAll('.row')], hover = matchMedia('(hover: hover)').matches;
+  document.getElementById('hint').textContent = hover ? 'Hover a row for details.' : 'Tap a row for details.';
+  rows.forEach(r => {
+    const head = r.querySelector('.row-h');
+    if (hover) { r.addEventListener('mouseenter', () => r.classList.add('open')); r.addEventListener('mouseleave', () => r.classList.remove('open')); }
+    head.addEventListener('click', () => { const o = !r.classList.contains('open'); rows.forEach(x => x.classList.remove('open')); r.classList.toggle('open', o); });
+    head.addEventListener('focus', () => r.classList.add('open'));
+    head.addEventListener('blur', () => r.classList.remove('open'));
+  });
+})();
+</script>
+</body>
+</html>
