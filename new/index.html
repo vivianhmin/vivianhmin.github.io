@@ -151,7 +151,7 @@
 
   /* sky: a soft gradient at the top that follows the visitor's time of day */
   :root{--sky1:transparent;--sky2:transparent}
-  :root[data-time="morning"]{--sky1:#7fcbe8;--sky2:#b9e3ef}
+  :root[data-time="morning"]{--sky1:#6fb3e3;--sky2:#a9d4f0}
   :root[data-time="noon"]{--sky1:#bfe3ec;--sky2:#f9ecd6}
   :root[data-time="evening"]{--sky1:#f08a9c;--sky2:#fbc6a2}
   :root[data-time="night"]{--sky1:#101a42;--sky2:#26366e}
@@ -203,16 +203,16 @@
   .sky .bank svg,.sky .cloud svg{display:block;width:100%;height:auto;overflow:visible}
   @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
   @keyframes sway{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
-  .c-back{fill:var(--cloud-back)}.c-mid{fill:var(--cloud-shade)}.c-front{fill:var(--cloud)}
-  :root{--cloud:#ffffff;--cloud-shade:#fff;--cloud-back:#fff}
-  :root[data-time="noon"]{--cloud:#fffdf8}
-  :root[data-theme="dark"]{--cloud:#7f98b6;--cloud-shade:#6a83a2;--cloud-back:#55708f}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cloud:#7f98b6;--cloud-shade:#6a83a2;--cloud-back:#55708f} }
+  .c-lit{fill:var(--cloud)}.c-body{fill:var(--cloud-shade)}
+  :root{--cloud:#fbfde8;--cloud-shade:#c9d1d6}
+  :root[data-time="noon"]{--cloud:#fffbea;--cloud-shade:#dcdcd8}
+  :root[data-theme="dark"]{--cloud:#a9bbd0;--cloud-shade:#6b7f99}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cloud:#a9bbd0;--cloud-shade:#6b7f99} }
   :root[data-theme="dark"] .sky .cloud,:root[data-theme="dark"] .sky .bank{opacity:calc(var(--o,1) * .55)}
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sky .cloud,:root:not([data-theme="light"]) .sky .bank{opacity:calc(var(--o,1) * .55)} }
   @media (prefers-reduced-motion: reduce){ .sky .star,.sky .cloud,.sky .bank{animation:none} .sky .star{opacity:var(--o,.8)} }
   /* morning: a cloud drifts across the lower part of the face */
-  .face .fc{display:none;position:absolute;left:-30%;bottom:13%;width:58%;pointer-events:none;opacity:.97;
+  .face .fc{display:none;position:absolute;left:-34%;bottom:20%;width:48%;pointer-events:none;opacity:.97;
     animation:fc 12s ease-in-out infinite alternate}
   :root[data-time="morning"] .face .fc{display:block}
   :root[data-theme="dark"] .face .fc{opacity:.85}
@@ -454,22 +454,22 @@
   fitSky(); addEventListener('resize', fitSky); addEventListener('load', fitSky);
 
   /* sky details: illustrated clouds by day, stars at night */
-  // one flat, long cloud: a flat base, a long tapered tail and soft round domes (one taller than the rest)
-  function cloud(w, h, seed){
+  // a soft cel-shaded cumulus: tightly overlapping round puffs (no corners), a cream lit layer
+  // and a cool grey body offset down-right, so only the top-left rim catches the light
+  function cloud(w, h, seed, peaks){
     let x = seed * 9301 + 49297; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
-    const tailL = w * (.06 + rnd() * .06), tailR = w * (.1 + rnd() * .1), base = h;
-    const n = 3 + Math.floor(rnd() * 2), peak = Math.floor(rnd() * n);
-    let widths = Array.from({ length: n }, (_, i) => (i === peak ? 1.5 : .7 + rnd() * .6));
-    const span = w - tailL - tailR, sum = widths.reduce((a, b) => a + b, 0); widths = widths.map(v => v / sum * span);
-    let cx = tailL, d = `M0 ${base} C${tailL * .4} ${base} ${tailL * .6} ${h * .62} ${tailL} ${h * .6}`;
-    widths.forEach((ww, i) => {
-      const top = i === peak ? h * (.02 + rnd() * .08) : h * (.3 + rnd() * .2);
-      const endY = i === n - 1 ? h * .72 : h * (.48 + rnd() * .12), x2 = cx + ww;
-      d += ` C${(cx - ww * .02).toFixed(1)} ${top.toFixed(1)} ${(x2 + ww * .02).toFixed(1)} ${top.toFixed(1)} ${x2.toFixed(1)} ${endY.toFixed(1)}`;
-      cx = x2;
-    });
-    d += ` C${(cx + tailR * .5).toFixed(1)} ${(h * .74).toFixed(1)} ${(w - tailR * .2).toFixed(1)} ${(h * .9).toFixed(1)} ${w} ${base} Z`;
-    return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path class="c-front" d="${d}"/></svg>`;
+    const tops = Array.from({ length: peaks || 1 }, () => .2 + rnd() * .6);
+    const height = t => Math.max(...tops.map(p => Math.exp(-Math.pow((t - p) / .22, 2)))) * .85 + .15 * (1 - Math.pow(2 * t - 1, 2));
+    const puffs = [], step = h * .24;
+    for (let px = h * .2; px < w - h * .2; px += step * (.8 + rnd() * .4)) {
+      const t = px / w, top = h * (.86 - .72 * height(t));
+      const r = h * (.16 + .12 * height(t) + rnd() * .05);
+      puffs.push([px, Math.max(r, top + r * .9), r]);                  // the lumpy upper outline
+      if (h * .86 - top > r * 1.6) puffs.push([px + (rnd() - .5) * step, (top + h * .8) / 2 + r * .4, r * 1.25]);   // fill
+    }
+    for (let px = h * .18; px < w - h * .18; px += step * .9) puffs.push([px, h * .78, h * (.13 + rnd() * .04)]);      // rounded base
+    const c = (dx, dy, k) => puffs.map(([cx, cy, r]) => `<circle cx="${(cx + dx).toFixed(1)}" cy="${(cy + dy).toFixed(1)}" r="${(r * k).toFixed(1)}"/>`).join('');
+    return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><g class="c-lit">${c(0, 0, 1)}</g><g class="c-body">${c(h * .07, h * .08, .95)}</g></svg>`;
   }
   (function(){
     const sky = document.querySelector('.sky'), t = root.dataset.time, r = (a, b) => a + Math.random() * (b - a);
@@ -486,19 +486,19 @@
     const many = t === 'morning';
     // a bank of clouds along the bottom of the sky
     const bank = document.createElement('div'); bank.className = 'bank';
-    bank.innerHTML = cloud(1600, many ? 110 : 70, many ? 7 : 3);
+    bank.innerHTML = cloud(1600, many ? 120 : 80, many ? 7 : 3, many ? 5 : 3);
     if (!many) bank.style.setProperty('--o', .8);
     sky.appendChild(bank);
     // and a few drifting ones
-    (many ? [[16, 260, 1, 170, -30, 1], [30, 190, .95, 210, -120, 2], [20, 150, .9, 240, -70, 3], [42, 220, .9, 190, -160, 4], [12, 120, .85, 260, -200, 5], [50, 170, .85, 230, -95, 9]]
+    (many ? [[16, 260, 1, 170, -30, 1], [30, 190, .95, 210, -120, 2], [20, 150, .9, 240, -70, 3], [42, 220, .9, 190, -160, 4], [12, 120, .85, 260, -200, 5]]
           : [[16, 200, .75, 240, -60, 6], [34, 140, .7, 280, -170, 8]])
       .forEach(([top, w, o, d, start, seed]) => {
         const c = document.createElement('span'); c.className = 'cloud';
-        c.innerHTML = cloud(340, 95, seed);
+        c.innerHTML = cloud(320, 150, seed, 1 + seed % 2);
         c.style.cssText = `top:${top}%;left:0;width:${w}px;--o:${o};--d:${d}s;--s:${start}s`;
         sky.appendChild(c);
       });
-    const fc = document.querySelector('.face .fc'); if (fc) fc.innerHTML = cloud(340, 95, 11);
+    const fc = document.querySelector('.face .fc'); if (fc) fc.innerHTML = cloud(320, 150, 11, 2);
   })();
 
   /* work cards: on hover (or when centred on a phone) the cover plays as a soft cross-fading clip */
