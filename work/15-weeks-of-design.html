@@ -208,6 +208,8 @@
   .outcomes span{display:block;font-size:15px;color:var(--muted);margin-top:10px}
   @media (max-width:1100px){ .souvenirs{grid-template-columns:repeat(3,minmax(0,1fr))} }
   @media (max-width:900px){ .pull{margin-left:0} .game-visual,.final-photo,.outcomes{grid-template-columns:minmax(0,1fr)} .week-detail{flex-direction:column;gap:4px} .souvenir strong{font-size:13px} }
+  .credit .sep{margin:0 .6em;opacity:.6}
+  @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
 </style>
 </head>
 <body>
@@ -352,7 +354,7 @@
     <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
     <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
   </ul>
-  <p class="foot"><span>Vivian Min © 2026</span><a href="#top" id="top-link">↑ Top</a></p>
+  <p class="foot"><span>Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></span><a href="#top" id="top-link">↑ Top</a></p>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
