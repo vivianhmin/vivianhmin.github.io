@@ -40,7 +40,7 @@
   .id a,.id span{display:block;color:var(--muted);text-decoration:none}
   .id a{color:var(--ink)}
   .id a:hover{text-decoration:underline;text-underline-offset:3px}
-  .id .disc{margin-top:1.3em}
+  .id .disc{font-style:italic}
   .id{max-width:calc(var(--side) - 2 * var(--pad))}
   .outcome{margin-top:clamp(18px,2.6vh,28px);max-width:44em;font-size:17px;line-height:1.45;display:flex;gap:14px;align-items:baseline}
   .outcome b{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:none}
@@ -238,7 +238,7 @@
     </dl>
   </header>
 
-  <figure class="fig free rise"><img src="../assets/15-weeks-of-design/cover.webp" alt="Fifteen colorful illustrated magnets on a printed pale-blue retro refrigerator mounted on a black steel board" width="900" height="1200" style="max-height:88vh;object-fit:cover;object-position:center 40%;width:100%"></figure>
+  <figure class="rise"><div class="fig free" style="cursor:default"><video src="../assets/15-weeks-of-design/game-intro.mp4" poster="../assets/15-weeks-of-design/game-intro-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="The game's title screen: colorful 15 Weeks of Design lettering and a Click to travel button" style="display:block;width:100%;height:auto;aspect-ratio:1488/810"></video></div><figcaption>From the title screen to the first flight. <a href="../15-weeks-of-design/" target="_blank" rel="noopener">Play it ↗</a></figcaption></figure>
 
   <section class="sec">
     <div class="sec-h rise">
@@ -410,6 +410,19 @@
     });
     sgrid.appendChild(b);
   });
+
+
+  /* project details fade out as soon as scrolling starts, so they never run into the name */
+  (function(){
+    const m = document.getElementById('meta'); if (!m) return;
+    m.style.transition = 'opacity .2s linear';
+    const fade = () => {
+      if (getComputedStyle(m).position === 'static') { m.style.opacity = ''; m.style.visibility = ''; return; }
+      const o = Math.max(0, 1 - scrollY / (innerHeight * .3));
+      m.style.opacity = o; m.style.visibility = o === 0 ? 'hidden' : '';
+    };
+    addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
+  })();
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
