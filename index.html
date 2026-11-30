@@ -73,6 +73,11 @@
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 14px}
   .card .ph{aspect-ratio:3/4;background:var(--soft);display:grid;place-items:center;color:var(--muted);
     font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:background .45s ease}
+  a.card{display:block;text-decoration:none}
+  .card .ph.img{overflow:hidden}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  a.card:hover .ph img{transform:scale(1.03)}
+  a.card:hover h3{text-decoration:underline;text-underline-offset:3px}
   .card h3{font-weight:400;font-size:16px;margin-top:12px}
   .card p{color:var(--muted);font-size:16px}
 
@@ -194,7 +199,7 @@
   <!-- 02 Work -->
   <section class="work" id="work" aria-label="Work">
     <div class="grid">
-      <article class="card"><div class="ph">Project 01</div><h3>Project 01</h3><p>Category</p></article>
+      <a class="card" href="work/player-customization.html"><div class="ph img"><img src="work/player-customization/cover.webp" alt="Panopto mobile player with the new video quality menu" width="604" height="806" loading="lazy"></div><h3>Panopto — Player Customization</h3><p>Enterprise · Mobile</p></a>
       <article class="card"><div class="ph">Project 02</div><h3>Project 02</h3><p>Category</p></article>
       <article class="card"><div class="ph">Project 03</div><h3>Project 03</h3><p>Category</p></article>
       <article class="card"><div class="ph">Project 04</div><h3>Project 04</h3><p>Category</p></article>
