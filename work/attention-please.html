@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention, Please! — Poster Series · Vivian Min</title>
+<meta name="description" content="A three-poster series for Amnesty International by Vivian Min, built on one idea: the thing that causes harm becomes the one it harms.">
+<link rel="icon" href="../new/assets/favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter Tight';src:url(../new/assets/fonts/inter-tight.woff) format('woff');font-weight:100 900;font-display:swap}
+
+  :root{
+    --bg:#ffffff; --ink:#141414; --muted:#8c8a86; --line:#e4e2de; --soft:#f3f2ef;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    --side:31vw; --pad:32px;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- fixed frame (same as home) ---------- */
+  .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
+  .id span{display:block;color:var(--muted)}
+  .id span:first-child{color:var(--ink)}
+  .meta{position:fixed;left:var(--pad);bottom:var(--pad);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
+    max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
+  .meta dt{color:var(--muted)}
+  .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+  .theme:hover{background:var(--soft)}
+  .theme svg{width:22px;height:22px}
+  .theme .sun{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  :root[data-theme="dark"] .theme .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme .sun{display:block}
+    :root:not([data-theme="light"]) .theme .moon{display:none}
+  }
+
+  main{margin-left:var(--side);padding-right:96px}
+
+  /* ---------- header ---------- */
+  .head{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(40px,7vh,72px)}
+  .crumb{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .crumb a{text-decoration:none}
+  .crumb a:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,min(4.6vw,8vh),76px);line-height:1.02;letter-spacing:-.035em;
+    font-variation-settings:'opsz' 72;margin-bottom:clamp(16px,2.4vh,28px)}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.5vw,4vh),40px);line-height:1.16;letter-spacing:-.022em;
+    font-variation-settings:'opsz' 60;max-width:25em}
+
+  /* ---------- figures ---------- */
+  .fig{background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;transition:background .45s ease}
+  .fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fig:hover img{transform:scale(1.012)}
+  figure{margin:0}
+  figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stack{display:grid;gap:14px}
+  .shots{margin-top:56px;display:grid;gap:14px}
+
+  /* ---------- numbered sections: no. | title | text ---------- */
+  .sec{padding-top:clamp(120px,20vh,200px)}
+  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
+  .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
+    font-variation-settings:'opsz' 60}
+  .sec-h .txt p{font-size:17px;line-height:1.5}
+  .sec-h .txt p + p{margin-top:12px}
+  .sec-h .txt ul{list-style:none;margin-top:14px;font-size:16px;line-height:1.5}
+  .sec-h .txt li{position:relative;padding-left:15px}
+  .sec-h .txt li + li{margin-top:6px}
+  .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+  blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
+    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
+
+  /* stat rows */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+
+  /* constraints list */
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .list .d{color:var(--muted)}
+
+  /* outcome */
+  .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .big div{background:var(--soft);padding:28px 26px 30px;border-radius:4px;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:18px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* prev / next */
+  .pn{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(120px,20vh,200px);padding:22px 0 0;border-top:1px solid var(--line);font-size:15px}
+  .pn a,.pn span{text-decoration:none;display:grid;gap:2px}
+  .pn small{color:var(--muted);font-size:13px}
+  .pn .nx{text-align:right;color:var(--muted)}
+  .pn a:hover b{text-decoration:underline;text-underline-offset:3px}
+  .pn b{font-weight:400}
+
+  /* contact band */
+  .contact{margin-top:18vh;background:#000;color:#f1efeb;padding:36px var(--pad) 20px;min-height:26vh;min-height:26svh;display:flex;flex-direction:column}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;font-variation-settings:'opsz' 60}
+  .contact ul{list-style:none;margin-top:18px;font-size:15px;display:grid;gap:8px}
+  .contact a{color:#f1efeb;text-underline-offset:3px}
+  .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0;display:flex;justify-content:space-between}
+  .contact .foot a{color:#b9b6b0;text-decoration:none}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.92);display:grid;place-items:center;padding:4vh 4vw;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
+
+  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .id{position:absolute}
+    .meta{position:static;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
+    .theme{top:14px;right:12px}
+    main{margin-left:0;padding:0 var(--pad)}
+    .head{min-height:0;padding-top:140px}
+    h1{font-size:clamp(36px,10vw,52px)}
+    .lede{font-size:clamp(20px,5.4vw,26px);line-height:1.2}
+    .sec{padding-top:110px}
+    .sec-h{grid-template-columns:minmax(0,1fr);gap:10px}
+    .sec-h .no{padding-top:0}
+    blockquote,.list{margin-left:0}
+    .pair,.stats,.big{grid-template-columns:minmax(0,1fr)}
+    .list li{grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+    .list .d{grid-column:2}
+    .contact{margin-top:120px;padding:32px var(--pad) 20px}
+  }
+
+  /* poster-specific */
+  .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .trio .fig img{aspect-ratio:458/704}
+  .tall .fig img{aspect-ratio:auto}
+  .fig.free img{aspect-ratio:auto}
+  .scrub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .scrub figure{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:28px 28px 20px;display:grid;justify-items:center;gap:16px;transition:background .45s ease}
+  .scrub img{width:min(100%,210px);aspect-ratio:150/234;object-fit:contain;image-rendering:auto}
+  .scrub input{width:100%;accent-color:var(--ink)}
+  .scrub figcaption{margin:0;display:flex;justify-content:space-between;width:100%}
+  .heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .heads div{border-top:1px solid var(--line);padding-top:16px}
+  .heads b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,38px);line-height:1.05;letter-spacing:-.02em}
+  .heads span{display:block;color:var(--muted);font-size:15px;margin-top:10px}
+  @media (max-width:900px){ .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .scrub,.heads{grid-template-columns:minmax(0,1fr)} }
+</style>
+</head>
+<body>
+
+<a class="id" href="../" aria-label="Vivian Min — home">
+  <span>Vivian Min</span>
+  <span>Product Designer</span>
+  <span>In Pittsburgh Now</span>
+</a>
+
+<button class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<main>
+  <header class="head">
+    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <h1 class="rise">Attention, Please!</h1>
+    <p class="lede rise">What makes someone stop, think, and carry an idea away from a piece of paper they only walked past? I designed three posters for Amnesty International, each built on one image: the thing that causes harm turns into the one it harms.</p>
+    <dl class="meta" id="meta">
+      <div><dt>Role</dt><dd>Designer</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Context</dt><dd>CMU School of Design</dd></div>
+      <div><dt>Tools</dt><dd>Illustrator, print</dd></div>
+    </dl>
+  </header>
+
+  <figure class="fig free rise"><img src="../assets/posters/mockup.jpg" alt="The three final posters displayed on a city street"></figure>
+  <div class="trio" style="margin-top:14px">
+    <figure class="fig  rise"><img src="../assets/posters/final-1.jpg" alt="What Shoots Shatters — a gun intertwined with a child’s profile, in purple" loading="lazy"></figure>
+    <figure class="fig  rise"><img src="../assets/posters/final-2.jpg" alt="What Shames Silences — a phone’s light becomes a hand over a woman’s mouth, in pink" loading="lazy"></figure>
+    <figure class="fig  rise"><img src="../assets/posters/final-3.jpg" alt="What Leaks Lingers — oil pouring from a container becomes an oil-covered bird, in orange" loading="lazy"></figure>
+  </div>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">01</span>
+      <h2>The brief</h2>
+      <div class="txt">
+        <p>Make three posters for Amnesty International that move people from noticing an issue to acting on it — without over-explaining the cause.</p>
+        <p>A poster has a few seconds to work. The question I kept coming back to: should it be read instantly, or leave room for the viewer to make the connection themselves?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">02</span>
+      <h2>Finding the thread</h2>
+      <div class="txt">
+        <p>I mapped Amnesty's 20+ causes and kept circling one word: <i>control</i>. It tied together three topics — technology, corporate accountability and online violence — and became the lens for the series.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="../assets/posters/whiteboard.jpg" alt="Whiteboard map of Amnesty International causes" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">03</span>
+      <h2>Sketching on paper</h2>
+      <div class="txt">
+        <p>I started with ten sketches plus one, some of them homages to posters I admired. In critique, two stood out, and they led to a word-object idea: SPILL, SHOOT and MONITOR, each word shaped into the object it named.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="fig free tall rise"><img src="../assets/posters/paper-sketches.jpg" alt="Pencil sketches of poster concepts" loading="lazy"></figure>
+        <div class="stack">
+          <figure class="fig free rise"><img src="../assets/posters/sketches.jpg" alt="Grid of early sketches" loading="lazy"></figure>
+          <figure class="fig free rise"><img src="../assets/posters/first-digital.jpg" alt="First digital versions: Monitor, Shoot, Spill" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">04</span>
+      <h2>Testing it on the wall</h2>
+      <div class="txt">
+        <p>I printed the first versions and watched people read them from a distance. They recognized the topics, but the posters had weak hierarchy, too much empty space, and statistics that didn't connect to Amnesty's message.</p>
+        <p>The biggest gap: once viewers understood the issue, there was nothing for them to do.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="../assets/posters/critique-wall.jpg" alt="First posters pinned up for critique" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">05</span>
+      <h2>Starting over with one rule</h2>
+      <div class="txt">
+        <p>I kept the subjects but threw out most of the first round. Every issue had the same shape: something causes harm, and something receives it. So the rule became simple — <b>the thing that harms turns into the one it harms</b>.</p>
+        <p>The topics shifted too: surveillance gave way to online violence against women, and gun violence against children joined oil spills.</p>
+      </div>
+    </div>
+    <div class="heads rise">
+      <div><b>What Shoots Shatters</b><span>Gun violence · children</span></div>
+      <div><b>What Shames Silences</b><span>Technology · online violence against women</span></div>
+      <div><b>What Leaks Lingers</b><span>Corporate accountability · oil spills</span></div>
+    </div>
+    <div class="scrub rise">
+      <figure><img id="sc-a" src="../assets/posters/iter/shames-01.jpg" alt="What Shames Silences, version 1"><input type="range" min="1" max="22" value="1" data-img="sc-a" data-name="shames" data-skip="" aria-label="Scrub through versions of What Shames Silences"><figcaption><span>What Shames Silences</span><span class="v">v1 / 22</span></figcaption></figure>
+      <figure><img id="sc-b" src="../assets/posters/iter/shoots-01.jpg" alt="What Shoots Shatters, version 1"><input type="range" min="1" max="18" value="1" data-img="sc-b" data-name="shoots" data-skip="6" aria-label="Scrub through versions of What Shoots Shatters"><figcaption><span>What Shoots Shatters</span><span class="v">v1 / 18</span></figcaption></figure>
+    </div>
+    <p class="rise" style="color:var(--muted);font-size:14px;margin-top:10px">Drag to move through every version I saved — first the silhouette, then the hierarchy, then the color.</p>
+    <div class="shots">
+      <div class="pair">
+        <figure class="fig free rise"><img src="../assets/posters/iter-shames.jpg" alt="Iterations of What Shames Silences" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="../assets/posters/iter-shoots.jpg" alt="Iterations of What Shoots Shatters" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">06</span>
+      <h2>A reading order and a color system</h2>
+      <div class="txt">
+        <p>I planned the order a viewer's eye should follow: see the image, understand the consequence, see the evidence, understand Amnesty's position, then act. Each statistic was tied to a specific argument, and a "Take Part" call to action closed every poster.</p>
+        <p>I worked in black and white until the silhouettes held up, then tested two-color pairs. Each poster got its own color — orange, purple, pink — with yellow type across all three as a shared signal of warning.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="../assets/posters/color-study.jpg" alt="Color chip studies" loading="lazy"></figure>
+      <figure class="fig free rise"><img src="../assets/posters/color-round-1.jpg" alt="First color round across the series" loading="lazy"></figure>
+      <figure class="fig free rise"><img src="../assets/posters/color-round-2.jpg" alt="Second color round with yellow type" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">07</span>
+      <h2>Final critique</h2>
+      <div class="txt">
+        <p>Peers asked for a series that read as one, with a single key idea pushed forward through type or color. The final round tightened the rest:</p>
+        <ul>
+          <li>Heavier title weight so one message leads</li>
+          <li>Consistent stroke sizes across the series</li>
+          <li>"No situation is beyond hope" featured in the call to action</li>
+          <li>A more visible logo and URL, and no decorative shadows</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="fig free rise"><img src="../assets/posters/critique-notes.jpg" alt="Critique notes marked on a draft" loading="lazy"></figure>
+        <figure class="fig free tall rise"><img src="../assets/posters/print-test.jpg" alt="Printed posters tested on the wall" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no"></span>
+      <h2>Final series</h2>
+      <div class="txt">
+        <p>Three posters, three colors, one logic. Each reads in the same order — image, consequence, evidence, action — so the series holds together while every poster tells its own story.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="../assets/posters/final.jpg" alt="The final three posters side by side" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no"></span>
+      <h2>Learning how to see</h2>
+      <div class="txt">
+        <p>This project changed how I notice alignment, spacing, hierarchy and color in everyday design.</p>
+        <ul>
+          <li><b>Consistency is a system</b> — posters can differ in color and composition and still belong together through shared logic</li>
+          <li><b>Hierarchy is a decision</b> — when everything is emphasized, nothing is</li>
+          <li><b>Clarity comes from removal</b> — what I left out mattered as much as what I kept</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pn" aria-label="More work">
+    <a href="player-customization.html"><small>← Previous</small><b>Panopto — Player Customization</b></a>
+    <span class="nx"><small>Next →</small><b>Coming soon</b></span>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Let's connect the dots.</h2>
+  <ul>
+    <li><a href="mailto:vivian.h.min@gmail.com">Email</a></li>
+    <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <p class="foot"><span>Vivian Min © 2026</span><a href="#top" id="top-link">↑ Top</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  const btn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* keep the fixed project details above the black footer */
+  const meta = document.getElementById('meta'), foot = document.getElementById('contact');
+  function lift(){
+    if (getComputedStyle(meta).position !== 'fixed') { meta.style.transform = ''; return; }
+    const over = innerHeight - foot.getBoundingClientRect().top;
+    meta.style.transform = over > 0 ? `translateY(${-over}px)` : '';
+  }
+  addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); lift();
+
+  document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
+
+  /* click an image to see it larger */
+  const lb = document.getElementById('lb'), big = lb.querySelector('img');
+  document.querySelectorAll('.fig img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; lb.classList.add('on');
+  }));
+  const close = () => lb.classList.remove('on');
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+
+  /* drag through saved versions */
+  document.querySelectorAll('.scrub input').forEach(r => {
+    const img = document.getElementById(r.dataset.img), v = r.parentNode.querySelector('.v');
+    const skip = r.dataset.skip ? +r.dataset.skip : 0, files = [];
+    for (let i = 1; files.length < +r.max; i++) if (i !== skip) files.push(String(i).padStart(2, '0'));
+    files.forEach(f => { const p = new Image(); p.src = `../assets/posters/iter/${r.dataset.name}-${f}.jpg`; });
+    r.addEventListener('input', () => {
+      img.src = `../assets/posters/iter/${r.dataset.name}-${files[r.value - 1]}.jpg`;
+      v.textContent = `v${r.value} / ${r.max}`;
+    });
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
