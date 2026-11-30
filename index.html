@@ -290,7 +290,7 @@
 <header class="id" aria-label="Vivian Min">
   <span>Vivian Min</span>
   <span>Product Designer</span>
-  <span>In Pittsburgh Now</span>
+  <span class="here" id="here" data-city="Pittsburgh" data-tz="America/New_York">Pittsburgh</span>
 </header>
 <div class="timesw" id="timesw" role="group" aria-label="Time of day">
   <button type="button" data-t="morning" data-label="Morning" aria-label="Morning"><svg viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.5 6.5 12 4l2.5 2.5"/></svg></button>
@@ -470,6 +470,15 @@
     }, delay);
   }
   type(GREET[root.dataset.time], 300);
+
+
+  /* where I am right now: city + my local time, updated every minute */
+  (function(){
+    const el = document.getElementById('here'), city = el.dataset.city, tz = el.dataset.tz;
+    const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz });
+    const tick = () => { el.textContent = `${city} · ${fmt.format(new Date())}`; };
+    tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
+  })();
 
   /* light / dark */
   const btn = document.getElementById('theme');
