@@ -250,6 +250,13 @@
   .card .ph img.alt.show{opacity:1}
   .credit .sep{margin:0 .6em;opacity:.6}
   @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
+  /* typing cursor */
+  .hello .caret{display:inline-block;width:.055em;height:.82em;margin-left:.06em;background:currentColor;vertical-align:-.06em;border-radius:1px}
+  .hello .caret{animation:caret 1.05s steps(1) infinite}
+  .hello:not(.typed-done) .caret{animation:none}
+  @keyframes caret{50%{opacity:0}}
+  .hello .typed:empty + .caret{margin-left:0}
+  @media (prefers-reduced-motion: reduce){ .hello .caret{display:none} }
 </style>
 </head>
 <body>
@@ -420,10 +427,25 @@
 
   /* greeting by the visitor's local time */
   const h = new Date().getHours();
-  document.getElementById('hello').textContent =
-    h >= 5 && h < 12 ? 'Morning, early bird.' :
-    h >= 12 && h < 17 ? 'Hey there, sunshine.' :
-    h >= 17 && h < 21 ? 'Hello, golden hour.' : 'Hi, night owl.';
+  const greeting =
+    h >= 5 && h < 12 ? 'Good morning!' :
+    h >= 12 && h < 17 ? 'Good afternoon!' :
+    h >= 17 && h < 21 ? 'Good evening!' : 'Hi, night owl.';
+  // typed out one letter at a time behind a bar cursor, finishing within 1.5s
+  (function type(){
+    const el = document.getElementById('hello');
+    el.setAttribute('aria-label', greeting);
+    el.innerHTML = '<span class="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>';
+    const out = el.querySelector('.typed');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { out.textContent = greeting; return; }
+    const step = Math.min(85, 1150 / greeting.length);
+    let i = 0;
+    setTimeout(function tick(){
+      out.textContent = greeting.slice(0, ++i);
+      if (i < greeting.length) setTimeout(tick, step * (greeting[i - 1] === ',' ? 2 : 1) * (.75 + Math.random() * .5));
+      else el.classList.add('typed-done');
+    }, 300);
+  })();
 
   /* light / dark */
   const btn = document.getElementById('theme');
