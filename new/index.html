@@ -9,6 +9,9 @@
 <script>
   // apply the saved theme before first paint
   try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // time of day for the sky at the top of the page (same hours as the greeting)
+  (function(){ const h = new Date().getHours();
+    document.documentElement.dataset.time = h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night'; })();
 </script>
 <style>
   @font-face{font-family:'Newsreader';src:url(assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
@@ -144,9 +147,30 @@
     .contact{margin-top:120px;padding:32px var(--pad) 20px}
   }
   @media (max-width:520px){ .grid{grid-template-columns:minmax(0,1fr)} }
+
+  /* sky: a soft gradient at the top that follows the visitor's time of day */
+  :root{--sky1:transparent;--sky2:transparent}
+  :root[data-time="morning"]{--sky1:rgba(150,200,240,.55);--sky2:rgba(205,228,248,.35)}
+  :root[data-time="noon"]{--sky1:rgba(255,220,130,.48);--sky2:rgba(255,240,200,.35)}
+  :root[data-time="evening"]{--sky1:rgba(244,160,170,.55);--sky2:rgba(252,205,180,.38)}
+  :root[data-time="night"]{--sky1:rgba(28,42,96,.42);--sky2:rgba(90,105,160,.18)}
+  :root[data-theme="dark"][data-time="morning"]{--sky1:rgba(60,120,180,.45);--sky2:rgba(40,80,120,.22)}
+  :root[data-theme="dark"][data-time="noon"]{--sky1:rgba(170,130,40,.38);--sky2:rgba(110,85,30,.18)}
+  :root[data-theme="dark"][data-time="evening"]{--sky1:rgba(170,70,100,.45);--sky2:rgba(140,80,60,.22)}
+  :root[data-theme="dark"][data-time="night"]{--sky1:rgba(35,55,140,.6);--sky2:rgba(25,35,90,.3)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"])[data-time="morning"]{--sky1:rgba(60,120,180,.45);--sky2:rgba(40,80,120,.22)}
+    :root:not([data-theme="light"])[data-time="noon"]{--sky1:rgba(170,130,40,.38);--sky2:rgba(110,85,30,.18)}
+    :root:not([data-theme="light"])[data-time="evening"]{--sky1:rgba(170,70,100,.45);--sky2:rgba(140,80,60,.22)}
+    :root:not([data-theme="light"])[data-time="night"]{--sky1:rgba(35,55,140,.6);--sky2:rgba(25,35,90,.3)}
+  }
+  .sky{position:absolute;top:0;left:0;right:0;height:78vh;height:78svh;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 42%,transparent 100%);transition:background .6s ease}
+  main{position:relative;z-index:1}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 
 <header class="id" aria-label="Vivian Min">
   <span>Vivian Min</span>
