@@ -151,17 +151,17 @@
 
   /* sky: a soft gradient at the top that follows the visitor's time of day */
   :root{--sky1:transparent;--sky2:transparent}
-  :root[data-time="morning"]{--sky1:#93c9f2;--sky2:#d3ebfb}
-  :root[data-time="noon"]{--sky1:#ffd25e;--sky2:#fff0bf}
+  :root[data-time="morning"]{--sky1:#4fb0f0;--sky2:#a6d9fa}
+  :root[data-time="noon"]{--sky1:#b9dcf1;--sky2:#fbecd3}
   :root[data-time="evening"]{--sky1:#f08a9c;--sky2:#fbc6a2}
   :root[data-time="night"]{--sky1:#101a42;--sky2:#26366e}
   :root[data-theme="dark"][data-time="morning"]{--sky1:#1e4c78;--sky2:#173049}
-  :root[data-theme="dark"][data-time="noon"]{--sky1:#6e5414;--sky2:#3b2f12}
+  :root[data-theme="dark"][data-time="noon"]{--sky1:#2a4a63;--sky2:#43392a}
   :root[data-theme="dark"][data-time="evening"]{--sky1:#742944;--sky2:#4b2a2c}
   :root[data-theme="dark"][data-time="night"]{--sky1:#0a1233;--sky2:#1b2758}
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"])[data-time="morning"]{--sky1:#1e4c78;--sky2:#173049}
-    :root:not([data-theme="light"])[data-time="noon"]{--sky1:#6e5414;--sky2:#3b2f12}
+    :root:not([data-theme="light"])[data-time="noon"]{--sky1:#2a4a63;--sky2:#43392a}
     :root:not([data-theme="light"])[data-time="evening"]{--sky1:#742944;--sky2:#4b2a2c}
     :root:not([data-theme="light"])[data-time="night"]{--sky1:#0a1233;--sky2:#1b2758}
   }
@@ -197,20 +197,29 @@
   .sky .star.big::after{transform:translate(-50%,-50%) rotate(90deg)}
   @keyframes twinkle{0%,100%{opacity:calc(var(--o,.8) * .2)}50%{opacity:var(--o,.8)}}
   @keyframes sparkle{0%,100%{opacity:calc(var(--o,.9) * .3);transform:scale(.6) rotate(0deg)}50%{opacity:var(--o,.9);transform:scale(1.25) rotate(45deg)}}
-  .sky .cloud{position:absolute;width:var(--w,220px);height:calc(var(--w,220px) * .5);opacity:var(--o,.7);animation:drift var(--d,120s) linear var(--s,0s) infinite}
-  .cloudsvg{width:100%;height:100%;overflow:visible;display:block}
-  .cloudsvg .lit{fill:var(--cloud)}
-  .cloudsvg .shade{fill:var(--cloud-shade)}
+  /* flat, layered illustrated clouds with a little grain */
+  .sky .cloud{position:absolute;opacity:var(--o,1);animation:drift var(--d,160s) linear var(--s,0s) infinite;will-change:transform}
+  .sky .bank{position:absolute;left:-4%;right:-4%;bottom:46px;opacity:var(--o,1);animation:sway 28s ease-in-out infinite alternate}
+  .sky .bank svg,.sky .cloud svg{display:block;width:100%;height:auto;overflow:visible}
   @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
-  :root{--cloud:#fff;--cloud-shade:#d9e6f3}
-  :root[data-theme="dark"]{--cloud:#9fb6d2;--cloud-shade:#6f88a8}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cloud:#9fb6d2;--cloud-shade:#6f88a8} }
-  @media (prefers-reduced-motion: reduce){ .sky .star,.sky .cloud{animation:none} .sky .star{opacity:var(--o,.8)} }
+  @keyframes sway{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+  .c-back{fill:var(--cloud-back)}.c-mid{fill:var(--cloud-shade)}.c-front{fill:var(--cloud)}
+  :root{--cloud:#fffdf9;--cloud-shade:#eef3f8;--cloud-back:#dbe8f3}
+  :root[data-time="noon"]{--cloud:#fffaf2;--cloud-shade:#f6eee4;--cloud-back:#e9e2da}
+  :root[data-theme="dark"]{--cloud:#7f98b6;--cloud-shade:#6a83a2;--cloud-back:#55708f}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cloud:#7f98b6;--cloud-shade:#6a83a2;--cloud-back:#55708f} }
+  .sky::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  :root[data-time="night"] .sky::after{opacity:.08}
+  :root[data-theme="dark"] .sky .cloud,:root[data-theme="dark"] .sky .bank{opacity:calc(var(--o,1) * .55)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sky .cloud,:root:not([data-theme="light"]) .sky .bank{opacity:calc(var(--o,1) * .55)} }
+  @media (prefers-reduced-motion: reduce){ .sky .star,.sky .cloud,.sky .bank{animation:none} .sky .star{opacity:var(--o,.8)} }
   /* morning: a cloud drifts across the lower part of the face */
-  .face .fc{display:none;position:absolute;left:-28%;bottom:0;width:62%;height:28%;pointer-events:none;opacity:.82;
+  .face .fc{display:none;position:absolute;left:-30%;bottom:13%;width:58%;pointer-events:none;opacity:.97;
     animation:fc 12s ease-in-out infinite alternate}
   :root[data-time="morning"] .face .fc{display:block}
-  :root[data-theme="dark"] .face .fc{opacity:.6}
+  :root[data-theme="dark"] .face .fc{opacity:.85}
+  .face .fc svg{display:block;width:100%;height:auto;overflow:visible}
   @keyframes fc{from{transform:translateX(0)}to{transform:translateX(12%)}}
   @media (prefers-reduced-motion: reduce){ .face .fc{animation:none} }
   /* the drawing changes with the time of day */
@@ -262,11 +271,6 @@
 <body>
 <div class="sky" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <filter id="cloudf" x="-30%" y="-40%" width="160%" height="180%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feGaussianBlur in="d" stdDeviation="2.6"/>
-  </filter>
 </defs></svg>
 
 <header class="id" aria-label="Vivian Min">
@@ -315,7 +319,7 @@
       </svg>
       <div class="lines"></div>
       <svg class="nodes" viewBox="0 0 460 540" aria-hidden="true"><path transform="translate(22.0 389.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.6s;--w:1.1s"/><path transform="translate(372.0 49.0) scale(1.1)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:4.4s;--w:2.2s"/><path transform="translate(405.0 434.0) scale(0.9)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.1s;--w:1.4s"/><path transform="translate(105.0 127.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:3.6s;--w:2.7s"/><path transform="translate(201.0 525.0) scale(1.1)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.9s;--w:2.6s"/><path transform="translate(288.0 251.0) scale(1.4)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:3.4s;--w:1.7s"/><path transform="translate(440.0 282.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:3.8s;--w:1.2s"/><path transform="translate(220.0 20.0) scale(0.9)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:4.3s;--w:2.3s"/><path transform="translate(128.0 278.0) scale(0.9)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:3.9s;--w:0.2s"/><path transform="translate(282.0 384.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:3.5s;--w:0.4s"/><path transform="translate(404.0 166.0) scale(1.4)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:4.4s;--w:0.0s"/><path transform="translate(95.0 482.0) scale(0.9)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:4.4s;--w:0.5s"/><path transform="translate(310.0 495.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.7s;--w:2.9s"/><path transform="translate(39.0 214.0) scale(1.1)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:4.2s;--w:1.9s"/><path transform="translate(180.0 407.0) scale(1.4)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:4.4s;--w:2.1s"/><path transform="translate(286.0 91.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.7s;--w:1.1s"/><path transform="translate(370.0 346.0) scale(0.9)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:4.3s;--w:0.8s"/><path transform="translate(214.0 299.0) scale(1.4)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.8s;--w:1.8s"/><path transform="translate(34.0 302.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:3.5s;--w:2.1s"/><path transform="translate(104.0 368.0) scale(0.9)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.8s;--w:2.5s"/><path transform="translate(182.0 95.0) scale(0.9)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:3.7s;--w:0.6s"/><path transform="translate(301.0 14.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:3.8s;--w:0.2s"/><path transform="translate(133.0 200.0) scale(0.9)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:4.4s;--w:1.1s"/><path transform="translate(439.0 370.0) scale(1.1)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.0s;--w:2.4s"/><path transform="translate(351.0 118.0) scale(1.7)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.9s;--w:2.5s"/><path transform="translate(281.0 317.0) scale(1.1)" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" style="--d:2.1s;--w:0.5s"/></svg>
-      <div class="fc" aria-hidden="true"><svg class="cloudsvg" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#cloudf)"><g class="shade" transform="translate(0 6)"><ellipse cx="100" cy="72" rx="86" ry="16"/><circle cx="64" cy="58" r="24"/><circle cx="104" cy="48" r="32"/><circle cx="142" cy="60" r="21"/></g><g class="lit"><ellipse cx="100" cy="70" rx="84" ry="15"/><circle cx="62" cy="56" r="23"/><circle cx="84" cy="46" r="20"/><circle cx="106" cy="44" r="30"/><circle cx="138" cy="56" r="21"/><circle cx="160" cy="64" r="13"/><circle cx="40" cy="66" r="13"/></g></g></svg></div>
+      <div class="fc" aria-hidden="true"></div>
       <svg class="birds" viewBox="0 0 460 540" aria-hidden="true"><g class="b b1"><g class="bob"><path transform="scale(0.95)" d="M-12 -1 C-8 -4 -3 -3 0 0 C3 -3 8 -4 12 -1"><animate attributeName="d" dur="0.62s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5;M-12 4 C-8 1 -3 1 0 0 C3 1 8 1 12 4;M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5"/></path></g></g><g class="b b2"><g class="bob"><path transform="scale(0.72)" d="M-12 -1 C-8 -4 -3 -3 0 0 C3 -3 8 -4 12 -1"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5;M-12 4 C-8 1 -3 1 0 0 C3 1 8 1 12 4;M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5"/></path></g></g><g class="b b3"><g class="bob"><path transform="scale(0.6)" d="M-12 -1 C-8 -4 -3 -3 0 0 C3 -3 8 -4 12 -1"><animate attributeName="d" dur="0.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5;M-12 4 C-8 1 -3 1 0 0 C3 1 8 1 12 4;M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5"/></path></g></g></svg>
     </div>
     <h1 class="hello rise" id="hello">Hello.</h1>
@@ -464,7 +468,21 @@
   const fitSky = () => { skyEl.style.height = Math.max(introEl.getBoundingClientRect().bottom + scrollY + 70, innerHeight + 10) + 'px'; };
   fitSky(); addEventListener('resize', fitSky); addEventListener('load', fitSky);
 
-  /* sky details: a few clouds in the morning, a few stars at night */
+  /* sky details: illustrated clouds by day, stars at night */
+  // one billowy cloud = three flat layers (back, middle, front) of overlapping puffs on a flat base
+  function cloud(w, h, seed, puffs){
+    let x = seed * 9301 + 49297; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+    const layer = (cls, dx, dy, grow) => {
+      let out = `<rect x="${w * .06 + dx}" y="${h * .62 + dy}" width="${w * .88}" height="${h * .38}" rx="${h * .19}"/>`;
+      for (let i = 0; i < puffs; i++) {
+        const t = (i + .5) / puffs, cx = w * (.1 + t * .8) + (rnd() - .5) * w * .05 + dx;
+        const hump = Math.sin(Math.PI * t), r = h * (.2 + .32 * hump + rnd() * .12) * grow;
+        out += `<circle cx="${cx.toFixed(1)}" cy="${(h * .66 - r * .55 + dy).toFixed(1)}" r="${r.toFixed(1)}"/>`;
+      }
+      return `<g class="${cls}">${out}</g>`;
+    };
+    return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${layer('c-back', w * .03, -h * .1, 1.08)}${layer('c-mid', -w * .015, -h * .03, 1)}${layer('c-front', w * .01, h * .05, .86)}</svg>`;
+  }
   (function(){
     const sky = document.querySelector('.sky'), t = root.dataset.time, r = (a, b) => a + Math.random() * (b - a);
     if (t === 'night') {
@@ -474,15 +492,26 @@
         st.style.cssText = `left:${r(1, 99)}%;top:${y}%;--o:${Math.max(.35, 1 - y / 90).toFixed(2)};--d:${r(2.5, 6).toFixed(1)}s;--w:${r(0, 5).toFixed(1)}s`;
         sky.appendChild(st);
       }
-    } else if (t === 'morning') {
-      [[8, 260, .75, 150, -20], [20, 180, .6, 190, -110], [4, 140, .5, 230, -60], [30, 220, .45, 170, -150]].forEach(([top, w, o, d, start]) => {
-        const c = document.createElement('span'); c.className = 'cloud'; c.innerHTML = document.querySelector('.face .fc').innerHTML;
-        c.style.cssText = `top:${top}%;left:0;--w:${w}px;--o:${o};--d:${d}s;--s:${start}s`;
+      return;
+    }
+    if (t !== 'morning' && t !== 'noon') return;
+    const many = t === 'morning';
+    // a bank of clouds along the bottom of the sky
+    const bank = document.createElement('div'); bank.className = 'bank';
+    bank.innerHTML = cloud(1600, many ? 120 : 80, many ? 7 : 3, many ? 22 : 16);
+    if (!many) bank.style.setProperty('--o', .8);
+    sky.appendChild(bank);
+    // and a few drifting ones
+    (many ? [[16, 260, 1, 170, -30, 1], [30, 190, .95, 210, -120, 2], [20, 150, .9, 240, -70, 3], [42, 220, .9, 190, -160, 4], [12, 120, .85, 260, -200, 5], [50, 170, .85, 230, -95, 9]]
+          : [[16, 200, .75, 240, -60, 6], [34, 140, .7, 280, -170, 8]])
+      .forEach(([top, w, o, d, start, seed]) => {
+        const c = document.createElement('span'); c.className = 'cloud';
+        c.innerHTML = cloud(300, 130, seed, 6);
+        c.style.cssText = `top:${top}%;left:0;width:${w}px;--o:${o};--d:${d}s;--s:${start}s`;
         sky.appendChild(c);
       });
-    }
+    const fc = document.querySelector('.face .fc'); if (fc) fc.innerHTML = cloud(300, 130, 11, 6);
   })();
-
 
   /* work cards: on hover (or when centred on a phone) the cover plays as a soft cross-fading clip */
   document.querySelectorAll('.ph[data-frames]').forEach(ph => {
