@@ -1,0 +1,66 @@
+name: Import 15 Weeks of Design Game
+on:
+  push:
+    paths:
+      - '.github/workflows/import-15-weeks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-game:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the existing portfolio
+        uses: actions/checkout@v4
+      - name: Download static game assets into a separate folder
+        env:
+          SOURCE_URL: https://fifteen-weeks-of-design-vivian.youngcube4.chatgpt.site
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import urllib.request
+          import urllib.error
+
+          root = Path("15-weeks-of-design")
+          base = os.environ["SOURCE_URL"].rstrip("/")
+          files = ["index.html","style.css","vendor/three.core.js","vendor/three.module.js","vendor/LICENSE-three.txt","js/airplane.js","js/celebration-audio.js","js/clouds.js","js/environment.js","js/flight-audio.js","js/fridge-game.js","js/fridge-mascot.js","js/fridge-scene.js","js/game.js","js/models.js","js/software-renderer.js","js/terrain.js","js/weeks.js","assets/fonts/Fredoka-OFL.txt","assets/fonts/Lilita-One-OFL.txt","assets/fonts/fredoka-latin-wght-normal.woff2","assets/fonts/lilita-one-latin-400-normal.woff2","assets/journey-music.mp3","assets/sfx/NOTICE.txt","assets/sfx/yay.mp3","assets/magnets/week-01.webp","assets/magnets/week-02.webp","assets/magnets/week-03.webp","assets/magnets/week-04.webp","assets/magnets/week-05.webp","assets/magnets/week-06.webp","assets/magnets/week-07.webp","assets/magnets/week-08.webp","assets/magnets/week-09.webp","assets/magnets/week-10.webp","assets/magnets/week-11.webp","assets/magnets/week-12.webp","assets/magnets/week-13.webp","assets/magnets/week-14.webp","assets/magnets/week-15.webp"]
+          for name in files:
+              url = f"{base}/{name}"
+              request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (GitHub Actions static site export)", "Accept": "*/*"})
+              try:
+                  with urllib.request.urlopen(request, timeout=50) as response:
+                      payload = response.read()
+                      content_type = response.headers.get("Content-Type", "").lower()
+              except Exception as error:
+                  raise SystemExit(f"Cannot fetch {url}: {error}")
+              if not payload or (name.endswith((".js", ".css", ".webp", ".mp3", ".woff2")) and "text/html" in content_type):
+                  raise SystemExit(f"Invalid asset {name}: {content_type}")
+              path = root / name
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(payload)
+              print(f"{name}: {len(payload)} bytes")
+          weeks = root / "js" / "weeks.js"
+          text = weeks.read_text(encoding="utf-8")
+          text = text.replace('"/assets/magnets/', '"./assets/magnets/')
+          if text.count("./assets/magnets/week-") != 15:
+              raise SystemExit("Expected exactly 15 magnet images")
+          weeks.write_text(text, encoding="utf-8")
+          game = root / "js" / "game.js"
+          text = game.read_text(encoding="utf-8")
+          text = text.replace("new Audio('/assets/journey-music.mp3')", "new Audio(new URL('../assets/journey-music.mp3', import.meta.url).href)")
+          game.write_text(text, encoding="utf-8")
+          (root / ".nojekyll").write_text("", encoding="utf-8")
+          (root / "README.md").write_text("15 Weeks of Design — Vivian Min\n\nComplete static game including 15 design souvenirs, the journey soundtrack, and the fridge magnet minigame. Published in this subdirectory without changing the portfolio root.\n", encoding="utf-8")
+          PY
+      - name: Commit only the game subdirectory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 15-weeks-of-design/
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish 15 Weeks of Design game"
+            git push origin HEAD:main
+          fi
