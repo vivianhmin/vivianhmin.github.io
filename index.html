@@ -128,6 +128,7 @@
     font-variation-settings:'opsz' 60}
   .contact .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 8vw;align-items:start;padding-top:28px}
   .lede em,.say em,.contact h2 em{font-style:italic;font-weight:inherit}
+  .id .here{font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}
   .contact .c-sub{margin-top:22px;font-size:18px;color:#c9c6c0}
   .contact .c-mail{margin-top:10px;font-size:18px}
   .contact .c-form{display:grid;gap:12px}
@@ -513,7 +514,13 @@
   (function(){
     const el = document.getElementById('here');
     const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
-    const tick = () => { el.textContent = 'Pittsburgh, PA · ' + fmt.format(new Date()); };
+    const ref = el.previousElementSibling, rg = document.createRange();
+    const w = n => { rg.selectNodeContents(n); return rg.getBoundingClientRect().width; };
+    // size the line so it ends exactly where "Product Designer" ends
+    const fit = () => { el.style.fontSize = ''; const base = parseFloat(getComputedStyle(el).fontSize);
+      const t = w(ref), c = w(el); if (t && c) el.style.fontSize = (base * t / c).toFixed(2) + 'px'; };
+    const tick = () => { el.textContent = 'Pittsburgh, PA · ' + fmt.format(new Date()); fit(); };
+    addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
     tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
   })();
 
