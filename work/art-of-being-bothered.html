@@ -197,6 +197,9 @@
   @media (max-width:900px){ .rooms,.pairs{grid-template-columns:minmax(0,1fr)} .hundred{grid-template-columns:repeat(5,minmax(0,1fr))} }
   .credit .sep{margin:0 .6em;opacity:.6}
   @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
+  .museum-frame{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#f3f2ef;border:1px solid var(--line)}
+  .museum-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  @media (max-width:900px){ .museum-frame{aspect-ratio:3/4} }
 </style>
 </head>
 <body>
@@ -226,8 +229,10 @@
     </dl>
   </header>
 
-  <figure class="fig free rise"><img src="https://miro.medium.com/v2/resize:fit:1600/1*1PBxDhciitjsWWbvNCgHAA.gif" alt="Walking through the virtual Museum of Minor Miseries" loading="lazy"></figure>
-  <p class="rise"><a class="visit" href="../art-of-being-bothered/">Visit the Museum of Minor Miseries <span aria-hidden="true">→</span></a></p>
+  <div class="museum-frame rise">
+    <iframe src="../art-of-being-bothered/" title="The Museum of Minor Miseries — walk through the virtual museum" allow="fullscreen" allowfullscreen loading="eager"></iframe>
+  </div>
+  <p class="rise"><a class="visit" href="../art-of-being-bothered/" target="_blank" rel="noopener">Open the museum in a new tab <span aria-hidden="true">↗</span></a></p>
 
   <section class="sec">
     <div class="sec-h rise">
