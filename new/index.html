@@ -264,17 +264,17 @@
   .face .birds path{fill:none;stroke:var(--bird,#2c3e5a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.75}
   .face .birds .b{animation:fly 26s linear infinite}
   .face .birds .bob{animation:bob 3.2s ease-in-out infinite alternate}
-  .face .birds .b1{--y:250px;--y2:200px}.face .birds .b2{--y:290px;--y2:250px;animation-delay:-9s;animation-duration:31s}.face .birds .b3{--y:215px;--y2:170px;animation-delay:-18s;animation-duration:29s}
+  .face .birds .b1{--y:120px;--y2:60px}.face .birds .b2{--y:160px;--y2:110px;animation-delay:-9s;animation-duration:31s}.face .birds .b3{--y:90px;--y2:40px;animation-delay:-18s;animation-duration:29s}
   .face .birds .b2 .bob{animation-delay:-1.1s}.face .birds .b3 .bob{animation-delay:-2s}
-  /* birds keep to the open sky on the right, never crossing the face */
-  @keyframes fly{0%{transform:translate(500px,var(--y));opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(1150px,var(--y2));opacity:0}}
+  /* birds keep to the open sky left of the face, never crossing it */
+  @keyframes fly{0%{transform:translate(-40px,var(--y));opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(-760px,var(--y2));opacity:0}}
   @keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
   :root[data-theme="dark"]{--bird:#cfdbea}
   /* afternoon: the face becomes the sun */
   .face .rays g{fill:none;stroke:#f2a900;stroke-width:11;stroke-linecap:round;transform-origin:230px 330px;animation:spin 40s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   /* evening: a retro sunset, sliced by the horizon */
-  @media (prefers-reduced-motion: reduce){ .face .halo,.face .rays g,.face .birds .b,.face .birds .bob{animation:none} .face .birds .b{transform:translate(620px,var(--y2))} }
+  @media (prefers-reduced-motion: reduce){ .face .halo,.face .rays g,.face .birds .b,.face .birds .bob{animation:none} .face .birds .b{transform:translate(-300px,var(--y2))} }
   /* hover preview: frames cross-fade like a short, soft clip */
   .card .ph{position:relative}
   .card .ph img.alt{position:absolute;inset:0;opacity:0;transition:opacity var(--fade,.7s) ease}
@@ -707,16 +707,29 @@
   /* desktop: the face sits in the open sky at the upper right, sized so it never touches the greeting */
   (function(){
     const face = document.getElementById('face'), intro = face.closest('.intro'), hello = document.getElementById('hello');
+    const lede = intro.querySelector('.lede'), cx = document.createElement('canvas').getContext('2d');
+    // the widest greeting (any time of day), so the face never runs into it
+    const helloWidth = () => { const cs = getComputedStyle(hello), px = parseFloat(cs.fontSize);
+      cx.font = `${cs.fontWeight} ${px}px ${cs.fontFamily}`;
+      if ('letterSpacing' in cx) cx.letterSpacing = cs.letterSpacing;
+      return Math.max(...Object.values(GREET).map(t => cx.measureText(t).width)) + px * .12; };
     const place = () => {
-      if (innerWidth <= 900) { face.style.width = face.style.top = face.style.left = ''; window.__pruneClouds && window.__pruneClouds(); return; }
-      face.style.width = '';
-      const ib = intro.getBoundingClientRect(), hb = hello.getBoundingClientRect();
-      const helloTop = hb.top - ib.top, want = face.getBoundingClientRect().width;
-      const room = helloTop - 24 - 70;                                   // between the top margin and the greeting
-      const w = Math.max(140, Math.min(want, room * 460 / 540)), h = w * 540 / 460;
-      const top = Math.max(70, Math.min(innerHeight * .36 - h / 2, helloTop - 24 - h));
-      face.style.width = w + 'px'; face.style.top = top + 'px';
-      face.style.left = `calc(66% - ${w / 2}px)`;
+      face.style.width = face.style.top = face.style.left = ''; lede.style.maxWidth = '';
+      if (innerWidth <= 900) { window.__pruneClouds && window.__pruneClouds(); return; }
+      const ib = intro.getBoundingClientRect(), lb = lede.getBoundingClientRect();
+      const gap = 28, ledeLeft = lb.left - ib.left, ledeTop = lb.top - ib.top;
+      // the face sits right of the greeting and above the intro text, as big as the room allows
+      const left = ledeLeft + helloWidth() + gap;
+      const byHeight = (ledeTop - gap - 64) * 460 / 540, byWidth = lede.parentNode.clientWidth - left;
+      let w = Math.min(innerWidth * .27, byHeight, byWidth);
+      if (w >= 170) {
+        const h = w * 540 / 460;
+        face.style.width = w + 'px'; face.style.left = left + 'px'; face.style.top = (ledeTop - gap - h) + 'px';
+        lede.style.maxWidth = (left + w - ledeLeft) + 'px';                  // the text spans exactly to the face's right edge
+      } else {                                                               // narrow window: above the greeting instead
+        const hb = hello.getBoundingClientRect(); w = Math.max(140, Math.min(innerWidth * .24, (hb.top - ib.top - gap - 64) * 460 / 540));
+        face.style.width = w + 'px'; face.style.left = `calc(66% - ${w / 2}px)`; face.style.top = (hb.top - ib.top - gap - w * 540 / 460) + 'px';
+      }
       window.__pruneClouds && window.__pruneClouds();
     };
     place(); addEventListener('resize', place); addEventListener('load', place); setTimeout(place, 400); setTimeout(place, 1500);
@@ -818,7 +831,7 @@
 
   /* experiences: photos for each place, shown in one fixed-size frame */
   const EXP_PHOTOS = {
-    'Carnegie Mellon University': [['cmu-1', '50% 66%'], ['cmu-2', '50% 56%']],
+    'Carnegie Mellon University': [['cmu-1', '50% 66%'], ['cmu-2', '50% 37%']],
     'New York University': [['nyu-3', '50% 50%'], ['nyu-4', '50% 38%']],
     'The William Vale Hotel': [['vale-2', '50% 45%'], ['vale-1', '50% 62%']],
     'Expedia Group': [['expedia-1', '50% 40%'], ['expedia-3', '50% 55%'], ['expedia-2', '50% 30%']],
