@@ -190,7 +190,7 @@
   .fridge figcaption b,.rolls-cap b{color:var(--ink);font-weight:500;white-space:nowrap}
   .rolls{padding:12vh 0 16vh}
   .rolls-cap{margin:0 0 6vh}
-  .roll{--h:min(22vh,190px);margin:0 0 5vh}
+  .roll{--h:min(30vh,260px);margin:0 0 4.5vh}
   .group{font:300 clamp(26px,2.4vw,38px)/1.1 var(--serif);letter-spacing:-.02em;margin:9vh 0 3vh}
   .group:first-of-type{margin-top:0}
   .roll-head{display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--muted);margin-bottom:14px}
@@ -235,7 +235,7 @@
   @media (max-width:900px){
     .fridge{grid-template-columns:1fr;padding-top:150px;gap:32px}
     .fridge img{height:auto;max-height:calc(100svh - 200px)}
-    .roll{--h:min(20vh,150px)}
+    .roll{--h:min(26vh,200px)}
     .roll-body{margin-right:calc(-1 * var(--pad))}
     .roll-head{flex-wrap:wrap;gap:4px 12px}
   }
@@ -321,8 +321,7 @@
   GROUPS[2].rolls.forEach(r => { r.kind = 'eu'; });
   const PHOTOS = GROUPS.flatMap(g => g.rolls.flatMap(r => r.photos));
   const rollHTML = r => `
-      <div class="roll ${r.kind} rise">
-        <p class="roll-head"><b>${r.name}</b><span>${r.photos.length ? r.photos.length + ' frames' : 'to be developed'}</span></p>
+      <div class="roll ${r.kind} rise" aria-label="${r.name}" role="group">
         <div class="roll-body">
           <div class="can" aria-hidden="true"><i class="knob"></i><i class="lip"></i><div class="body"><span class="exp">${r.photos.length || 36}</span><span class="iso">100</span><span class="band"></span><span class="cty">${r.name}</span></div><i class="lip"></i></div>
           <div class="lane" tabindex="0" aria-label="${r.name} photographs, scroll sideways"><div class="strip">${
