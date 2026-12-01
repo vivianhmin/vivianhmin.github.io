@@ -197,7 +197,7 @@
   .roll-head b{color:var(--ink);font-weight:500}
   .roll-body{position:relative;display:flex;align-items:center;margin-right:-96px}
   /* black 35mm canister + black film; only the lettering carries the continent colour */
-  .roll.asia{--acc:#f2c94c}.roll.us{--acc:#7fb2ff}.roll.eu{--acc:#5fd39b}
+  .roll.asia{--acc:#f2c94c}.roll.us{--acc:#7fb2ff}.roll.eu{--acc:#5fd39b}.roll.me{--acc:#f0a46a}
   .can{position:relative;z-index:2;flex:none;width:calc(var(--h) * .56);height:calc(var(--h) * 1.18);margin-right:calc(var(--h) * -.05);
     display:flex;flex-direction:column;filter:drop-shadow(0 16px 22px rgba(0,0,0,.35))}
   .can .knob{align-self:center;width:34%;height:8%;border-radius:3px 3px 0 0;
@@ -206,8 +206,8 @@
   .can .body{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;overflow:hidden;
     background:linear-gradient(90deg,#0b0b0b,#2c2c2c 22%,#5a5a5a 34%,#262626 48%,#141414 72%,#2a2a2a 88%,#080808)}
   .can .iso{font:700 calc(var(--h) * .13)/1 var(--sans);color:#f4f2ee;letter-spacing:.02em}
-  .can .band{width:100%;height:1.5px;background:var(--acc);opacity:.9}
-  .can .cty{font:700 calc(var(--h) * .052)/1.1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);text-align:center;padding:0 6%}
+  .can .band{width:100%;height:2px;background:var(--acc);opacity:.9}
+  .can .cty{font:800 calc(var(--h) * .085)/1.08 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);text-align:center;padding:0 6%}
   .can .exp{position:absolute;left:5%;top:6%;font:600 calc(var(--h) * .045)/1 var(--sans);color:#9a9893}
   .lane{position:relative;flex:1;min-width:0;height:var(--h);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;
     -webkit-mask:linear-gradient(90deg,#000 calc(100% - 80px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 80px),transparent)}
@@ -311,19 +311,21 @@
   const Y = ['#e8b008','#f2c94c','#d4a017','#d99a00','#f0b429','#c98a00','#ffd04d'], G = ['#228a51','#2fa865','#1b6e40'];
   const GROUPS = [
     { name: 'Asia', rolls: [
-      { name: 'Korea', photos: ['k01','k02','k03','k04','k05','k06','k07','k08','k09','k10','k11','k12','k13','k14','k15','k16','k17','k18','k19','k20'] }, { name: 'Japan', photos: ['j01','j02','j03','j04','j05','j06','j07','j08','j09','j10','j11','j12','j13','j14','j15','j16','j17','j18','j19','j20'] }, { name: 'UAE', photos: ['d01','d02','d03','d04','d05','d06','d07','d08','d09','d10','d11','d12','d13','d14','d15','d16','d17','d18','d19','d20'] },
+      { name: 'Korea', photos: ['k01','k02','k03','k04','k05','k06','k07','k08','k09','k10','k11','k12','k13','k14','k15','k16','k17','k18','k19','k20'] }, { name: 'Japan', photos: ['j01','j02','j03','j04','j05','j06','j07','j08','j09','j10','j11','j12','j13','j14','j15','j16','j17','j18','j19','j20'] },
       { name: 'Hong Kong', photos: ['h01','h02','h03','h04','h05','h06','h07','h08','h09','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19'] }, { name: 'Mongolia', photos: [] }, { name: 'Thailand', photos: [] }, { name: 'Philippines', photos: [] } ] },
     { name: 'United States', rolls: [ { name: 'United States', photos: ['u01','u02','u03','u04','u05','u06','u07','u08','u09','u10','u11','u12','u13','u14','u15','u16','u17','u18','u19','u20'] } ] },
-    { name: 'Europe', rolls: [ { name: 'Spain', photos: ['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20'] }, { name: 'United Kingdom', photos: [] }, { name: 'France', photos: [] } ] }
+    { name: 'Europe', rolls: [ { name: 'Spain', photos: ['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20'] }, { name: 'United Kingdom', photos: [] }, { name: 'France', photos: [] } ] },
+    { name: 'Middle East', rolls: [ { name: 'UAE', photos: ['d01','d02','d03','d04','d05','d06','d07','d08','d09','d10','d11','d12','d13','d14','d15','d16','d17','d18','d19','d20'] } ] }
   ];
   GROUPS[0].rolls.forEach(r => { r.kind = 'asia'; });
   GROUPS[1].rolls.forEach(r => { r.kind = 'us'; });
   GROUPS[2].rolls.forEach(r => { r.kind = 'eu'; });
+  GROUPS[3].rolls.forEach(r => { r.kind = 'me'; });
   const PHOTOS = GROUPS.flatMap(g => g.rolls.flatMap(r => r.photos));
   const rollHTML = r => `
       <div class="roll ${r.kind} rise" aria-label="${r.name}" role="group">
         <div class="roll-body">
-          <div class="can" aria-hidden="true"><i class="knob"></i><i class="lip"></i><div class="body"><span class="exp">${r.photos.length || 36}</span><span class="iso">100</span><span class="band"></span><span class="cty">${r.name}</span></div><i class="lip"></i></div>
+          <div class="can" aria-hidden="true"><i class="knob"></i><i class="lip"></i><div class="body"><span class="exp">${r.photos.length || 36}</span><span class="band"></span><span class="cty">${r.name}</span><span class="band"></span></div><i class="lip"></i></div>
           <div class="lane" tabindex="0" aria-label="${r.name} photographs, scroll sideways"><div class="strip">${
             r.photos.length ? r.photos.map((n, i) => `<button class="frame" type="button" data-n="${n}" aria-label="Open photo from ${r.name}"><span class="edge t">${String(i + 1).padStart(2, '0')}  ▸</span><span class="pic"><img src="after-hours/p${n}-t.webp" alt="" loading="lazy" draggable="false"></span><span class="edge">${r.name}  ${String(i + 1).padStart(2, '0')}A</span></button>`).join('')
             : Array.from({ length: 3 }, () => '<span class="frame empty">soon</span>').join('')
