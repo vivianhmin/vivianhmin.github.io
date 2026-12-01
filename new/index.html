@@ -126,8 +126,26 @@
     display:flex;flex-direction:column}
   .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;
     font-variation-settings:'opsz' 60}
-  .contact ul{list-style:none;margin-top:18px;font-size:15px;display:grid;gap:8px}
+  .contact .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 8vw;align-items:start;padding-top:28px}
+  .contact .c-sub{margin-top:22px;font-size:18px;color:#c9c6c0}
+  .contact .c-mail{margin-top:10px;font-size:18px}
+  .contact .c-form{display:grid;gap:12px}
+  .contact input,.contact textarea{width:100%;font:inherit;font-size:17px;color:#f1efeb;background:#141414;border:1px solid #2e2d2b;
+    border-radius:6px;padding:14px 16px;outline:none;resize:vertical;transition:border-color .2s}
+  .contact textarea{min-height:130px}
+  .contact input::placeholder,.contact textarea::placeholder{color:#7e7b76}
+  .contact input:focus,.contact textarea:focus{border-color:#8a8781}
+  .contact .c-row{display:flex;align-items:center;gap:18px;margin-top:4px}
+  .contact .c-send{font:inherit;font-size:16px;font-weight:600;color:#000;background:#9cc4f5;border:0;border-radius:6px;
+    padding:13px 26px;cursor:pointer;transition:background .2s,transform .2s}
+  .contact .c-send:hover{background:#b8d6fa}
+  .contact .c-send:disabled{opacity:.6;cursor:default}
+  .contact .c-send span{display:inline-block;margin-left:8px;transition:transform .2s}
+  .contact .c-send:hover span{transform:translateX(3px)}
+  .contact .c-status{font-size:14px;color:#c9c6c0}
+  .contact .c-links{list-style:none;display:flex;gap:22px;margin-top:14px;font-size:15px}
   .contact a{color:#f1efeb;text-underline-offset:3px}
+  .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0}
 
   .rise{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -153,6 +171,7 @@
     .row-h .role{grid-column:1;grid-row:2;color:var(--muted);font-size:15px}
     .row-h .when{grid-column:2;grid-row:1 / 3;align-self:start;font-size:15px}
     .contact{margin-top:120px;padding:32px var(--pad) 20px}
+    .contact .c-grid{grid-template-columns:minmax(0,1fr);gap:28px}
   }
   @media (max-width:520px){ .grid{grid-template-columns:minmax(0,1fr)} }
 
@@ -437,12 +456,28 @@
 
 <!-- 04 Contact -->
 <footer class="contact" id="contact">
-  <h2>Draw up a message — I’d love to hear from you.</h2>
-  <ul>
-    <li><a href="mailto:vivian.h.min@gmail.com">Email</a></li>
-    <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
-    <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
-  </ul>
+  <div class="c-grid">
+    <div class="c-say">
+      <h2>Let’s connect the dots together.</h2>
+      <p class="c-sub">Leave a message, and I’ll write back.</p>
+      <p class="c-mail"><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></p>
+    </div>
+    <form class="c-form" id="cform" novalidate>
+      <label class="sr" for="cf-email">Your email</label>
+      <input id="cf-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <label class="sr" for="cf-msg">Message</label>
+      <textarea id="cf-msg" name="message" rows="4" placeholder="What’s on your mind?" required></textarea>
+      <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="c-row">
+        <button type="submit" class="c-send">Send <span aria-hidden="true">→</span></button>
+        <p class="c-status" id="cstatus" role="status" aria-live="polite"></p>
+      </div>
+      <ul class="c-links">
+        <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </form>
+  </div>
   <p class="foot">Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></p>
 </footer>
 
@@ -734,6 +769,31 @@
     head.addEventListener('blur', () => { r.classList.remove('open'); showPhotos(null); });
   });
 })();
+
+  /* contact form → FormSubmit (delivers to vmin@andrew.cmu.edu) */
+  (() => {
+    const f = document.getElementById('cform'); if (!f) return;
+    const st = document.getElementById('cstatus'), btn = f.querySelector('.c-send');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = f.email.value.trim(), message = f.message.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = 'Please add your email so I can reply.'; f.email.focus(); return; }
+      if (!message) { st.textContent = 'Write a little something first.'; f.message.focus(); return; }
+      if (f._honey.value) return;
+      btn.disabled = true; st.textContent = 'Sending…';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/vmin@andrew.cmu.edu', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email, message, _replyto: email, _subject: 'New message from vivianmin.me', _template: 'table', _captcha: 'false' })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || String(d.success) === 'false') throw 0;
+        f.reset(); st.textContent = 'Thank you — I’ll write back soon.';
+      } catch (_) {
+        st.innerHTML = 'Couldn’t send. Email me at <a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a>.';
+      } finally { btn.disabled = false; }
+    });
+  })();
 </script>
 </body>
 </html>
