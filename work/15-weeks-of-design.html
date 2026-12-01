@@ -214,6 +214,9 @@
   .game-frame{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#fbd3e4;border:1px solid var(--line)}
   .game-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   @media (max-width:900px){ .game-frame{aspect-ratio:3/4} }
+  .fridge-fig{margin:56px 0 0 calc(56px + 24px);display:flex;flex-direction:column;align-items:flex-start}
+  .fridge-fig img{display:block;height:min(78vh,720px);width:auto;max-width:100%;filter:drop-shadow(0 16px 24px rgba(0,0,0,.12))}
+  @media (max-width:900px){ .fridge-fig{margin-left:0;align-items:center} .fridge-fig img{height:auto;max-height:70vh} }
 </style>
 </head>
 <body>
@@ -256,9 +259,11 @@
       <h2>A semester as a journey</h2>
       <div class="txt">
         <p>For the Design Principles &amp; Practices final, we were asked to reflect on what it means to design, and to express it in a way that felt personal.</p>
-        <p>I collect fridge magnets when I travel. They're small, ordinary objects, but each holds the memory of a place and what I found there. So I asked: <b>what if every week were a destination, and every lesson a souvenir?</b></p>
+        <p>I do my most creative work when I travel. New streets, new food, new signs: everything is unfamiliar, so I notice more, and ideas come more easily.</p>
+        <p>One day I opened my fridge and saw it covered in the traces of those trips, about 250 magnets, one from almost every place I've been. They're small, ordinary objects, but each holds the memory of a place and what I found there. That's where this project started: <b>what if every week were a destination, and every lesson a souvenir?</b></p>
       </div>
     </div>
+    <figure class="fridge-fig rise"><img src="../work/after-hours/fridge.webp" alt="My refrigerator door covered in about 250 travel magnets" width="615" height="1384" loading="lazy"><figcaption>My fridge, where the idea started.</figcaption></figure>
     <blockquote class="pull rise">I didn't want to simply summarize fifteen weeks. I wanted to bring the journey home.</blockquote>
   </section>
 
