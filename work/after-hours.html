@@ -177,6 +177,53 @@
   @media (max-width:900px){ .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .scrub,.heads{grid-template-columns:minmax(0,1fr)} }
   .credit .sep{margin:0 .6em;opacity:.6}
   @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
+
+  /* ---- After Hours ---- */
+  .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fridge{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:96px 0 40px}
+  .fridge figure{display:flex;flex-direction:column;align-items:center;margin-inline:auto}
+  .fridge img{margin-inline:auto}
+  .fridge img{display:block;height:calc(100svh - 190px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.12))}
+  .fridge figcaption,.film-cap{display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--muted);margin-top:18px}
+  .fridge figcaption b,.film-cap b{color:var(--ink);font-weight:500;white-space:nowrap}
+  .film{position:relative;height:460vh;margin-left:calc(-1 * var(--side));margin-right:-96px}
+  .film .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .film-cap{position:absolute;left:var(--side);top:clamp(90px,14vh,140px);margin:0;z-index:3}
+  .roll{position:absolute;left:0;top:0;transform-origin:0 50%;--h:min(32vh,290px)}
+  .lane{position:absolute;left:0;top:calc(var(--h) / -2);height:var(--h);width:300vmax;overflow:hidden}
+  .strip{position:absolute;left:0;top:0;height:100%;display:flex;flex-direction:row-reverse;align-items:center;gap:calc(var(--h) * .05);padding:0 calc(var(--h) * .05);
+    background:#151413;will-change:transform}
+  .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:calc(var(--h) * .085);
+    background:radial-gradient(closest-side,#f3f0e8 0 92%,transparent 100%) 0 50%/calc(var(--h) * .11) calc(var(--h) * .055) repeat-x;
+    background:linear-gradient(90deg,transparent calc(var(--h) * .03),#ece8de 0 calc(var(--h) * .085),transparent 0) 0 0/calc(var(--h) * .115) 100% repeat-x;
+    -webkit-mask:linear-gradient(transparent 32%,#000 0 68%,transparent 0);mask:linear-gradient(transparent 32%,#000 0 68%,transparent 0)}
+  .strip::before{top:calc(var(--h) * .01)}.strip::after{bottom:calc(var(--h) * .01)}
+  .frame{position:relative;height:74%;flex:none;border:0;padding:0;background:#000;cursor:zoom-in;overflow:hidden;border-radius:2px}
+  .frame img{display:block;height:100%;width:auto;transition:transform .5s ease,filter .5s ease}
+  .frame:hover img,.frame:focus-visible img{transform:scale(1.04)}
+  .frame:focus-visible{outline:2px solid #f2b705;outline-offset:3px}
+  .frame .no{position:absolute;left:0;top:calc(-1 * var(--h) * .125);font:600 calc(var(--h) * .036)/1 var(--sans);letter-spacing:.12em;color:#f2a33a;opacity:.85}
+  .can{position:absolute;right:calc(100% - var(--h) * .02);top:calc(var(--h) * -.7);width:calc(var(--h) * .6);height:calc(var(--h) * 1.4);z-index:2;
+    background:linear-gradient(90deg,#c99700,#f5c518 30%,#ffd84a 48%,#e8b400 75%,#a87d00);border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:0 20px 40px -16px rgba(0,0,0,.45)}
+  .can .cap{display:block;height:9%;background:linear-gradient(90deg,#111,#3a3a3a 45%,#111);border-radius:6px;margin:0 -4%}
+  .can .lbl{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);gap:8%;color:#141414;
+    background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(0,0,0,.85) 0 49%,transparent 0 51%,rgba(0,0,0,.85) 0 54%,transparent 0)}
+  .can .lbl b{font:800 calc(var(--h) * .085)/1 var(--sans);letter-spacing:.02em;background:#f5c518;padding:6px 0}
+  .can .lbl em{font:italic 500 calc(var(--h) * .06)/1 var(--serif);background:#f5c518;padding:4px 0}
+  .can .lbl small{font:600 calc(var(--h) * .03)/1 var(--sans);letter-spacing:.14em;background:#f5c518;padding:4px 0}
+  .lb .nav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+  .lb .nav:hover{background:rgba(255,255,255,.24)}
+  .lb .prev{left:2vw}.lb .next{right:2vw}
+  .lb .count{position:fixed;bottom:3vh;left:50%;transform:translateX(-50%);color:#ddd;font-size:13px;letter-spacing:.14em}
+  @media (max-width:900px){
+    .fridge{padding-top:150px;width:100%}
+    .fridge figure{width:100%}
+    .fridge img{height:calc(100svh - 230px)}
+    .film{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));height:380vh}
+    .film-cap{left:var(--pad);right:var(--pad);flex-wrap:wrap;top:96px}
+    .roll{--h:min(26vh,190px)}
+  }
 </style>
 </head>
 <body>
@@ -184,7 +231,7 @@
 <div class="id">
   <a href="../" aria-label="Vivian H. Min, home">Vivian H. Min</a>
   <span>After Hours</span>
-  <span class="disc">Drawing &amp; Photography</span>
+  <span class="disc">Magnets &amp; Photography</span>
 </div>
 
 <button class="theme" id="theme" aria-label="Switch to dark mode">
@@ -193,16 +240,23 @@
 </button>
 
 <main>
-  <header class="head">
-    <p class="crumb rise"><a href="../">← Home</a></p>
-    <h1 class="rise">After Hours</h1>
-    <p class="lede rise">What I make off the clock: drawings and photographs.</p>
-    <p class="outcome rise"><b>Coming soon</b><span>The first drawings and photographs are on their way.</span></p>
-    <dl class="meta" id="meta">
-      <div><dt>Work</dt><dd>Drawings &amp; photographs</dd></div>
-      <div><dt>Status</dt><dd>Coming soon</dd></div>
-    </dl>
-  </header>
+  <section class="fridge" aria-labelledby="fr-h">
+    <h1 id="fr-h" class="sr">After Hours</h1>
+    <figure class="rise">
+      <img src="after-hours/fridge.webp" alt="My refrigerator door covered in about 250 travel magnets from around the world" width="615" height="1384">
+      <figcaption><b>01 · Magnets</b><span>About 250 so far, one from almost every trip.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="film" id="film" aria-label="Photographs on a roll of film">
+    <div class="stage">
+      <p class="film-cap"><b>02 · Film</b><span>Scroll to pull the roll. Click a frame to open it.</span></p>
+      <div class="roll" id="roll">
+        <div class="can" aria-hidden="true"><i class="cap t"></i><span class="lbl"><b>VIVIAN H. MIN</b><em>AFTER HOURS</em><small>17 EXP · MORNING → NIGHT</small></span><i class="cap b"></i></div>
+        <div class="lane"><div class="strip" id="strip"></div></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="contact" id="contact">
@@ -215,7 +269,7 @@
   <p class="foot"><span>Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></span><a href="#top" id="top-link">↑ Top</a></p>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged photograph"><img alt=""><button class="nav prev" type="button" aria-label="Previous photo">←</button><button class="nav next" type="button" aria-label="Next photo">→</button><span class="count"></span></div>
 
 <script>
 (() => {
@@ -242,17 +296,41 @@
 
   document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
 
-  /* click an image to see it larger */
-  const lb = document.getElementById('lb'), big = lb.querySelector('img');
-  document.querySelectorAll('.fig img').forEach(img => img.addEventListener('click', () => {
-    big.src = img.src; big.alt = img.alt; lb.classList.add('on');
-  }));
+  /* film roll: the strip is pulled out of the canister, along the diagonal, as you scroll */
+  const PHOTOS = Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(2, '0'));
+  const strip = document.getElementById('strip'), roll = document.getElementById('roll'), film = document.getElementById('film');
+  strip.innerHTML = PHOTOS.map((n, i) => `<button class="frame" type="button" data-i="${i}" aria-label="Open photo ${i + 1} of ${PHOTOS.length}"><span class="no">${n}</span><img src="after-hours/p${n}-t.webp" alt="" loading="lazy"></button>`).join('');
+  let L = 0, W = 0;
+  function layout(){
+    const vw = innerWidth, vh = innerHeight, small = vw <= 900;
+    const mx = vw * (small ? .3 : .22), my = vh * (small ? .74 : .74);         // canister mouth, lower left
+    const tx = vw * (small ? 1.1 : .98), ty = vh * (small ? .3 : .1);                            // aiming at the upper right
+    const ang = Math.atan2(my - ty, tx - mx);
+    roll.style.left = mx + 'px'; roll.style.top = my + 'px'; roll.style.transform = `rotate(${-ang}rad)`;
+    L = Math.hypot(vw - mx, my) ; W = strip.scrollWidth;
+    move();
+  }
+  function move(){
+    const r = film.getBoundingClientRect(), span = film.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+    const first = strip.children[0] ? strip.children[0].offsetWidth : 0;
+    const x0 = -W + first * .7, x1 = -first * .2;                                      // the first frame peeks out → the whole roll pulled out
+    const x = x0 + (Math.max(x1, x0) - x0) * p;
+    strip.style.transform = `translateX(${x.toFixed(1)}px)`;
+  }
+  addEventListener('scroll', move, { passive: true }); addEventListener('resize', layout);
+  addEventListener('load', layout); strip.querySelectorAll('img').forEach(im => im.addEventListener('load', layout)); layout();
+
+  /* open a frame; arrows or keys to move through the roll */
+  const lb = document.getElementById('lb'), big = lb.querySelector('img'), count = lb.querySelector('.count');
+  let cur = 0;
+  const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; big.src = `after-hours/p${PHOTOS[cur]}.webp`; big.alt = `Photo ${cur + 1}`; count.textContent = `${PHOTOS[cur]} / ${PHOTOS.length}`; lb.classList.add('on'); };
+  strip.addEventListener('click', e => { const f = e.target.closest('.frame'); if (f) show(+f.dataset.i); });
+  lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
   const close = () => lb.classList.remove('on');
-  lb.addEventListener('click', close);
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-
-
-
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === big) close(); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
 
   /* project details fade out as soon as scrolling starts, so they never run into the name */
   (function(){
