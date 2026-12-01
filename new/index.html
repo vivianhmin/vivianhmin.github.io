@@ -515,12 +515,13 @@
   (function(){
     const el = document.getElementById('here');
     const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
-    const ref = el.previousElementSibling, rg = document.createRange();
+    const name = el.parentNode.firstElementChild, role = el.previousElementSibling, rg = document.createRange();
     const w = n => { rg.selectNodeContents(n); return rg.getBoundingClientRect().width; };
-    // size the line so it ends exactly where "Product Designer" ends
-    const fit = () => { el.style.fontSize = ''; const base = parseFloat(getComputedStyle(el).fontSize);
-      const t = w(ref), c = w(el); if (t && c) el.style.fontSize = (base * t / c).toFixed(2) + 'px'; };
-    const tick = () => { el.textContent = 'Pittsburgh, PA · ' + fmt.format(new Date()); fit(); };
+    // all three lines share one width: the name sets it, the other two are sized to end exactly where it ends
+    const size = n => { n.style.fontSize = ''; const base = parseFloat(getComputedStyle(n).fontSize);
+      const t = w(name), c = w(n); if (t && c) n.style.fontSize = (base * t / c).toFixed(2) + 'px'; };
+    const fit = () => { size(role); size(el); };
+    const tick = () => { el.textContent = 'Pittsburgh · ' + fmt.format(new Date()); fit(); };
     addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
     tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
   })();
