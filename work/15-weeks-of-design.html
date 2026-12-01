@@ -211,6 +211,9 @@
   @media (max-width:900px){ .pull{margin-left:0} .game-visual,.final-photo,.outcomes{grid-template-columns:minmax(0,1fr)} .week-detail{flex-direction:column;gap:4px} .souvenir strong{font-size:13px} }
   .credit .sep{margin:0 .6em;opacity:.6}
   @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
+  .game-frame{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#fbd3e4;border:1px solid var(--line)}
+  .game-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  @media (max-width:900px){ .game-frame{aspect-ratio:3/4} }
 </style>
 </head>
 <body>
@@ -241,7 +244,12 @@
     </dl>
   </header>
 
-  <figure class="rise"><div class="fig free" style="cursor:default"><video src="../assets/15-weeks-of-design/game-intro.mp4" poster="../assets/15-weeks-of-design/game-intro-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="The game's title screen: colorful 15 Weeks of Design lettering and a Click to travel button" style="display:block;width:100%;height:auto;aspect-ratio:1488/810"></video></div><figcaption>From the title screen to the first flight. <a href="../15-weeks-of-design/" target="_blank" rel="noopener">Play it ↗</a></figcaption></figure>
+  <figure class="rise game-embed">
+    <div class="game-frame">
+      <iframe src="../15-weeks-of-design/" title="15 Weeks of Design — playable 3D journey" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
+    </div>
+    <figcaption>Play it right here — click to travel. Sound on. <a href="../15-weeks-of-design/" target="_blank" rel="noopener">Open full screen ↗</a></figcaption>
+  </figure>
 
   <section class="sec">
     <div class="sec-h rise">
