@@ -293,6 +293,7 @@
     transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
   .exp-photos .set.on{opacity:1;transform:none}
   .exp-photos .set.n2{grid-template-rows:1fr 1fr}
+  .exp-photos .set.n2.cols{grid-template-rows:1fr;grid-template-columns:1fr 1fr}
   .exp-photos .set.n3{grid-template-rows:1fr 1fr;grid-template-columns:1fr 1fr}
   .exp-photos .set.n3 img:first-child{grid-column:1 / 3}
   .exp-photos img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block;min-height:0}
@@ -723,7 +724,7 @@
 
   /* experiences: photos for each place, shown in one fixed-size frame */
   const EXP_PHOTOS = {
-    'New York University': [['nyu-2', '50% 35%'], ['nyu-1', '50% 38%']],
+    'New York University': [['nyu-2', '42% 50%'], ['nyu-1', '30% 50%']],
     'The William Vale Hotel': [['vale-2', '50% 45%'], ['vale-1', '50% 62%']],
     'Expedia Group': [['expedia-1', '50% 40%'], ['expedia-3', '50% 55%'], ['expedia-2', '50% 30%']],
     'data.ai': [['dataai-2', '50% 45%'], ['dataai-1', '50% 45%']],
@@ -731,7 +732,7 @@
   };
   const photoBox = document.getElementById('expPhotos'), photoSets = {};
   Object.entries(EXP_PHOTOS).forEach(([who, list]) => {
-    const set = document.createElement('div'); set.className = `set n${list.length}`;
+    const set = document.createElement('div'); set.className = `set n${list.length}` + (who === 'New York University' ? ' cols' : '');
     set.innerHTML = list.map(([f, pos]) => `<img src="new/assets/exp/${f}.webp" alt="" loading="lazy" decoding="async" style="object-position:${pos}">`).join('');
     photoBox.appendChild(set); photoSets[who] = set;
   });
