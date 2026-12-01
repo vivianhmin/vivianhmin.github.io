@@ -330,7 +330,7 @@
 <header class="id" aria-label="Vivian Min">
   <span>Vivian Min</span>
   <span>Product Designer</span>
-  <span class="here" id="here" title="Your local time">&nbsp;</span>
+  <span class="here" id="here" title="My local time in Pittsburgh">&nbsp;</span>
 </header>
 <div class="timesw" id="timesw" role="group" aria-label="Time of day">
   <button type="button" data-t="morning" data-label="Morning" aria-label="Morning"><svg viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.5 6.5 12 4l2.5 2.5"/></svg></button>
@@ -508,14 +508,11 @@
   type(GREET[root.dataset.time], 300);
 
 
-  /* the visitor's city and local time — the city comes from the browser's time zone,
-     so no location permission or lookup service is needed */
+  /* where I am: Pittsburgh, with my local time */
   (function(){
     const el = document.getElementById('here');
-    let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    const city = tz.includes('/') ? tz.split('/').pop().replace(/_/g, ' ') : '';
-    const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
-    const tick = () => { el.textContent = (city ? city + ' · ' : '') + fmt.format(new Date()); };
+    const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+    const tick = () => { el.textContent = 'Pittsburgh, PA · ' + fmt.format(new Date()); };
     tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
   })();
 
