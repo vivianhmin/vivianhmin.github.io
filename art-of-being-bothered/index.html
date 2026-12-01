@@ -1073,10 +1073,20 @@ const startStop=(()=>{ const hh=(location.hash||'').slice(1); const m=hh.match(/
 window.addEventListener('resize',()=>{ setPerspective(); OFF=innerWidth<700?14:17; GAZE=innerWidth<700?44:24; OFF_W=centerOff(); if(mode==='walk') phi=phiStop(stops[active]); if(mode==='focus') Object.assign(cam,focusPose(focusIdx)); else Object.assign(cam,walkPose(phi)); render(); });
 function fromHash(){ const h=(location.hash||'').slice(1); const m=h.match(/^day-(\d+)$/);
   if(m){ const i=seqOfDay(+m[1]); return i>=0?stopOfArt(i):-1; } return stops.findIndex(s=>s.hash===h); }
-window.addEventListener('hashchange',()=>{const j=fromHash(); if(j>=0&&j!==active&&entry.classList.contains('gone')&&!bookEl.classList.contains('show')){ const s=stops[j]; if(mode==='focus'&&s.type==='art') focusArt(s.i); else {phi=phiStop(s);Object.assign(cam,walkPose(phi));render();updateActive();}}});
-// Always start at the ticket. A day in the address (#day-25) is where the walk begins after entering.
+// A link straight to one day (#day-25) skips the ticket and the brochure and opens that artwork.
+function skipToDay(){ const m=(location.hash||'').match(/^#day-(\d+)$/); if(!m) return false;
+  const i=seqOfDay(+m[1]); if(i<0) return false;
+  scanning=true; locked=true; scanMode='hidden';
+  entry.style.transition='none'; entry.classList.add('gone'); bookEl.classList.remove('show','open');
+  phi=phiFor(i); Object.assign(cam,walkPose(phi)); render(); updateActive();
+  setTimeout(()=>{ focusArt(i); requestAnimationFrame(()=>{ entry.style.transition=''; }); },80);
+  return true; }
+window.addEventListener('hashchange',()=>{ if(!entry.classList.contains('gone')||bookEl.classList.contains('show')){ if(skipToDay()) return; }
+  const j=fromHash(); if(j>=0&&j!==active&&entry.classList.contains('gone')&&!bookEl.classList.contains('show')){ const s=stops[j]; if(mode==='focus'&&s.type==='art') focusArt(s.i); else {phi=phiStop(s);Object.assign(cam,walkPose(phi));render();updateActive();}}});
+// Start at the ticket, unless the address points at one day (#day-25): then go straight to that artwork.
 const h=fromHash(); if(h>=0){ phi=phiStop(stops[h]); }
 Object.assign(cam,walkPose(phi)); render(); updateActive();
+skipToDay();
 window.__museum={focusArt,returnToWalk,openInfo,flip,walkTo,walkToStop,stops,days};
 })();
 </script>
