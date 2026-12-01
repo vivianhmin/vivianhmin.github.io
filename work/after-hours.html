@@ -205,7 +205,7 @@
     -webkit-mask:linear-gradient(90deg,#000 calc(100% - 80px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 80px),transparent)}
   .lane::-webkit-scrollbar{display:none}
   .lane.drag{cursor:grabbing}
-  .strip{position:relative;display:inline-flex;align-items:center;height:100%;gap:calc(var(--h) * .05);padding:0 120px 0 calc(var(--h) * .07);background:var(--c2)}
+  .strip{position:relative;display:inline-flex;width:max-content;min-width:100%;align-items:center;height:100%;gap:calc(var(--h) * .05);padding:0 120px 0 calc(var(--h) * .07);background:var(--c2)}
   .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:calc(var(--h) * .05);
     background:linear-gradient(90deg,transparent calc(var(--h) * .035),var(--hole) 0 calc(var(--h) * .085),transparent 0) 0 0/calc(var(--h) * .115) 100% repeat-x;border-radius:2px}
   .strip::before{top:calc(var(--h) * .04)}.strip::after{bottom:calc(var(--h) * .04)}
@@ -300,7 +300,7 @@
   const Y = ['#e8b008','#f2c94c','#d99a00','#f0b429','#c98a00','#ffd04d'], G = ['#228a51','#2fa865','#1b6e40'];
   const GROUPS = [
     { name: 'Asia', rolls: [
-      { name: 'Korea', photos: ['01','02','03','07','08'] }, { name: 'Japan', photos: ['09','10','15','17'] },
+      { name: 'Korea', photos: ['k01','k02','k03','k04','k05','k06','k07','k08','k09','k10','k11','k12','k13','k14','k15','k16','k17','k18','k19','k20'] }, { name: 'Japan', photos: ['09','10','15','17'] },
       { name: 'Hong Kong', photos: [] }, { name: 'Mongolia', photos: [] }, { name: 'Thailand', photos: [] }, { name: 'Philippines', photos: [] } ] },
     { name: 'United States', rolls: [ { name: 'United States', photos: ['04','05','06','11','12','13','14','16'] } ] },
     { name: 'Europe', rolls: [ { name: 'Spain', photos: [] }, { name: 'United Kingdom', photos: [] }, { name: 'France', photos: [] } ] }
