@@ -157,7 +157,7 @@
 
   /* sky: a soft gradient at the top that follows the visitor's time of day */
   :root{--sky1:transparent;--sky2:transparent}
-  :root[data-time="morning"]{--sky1:#6fb3e3;--sky2:#a9d4f0}
+  :root[data-time="morning"]{--sky1:#5f8bcb;--sky2:#9cc0ea}
   :root[data-time="noon"]{--sky1:#bfe3ec;--sky2:#f9ecd6}
   :root[data-time="evening"]{--sky1:#f08a9c;--sky2:#fbc6a2}
   :root[data-time="night"]{--sky1:#101a42;--sky2:#26366e}
@@ -202,16 +202,17 @@
   @keyframes twinkle{0%,100%{opacity:calc(var(--o,.8) * .2)}50%{opacity:var(--o,.8)}}
   @keyframes sparkle{0%,100%{opacity:calc(var(--o,.9) * .3);transform:scale(.6) rotate(0deg)}50%{opacity:var(--o,.9);transform:scale(1.25) rotate(45deg)}}
   /* flat, layered illustrated clouds with a little grain */
-  .sky .cloud{position:absolute;opacity:var(--o,1);animation:drift var(--d,160s) linear var(--s,0s) infinite;will-change:transform}
+  .sky .cloud{position:absolute;opacity:var(--o,1);animation:float var(--d,120s) ease-in-out var(--s,0s) infinite alternate;will-change:transform}
+  @keyframes float{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
   .sky .bank{position:absolute;left:-4%;right:-4%;bottom:46px;opacity:var(--o,1);animation:sway 28s ease-in-out infinite alternate}
   .sky .bank svg,.sky .cloud svg{display:block;width:100%;height:auto;overflow:visible}
   @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
   @keyframes sway{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
-  .c-lit{fill:var(--cloud)}.c-body{fill:var(--cloud-shade)}
-  :root{--cloud:#fbfde8;--cloud-shade:#c9d1d6}
-  :root[data-time="noon"]{--cloud:#fffbea;--cloud-shade:#dcdcd8}
-  :root[data-theme="dark"]{--cloud:#a9bbd0;--cloud-shade:#6b7f99}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cloud:#a9bbd0;--cloud-shade:#6b7f99} }
+  .c-lit{fill:var(--cloud)}
+  :root{--cloud:#efede8}
+  :root[data-time="noon"]{--cloud:#f6f2ea}
+  :root[data-theme="dark"]{--cloud:#a3b4cb}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cloud:#a3b4cb} }
   :root[data-theme="dark"] .sky .cloud,:root[data-theme="dark"] .sky .bank{opacity:calc(var(--o,1) * .55)}
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sky .cloud,:root:not([data-theme="light"]) .sky .bank{opacity:calc(var(--o,1) * .55)} }
   @media (prefers-reduced-motion: reduce){ .sky .star,.sky .cloud,.sky .bank{animation:none} .sky .star{opacity:var(--o,.8)} }
@@ -507,22 +508,27 @@
   fitSky(); addEventListener('resize', fitSky); addEventListener('load', fitSky);
 
   /* sky details: illustrated clouds by day, stars at night */
-  // a soft cel-shaded cumulus: tightly overlapping round puffs (no corners), a cream lit layer
-  // and a cool grey body offset down-right, so only the top-left rim catches the light
-  function cloud(w, h, seed, peaks){
+  // simple, cute flat clouds: one soft off-white colour, a few big round lobes.
+  // kind 'flat' sits on a flat rounded base; kind 'puff' is a round, bubbly blob.
+  function cloud(seed, kind){
     let x = seed * 9301 + 49297; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
-    const tops = Array.from({ length: peaks || 1 }, () => .2 + rnd() * .6);
-    const height = t => Math.max(...tops.map(p => Math.exp(-Math.pow((t - p) / .22, 2)))) * .85 + .15 * (1 - Math.pow(2 * t - 1, 2));
-    const puffs = [], step = h * .24;
-    for (let px = h * .2; px < w - h * .2; px += step * (.8 + rnd() * .4)) {
-      const t = px / w, top = h * (.86 - .72 * height(t));
-      const r = h * (.16 + .12 * height(t) + rnd() * .05);
-      puffs.push([px, Math.max(r, top + r * .9), r]);                  // the lumpy upper outline
-      if (h * .86 - top > r * 1.6) puffs.push([px + (rnd() - .5) * step, (top + h * .8) / 2 + r * .4, r * 1.25]);   // fill
+    let shapes = '', vb;
+    if (kind === 'flat') {
+      vb = '0 0 180 110';
+      shapes = `<rect x="2" y="54" width="176" height="54" rx="27"/>` +
+        `<circle cx="${50 + rnd() * 6}" cy="${58 + rnd() * 4}" r="${20 + rnd() * 5}"/>` +
+        `<circle cx="${100 + rnd() * 6}" cy="${44 + rnd() * 4}" r="${40 + rnd() * 5}"/>` +
+        `<circle cx="${140 + rnd() * 6}" cy="${68 + rnd() * 4}" r="${20 + rnd() * 4}"/>`;
+    } else {
+      vb = '0 0 200 180';
+      const n = 6 + Math.floor(rnd() * 3);
+      shapes = `<circle cx="100" cy="92" r="58"/>`;
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2 + rnd() * .5, d = 48 + rnd() * 10;
+        shapes += `<circle cx="${(100 + Math.cos(a) * d * 1.05).toFixed(1)}" cy="${(92 + Math.sin(a) * d * .85).toFixed(1)}" r="${(24 + rnd() * 16).toFixed(1)}"/>`;
+      }
     }
-    for (let px = h * .18; px < w - h * .18; px += step * .9) puffs.push([px, h * .78, h * (.13 + rnd() * .04)]);      // rounded base
-    const c = (dx, dy, k) => puffs.map(([cx, cy, r]) => `<circle cx="${(cx + dx).toFixed(1)}" cy="${(cy + dy).toFixed(1)}" r="${(r * k).toFixed(1)}"/>`).join('');
-    return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><g class="c-lit">${c(0, 0, 1)}</g><g class="c-body">${c(h * .07, h * .08, .95)}</g></svg>`;
+    return `<svg viewBox="${vb}" aria-hidden="true"><g class="c-lit">${shapes}</g></svg>`;
   }
   const skyBox = document.querySelector('.sky');
   function buildSky(t, animate){
@@ -537,18 +543,21 @@
       }
     } else if (t === 'morning' || t === 'noon') {
       const many = t === 'morning';
-      const bank = document.createElement('div'); bank.className = 'bank';
-      bank.innerHTML = cloud(1600, many ? 120 : 80, many ? 7 : 3, many ? 5 : 3);
-      if (!many) bank.style.setProperty('--o', .8);
-      layer.appendChild(bank);
-      (many ? [[16, 260, 1, 170, -30, 1], [30, 190, .95, 210, -120, 2], [20, 150, .9, 240, -70, 3], [42, 220, .9, 190, -160, 4], [12, 120, .85, 260, -200, 5]]
-            : [[16, 200, .75, 240, -60, 6], [34, 140, .7, 280, -170, 8]])
-        .forEach(([top, w, o, d, start, seed]) => {
-          const c = document.createElement('span'); c.className = 'cloud';
-          c.innerHTML = cloud(320, 150, seed, 1 + seed % 2);
-          c.style.cssText = `top:${top}%;left:0;width:${w}px;--o:${o};--d:${d}s;--s:${start}s`;
-          layer.appendChild(c);
-        });
+      // [left %, top %, width px, kind, opacity, drift seconds]
+      // kept clear of the name, the menu and the intro text
+      const set = many
+        ? [[33, 1, 170, 'flat', 1, 100], [54, 3, 210, 'puff', 1, 120], [66, 24, 150, 'flat', 1, 130], [85, 2, 250, 'puff', 1, 110],
+           [91, 34, 160, 'puff', 1, 95], [21, 28, 120, 'flat', 1, 125], [-4, 44, 170, 'puff', 1, 105]]
+        : [[22, 24, 130, 'flat', .9, 140], [56, 4, 150, 'flat', .85, 160], [82, 6, 190, 'puff', .85, 150]];
+      const small = innerWidth < 900;
+      set.forEach(([left, top, w, kind, o, d], i) => {
+        if (small && left < 50 && top < 30) return;          // keep the name readable on phones
+        if (small) w *= .55;
+        const c = document.createElement('span'); c.className = 'cloud';
+        c.innerHTML = cloud(i * 7 + 3, kind);
+        c.style.cssText = `left:${left}%;top:${top}%;width:${w}px;--o:${o};--d:${d}s;--s:${-r(0, d)}s`;
+        layer.appendChild(c);
+      });
     }
     // cross-fade the old sky details out and the new ones in
     skyBox.querySelectorAll('.sky-layer').forEach(old => { old.classList.add('out'); setTimeout(() => old.remove(), 1000); });
@@ -556,7 +565,7 @@
     else skyBox.appendChild(layer);
   }
   buildSky(root.dataset.time, false);
-  const fcEl = document.querySelector('.face .fc'); if (fcEl) fcEl.innerHTML = cloud(320, 150, 11, 2);
+  const fcEl = document.querySelector('.face .fc'); if (fcEl) fcEl.innerHTML = cloud(5, 'flat');
 
   /* time-of-day switcher: preview the page in any light */
   const timeSw = document.getElementById('timesw');
