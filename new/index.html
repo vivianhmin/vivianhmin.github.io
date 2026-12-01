@@ -173,7 +173,7 @@
   }
   /* the sky fills the first screen and fades out just below it */
   .sky{position:absolute;top:0;left:0;right:0;height:calc(100svh - 16px);z-index:0;pointer-events:none;
-    background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) calc(100% - 60px),var(--bg) 100%);transition:background .6s ease}
+    background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) var(--fade-at,calc(100% - 60px)),var(--bg) 100%);transition:background .6s ease}
 
   /* name and theme button flip against whatever is behind them */
   .id,.theme{mix-blend-mode:difference}
@@ -497,7 +497,13 @@
 
   /* keep the sky behind the whole first screen, however tall the intro gets */
   const skyEl = document.querySelector('.sky'), introEl = document.getElementById('intro');
-  const fitSky = () => { skyEl.style.height = Math.max(introEl.getBoundingClientRect().bottom + scrollY + 70, innerHeight + 10) + 'px'; };
+  const ledeEl = document.querySelector('.intro .lede');
+  const fitSky = () => {
+    skyEl.style.height = Math.max(introEl.getBoundingClientRect().bottom + scrollY + 70, innerHeight + 10) + 'px';
+    // the sky starts fading into the page at the last line of the intro ("…both people and businesses.")
+    const lb = ledeEl.getBoundingClientRect(), lh = parseFloat(getComputedStyle(ledeEl).lineHeight) || 40;
+    skyEl.style.setProperty('--fade-at', Math.round(lb.bottom + scrollY - lh) + 'px');
+  };
   fitSky(); addEventListener('resize', fitSky); addEventListener('load', fitSky);
 
   /* sky details: illustrated clouds by day, stars at night */
