@@ -190,7 +190,9 @@
   .fridge figcaption b,.rolls-cap b{color:var(--ink);font-weight:500;white-space:nowrap}
   .rolls{padding:12vh 0 16vh}
   .rolls-cap{margin:0 0 6vh}
-  .roll{--h:min(30vh,250px);margin:0 0 8vh}
+  .roll{--h:min(22vh,190px);margin:0 0 5vh}
+  .group{font:300 clamp(26px,2.4vw,38px)/1.1 var(--serif);letter-spacing:-.02em;margin:9vh 0 3vh}
+  .group:first-of-type{margin-top:0}
   .roll-head{display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--muted);margin-bottom:14px}
   .roll-head b{color:var(--ink);font-weight:500}
   .roll-body{position:relative;display:flex;align-items:center;margin-right:-96px}
@@ -222,7 +224,7 @@
   @media (max-width:900px){
     .fridge{grid-template-columns:1fr;padding-top:150px;gap:32px}
     .fridge img{height:auto;max-height:calc(100svh - 200px)}
-    .roll{--h:min(24vh,180px)}
+    .roll{--h:min(20vh,150px)}
     .roll-body{margin-right:calc(-1 * var(--pad))}
     .roll-head{flex-wrap:wrap;gap:4px 12px}
   }
@@ -251,7 +253,7 @@
   </section>
 
   <section class="rolls" aria-labelledby="ro-h">
-    <p class="rolls-cap rise"><b id="ro-h">02 · Film</b><span>One roll per region. Scroll over each strip to unroll it, and click a frame to open it.</span></p>
+    <p class="rolls-cap rise"><b id="ro-h">02 · Film</b><span>One roll per country. Scroll over each strip to unroll it, and click a frame to open it.</span></p>
     <div id="rolls"></div>
   </section>
 </main>
@@ -294,23 +296,31 @@
   document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
 
   /* film rolls, one per region; a vertical scroll over a strip unrolls it sideways */
-  const ROLLS = [
-    { key: 'asia', name: 'Asia', where: 'Korea, Japan, Hong Kong, Mongolia, Thailand, the Philippines', photos: ['01','07','08','02','03','09','10','15','17'] },
-    { key: 'us', name: 'United States', where: '', photos: ['04','05','06','11','12','13','14','16'] },
-    { key: 'eu', name: 'Europe', where: 'Spain, the United Kingdom, France', photos: [] }
+  // one roll per country; Asia in yellows, the US in blue, Europe in greens
+  const Y = ['#e8b008','#f2c94c','#d99a00','#f0b429','#c98a00','#ffd04d'], G = ['#228a51','#2fa865','#1b6e40'];
+  const GROUPS = [
+    { name: 'Asia', rolls: [
+      { name: 'Korea', photos: ['01','02','03','07','08'] }, { name: 'Japan', photos: ['09','10','15','17'] },
+      { name: 'Hong Kong', photos: [] }, { name: 'Mongolia', photos: [] }, { name: 'Thailand', photos: [] }, { name: 'Philippines', photos: [] } ] },
+    { name: 'United States', rolls: [ { name: 'United States', photos: ['04','05','06','11','12','13','14','16'] } ] },
+    { name: 'Europe', rolls: [ { name: 'Spain', photos: [] }, { name: 'United Kingdom', photos: [] }, { name: 'France', photos: [] } ] }
   ];
-  const PHOTOS = ROLLS.flatMap(r => r.photos);
-  document.getElementById('rolls').innerHTML = ROLLS.map(r => `
-    <div class="roll ${r.key} rise">
-      <p class="roll-head"><b>${r.name}</b><span>${r.where}</span></p>
-      <div class="roll-body">
-        <div class="can" aria-hidden="true"><i></i><span>${r.name}</span><i></i></div>
-        <div class="lane" tabindex="0" aria-label="${r.name} photographs, scroll sideways"><div class="strip">${
-          r.photos.length ? r.photos.map(n => `<button class="frame" type="button" data-n="${n}" aria-label="Open photo from ${r.name}"><img src="after-hours/p${n}-t.webp" alt="" loading="lazy" draggable="false"></button>`).join('')
-          : Array.from({ length: 4 }, () => '<span class="frame empty">soon</span>').join('')
-        }</div></div>
-      </div>
-    </div>`).join('');
+  GROUPS[0].rolls.forEach((r, i) => { r.c = Y[i]; r.kind = 'asia'; });
+  GROUPS[1].rolls.forEach(r => { r.c = '#2a5fc4'; r.kind = 'us'; });
+  GROUPS[2].rolls.forEach((r, i) => { r.c = G[i]; r.kind = 'eu'; });
+  const PHOTOS = GROUPS.flatMap(g => g.rolls.flatMap(r => r.photos));
+  const rollHTML = r => `
+      <div class="roll ${r.kind} rise" style="--c2:${r.c};--c1:${r.c}">
+        <p class="roll-head"><b>${r.name}</b><span>${r.photos.length ? r.photos.length + ' frames' : 'to be developed'}</span></p>
+        <div class="roll-body">
+          <div class="can" aria-hidden="true"><i></i><span>${r.name}</span><i></i></div>
+          <div class="lane" tabindex="0" aria-label="${r.name} photographs, scroll sideways"><div class="strip">${
+            r.photos.length ? r.photos.map(n => `<button class="frame" type="button" data-n="${n}" aria-label="Open photo from ${r.name}"><img src="after-hours/p${n}-t.webp" alt="" loading="lazy" draggable="false"></button>`).join('')
+            : Array.from({ length: 3 }, () => '<span class="frame empty">soon</span>').join('')
+          }</div></div>
+        </div>
+      </div>`;
+  document.getElementById('rolls').innerHTML = GROUPS.map(g => `<h2 class="group rise">${g.name}</h2>${g.rolls.map(rollHTML).join('')}`).join('');
   document.querySelectorAll('.lane').forEach(lane => {
     // wheel: unroll sideways until the end of the strip, then let the page scroll on
     lane.addEventListener('wheel', e => {
