@@ -725,8 +725,8 @@
 
   /* experiences: photos for each place, shown in one fixed-size frame */
   const EXP_PHOTOS = {
-    'Carnegie Mellon University': [['cmu-1', '50% 50%']],
-    'New York University': [['nyu-2', '42% 50%'], ['nyu-1', '30% 50%']],
+    'Carnegie Mellon University': [['cmu-1', '50% 66%'], ['cmu-2', '50% 56%']],
+    'New York University': [['nyu-3', '50% 50%'], ['nyu-4', '50% 38%']],
     'The William Vale Hotel': [['vale-2', '50% 45%'], ['vale-1', '50% 62%']],
     'Expedia Group': [['expedia-1', '50% 40%'], ['expedia-3', '50% 55%'], ['expedia-2', '50% 30%']],
     'data.ai': [['dataai-2', '50% 45%'], ['dataai-1', '50% 45%']],
@@ -734,7 +734,7 @@
   };
   const photoBox = document.getElementById('expPhotos'), photoSets = {};
   Object.entries(EXP_PHOTOS).forEach(([who, list]) => {
-    const set = document.createElement('div'); set.className = `set n${list.length}` + (who === 'New York University' ? ' cols' : '');
+    const set = document.createElement('div'); set.className = `set n${list.length}` ;
     set.innerHTML = list.map(([f, pos]) => `<img src="new/assets/exp/${f}.webp" alt="" loading="lazy" decoding="async" style="object-position:${pos}">`).join('');
     photoBox.appendChild(set); photoSets[who] = set;
   });
