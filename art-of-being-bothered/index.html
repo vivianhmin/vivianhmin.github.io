@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f1ec">
-<title>The Art of Being Bothered — Vivian Min</title>
+<title>The Art of Being Bothered · Vivian Min</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -534,7 +534,7 @@ body.focused #artControls{display:flex}
     <span></span>
     <nav class="tools">
       <button id="openBook">BROCHURE</button>
-      <button data-open="index">GALLERY <span>01—100</span></button>
+      <button data-open="index">GALLERY <span>01–100</span></button>
       <button data-open="shop">SHOP <span>BOOK</span></button>
     </nav>
   </header>
@@ -561,7 +561,7 @@ body.focused #artControls{display:flex}
 <section id="info" role="dialog" aria-modal="true" aria-labelledby="iTitle"><button class="x" id="infoClose">BACK TO THE ARTWORK ✕</button><div id="infoBody"></div></section>
 
 <section class="sheet" id="index" role="dialog" aria-modal="true" aria-label="Gallery index">
-  <div class="bar"><span class="caps">Gallery · 01—100</span><button data-close>CLOSE ✕</button></div>
+  <div class="bar"><span class="caps">Gallery · 01–100</span><button data-close>CLOSE ✕</button></div>
   <div class="inner"><div class="legend" id="legend"></div><div class="grid" id="grid"></div></div>
 </section>
 <section class="sheet" id="brochure" role="dialog" aria-modal="true" aria-label="Exhibition brochure">
@@ -597,7 +597,7 @@ body.focused #artControls{display:flex}
   </div></div>
 </section>
 <section id="reader" role="dialog" aria-modal="true" aria-label="The book">
-  <div class="bar"><span class="caps">The Art of Being Bothered — The Book</span><button id="rClose">BACK TO THE SHOP ✕</button></div>
+  <div class="bar"><span class="caps">The Art of Being Bothered · The Book</span><button id="rClose">BACK TO THE SHOP ✕</button></div>
   <div class="rstage" id="rstage"><div class="rbook" id="rbook">
     <div class="pg L" id="pgL"></div><div class="pg R" id="pgR"></div>
     <div class="leaf" id="leaf"><div class="pg front"></div><div class="pg back"></div><div class="shade"></div></div>
@@ -693,7 +693,7 @@ function crossWall(a,clsFront,clsBack,label){
   slab(mk('xedge'),a,D_OUT,{w:WALL_T,h:dh,y:dy},'').style.background=shade(.7);
   slab(mk('xedge'),a,(D_IN+D_OUT)/2,{w:WALL_T,h:D_OUT-D_IN,y:D_TOP},'rotateX(-90deg)').style.background=shade(.6);
 }
-portals.forEach((p,k)=>crossWall(p,ROOMCLS(k),ROOMCLS(k-1),`ACT ${ACTS[k].no} — ${ACTS[k].name}`));
+portals.forEach((p,k)=>crossWall(p,ROOMCLS(k),ROOMCLS(k-1),`ACT ${ACTS[k].no} · ${ACTS[k].name}`));
 place(mk('xwall r3'),END,(RO+RI)/2,{y:wallY,w:RO-RI+2,h:wallH,turn:90}).style.background=tone(END-.01);
 
 // wall texts: lobby, room introductions, epilogue
@@ -865,7 +865,7 @@ document.getElementById('infoClose').onclick=()=>{closeInfo();scene.focus({preve
 
 /* ---------- gallery index ---------- */
 document.getElementById('legend').innerHTML=`<span>Three rooms, 100 days. Click any work to walk to it.</span>`;
-document.getElementById('grid').innerHTML=ACTS.map((act,k)=>`<div class="gh r${k+1}" style="grid-column:1/-1"><b>ACT ${act.no} — ${act.name}</b><span>${esc(act.q)} · ${act.idx.length} works</span></div>`+act.idx.map(i=>{const d=days[i];return `<button class="cell art" data-i="${i}" aria-label="Day ${d.day}${d.title?': '+esc(d.title):''}"><img src="${d.art||d.photo}" alt="" loading="lazy"><span class="no">${pad(d.day)}</span></button>`}).join('')).join('');
+document.getElementById('grid').innerHTML=ACTS.map((act,k)=>`<div class="gh r${k+1}" style="grid-column:1/-1"><b>ACT ${act.no} · ${act.name}</b><span>${esc(act.q)} · ${act.idx.length} works</span></div>`+act.idx.map(i=>{const d=days[i];return `<button class="cell art" data-i="${i}" aria-label="Day ${d.day}${d.title?': '+esc(d.title):''}"><img src="${d.art||d.photo}" alt="" loading="lazy"><span class="no">${pad(d.day)}</span></button>`}).join('')).join('');
 document.getElementById('grid').onclick=e=>{const c=e.target.closest('.cell'); if(!c)return; closeSheets(); const i=+c.dataset.i;
   if(mode==='focus'){ focusArt(i); return; } phi=phiFor(i); Object.assign(cam,walkPose(phi)); render(); updateActive(); setTimeout(()=>focusArt(i),80); };
 
@@ -877,7 +877,7 @@ document.getElementById('brochureBody').innerHTML=`
   <div class="stats"><div><b>${nPhoto}</b>days photographed</div><div><b>${nText}</b>stories written</div><div><b>${nArt}</b>illustrations drawn</div></div>
   ${DATA.preface.map(s=>`<h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}
   <h3>How to walk</h3>
-  <p>The walk moves through three rooms: Notice, Question and Accept. Scroll or drag to walk along the curved wall, and point at a work to turn its light on. Click it to step closer, then use “click for info” to see the photograph and read the story behind it.</p>${ACTS.map(a=>`<p><b>Act ${a.no} — ${a.name}.</b> ${esc(a.q)} ${esc(a.sub)} (${a.idx.length} works)</p>`).join('')}<p><b>${esc(DATA.epilogue.h)}</b> ${esc(DATA.epilogue.sub)}</p>
+  <p>The walk moves through three rooms: Notice, Question and Accept. Scroll or drag to walk along the curved wall, and point at a work to turn its light on. Click it to step closer, then use “click for info” to see the photograph and read the story behind it.</p>${ACTS.map(a=>`<p><b>Act ${a.no}: ${a.name}.</b> ${esc(a.q)} ${esc(a.sub)} (${a.idx.length} works)</p>`).join('')}<p><b>${esc(DATA.epilogue.h)}</b> ${esc(DATA.epilogue.sub)}</p>
   <button class="go" data-enter>ENTER THE EXHIBITION</button>`;
 
 /* ---------- museum shop + book ---------- */

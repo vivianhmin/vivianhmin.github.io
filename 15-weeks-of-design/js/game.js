@@ -257,7 +257,7 @@ function arrivalPrompt(last) {
 }
 function openArrival(index) {
   const w=WEEKS[index];arrivedIndex=index;
-  ui['souvenir-image'].src=w.image;ui['souvenir-image'].alt=w.object+' — Week '+w.week+' souvenir';
+  ui['souvenir-image'].src=w.image;ui['souvenir-image'].alt=w.object+', Week '+w.week+' souvenir';
   ui['souvenir-title'].textContent='Week '+w.week;ui['souvenir-course'].textContent=w.course;
   const finished=collected.size===15;
   ui['next-btn'].textContent=finished?'Complete the journey':'Let’s go';

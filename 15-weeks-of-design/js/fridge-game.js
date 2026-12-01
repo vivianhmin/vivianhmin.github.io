@@ -27,7 +27,7 @@ export function createFridgeGame({textures, software=false, onBack, onCorrect, o
     for(const i of shuffledIndices()) {
       const w=WEEKS[i],button=document.createElement('button');
       button.type='button';button.className='fridge-magnet';button.dataset.magnetIndex=String(i);
-      button.setAttribute('aria-label',w.object+' — '+w.course);button.title=w.object;
+      button.setAttribute('aria-label',w.object+', '+w.course);button.title=w.object;
       const img=document.createElement('img');img.src=w.image;img.alt=w.object;img.draggable=false;
       const tick=document.createElement('span');tick.className='magnet-check';tick.textContent='✓';tick.setAttribute('aria-hidden','true');
       button.append(img,tick);rack.append(button);cards.push(button);
