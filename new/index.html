@@ -283,6 +283,9 @@
   .sky-layer{position:absolute;inset:0;transition:opacity .9s ease}
   .sky-layer.out{opacity:0}
   .time-shift .intro,.time-shift .face .pupil,.time-shift .face .glint{transition:color .9s ease,background .9s ease,fill .9s ease,filter .9s ease}
+  /* About + Experiences fade in gradually as they scroll into view */
+  .sfade{will-change:opacity,transform}
+  @media (prefers-reduced-motion: reduce){ .sfade{opacity:1!important;transform:none!important} }
 </style>
 </head>
 <body>
@@ -363,25 +366,25 @@
 
   <!-- 03 About -->
   <section class="about split" id="about">
-    <h2 class="label">About</h2>
+    <h2 class="label sfade">About</h2>
     <div>
-      <p class="say rise">I'm a product designer pursuing my MA in Design at Carnegie Mellon University. Over the past decade, I've helped global companies uncover overlooked user needs, shape product decisions, and improve customer experiences.</p>
-      <p class="say rise">I approach design as curation — connecting people, perspectives, and systems to untangle complex problems. I focus on creating intuitive, purposeful experiences that balance human needs with measurable business impact.</p>
-      <p class="say rise">In another life, I'd run a museum dedicated to beautifully ordinary things.</p>
+      <p class="say sfade">I'm a product designer pursuing my MA in Design at Carnegie Mellon University. Over the past decade, I've helped global companies uncover overlooked user needs, shape product decisions, and improve customer experiences.</p>
+      <p class="say sfade">I approach design as curation — connecting people, perspectives, and systems to untangle complex problems. I focus on creating intuitive, purposeful experiences that balance human needs with measurable business impact.</p>
+      <p class="say sfade">In another life, I'd run a museum dedicated to beautifully ordinary things.</p>
     </div>
   </section>
 
   <section class="exp split" id="experiences">
-    <h2 class="label">Experiences</h2>
+    <h2 class="label sfade">Experiences</h2>
     <div>
       <ul class="rows">
-        <li class="row">
+        <li class="row sfade">
           <div class="row-h" tabindex="0"><span class="who">Carnegie Mellon University</span><span class="role">M.A. in Design</span><span class="when">2026 - 2027</span></div>
           <div class="row-d"><div><div class="in">
             <ul><li>Interaction Design, Design Research, Systems &amp; Communication Design</li></ul>
           </div></div></div>
         </li>
-        <li class="row">
+        <li class="row sfade">
           <div class="row-h" tabindex="0"><span class="who">Panopto</span><span class="role">Strategic Account Manager</span><span class="when">2022 - 2026</span></div>
           <div class="row-d"><div><div class="in">
             <ul>
@@ -391,7 +394,7 @@
             </ul>
           </div></div></div>
         </li>
-        <li class="row">
+        <li class="row sfade">
           <div class="row-h" tabindex="0"><span class="who">data.ai</span><span class="role">Customer Success Manager</span><span class="when">2021 - 2022</span></div>
           <div class="row-d"><div><div class="in">
             <ul>
@@ -401,7 +404,7 @@
             </ul>
           </div></div></div>
         </li>
-        <li class="row">
+        <li class="row sfade">
           <div class="row-h" tabindex="0"><span class="who">Expedia Group</span><span class="role">Multiple roles</span><span class="when">2017 - 2021</span></div>
           <div class="row-d"><div><div class="in">
             <ul>
@@ -415,7 +418,7 @@
             </ul>
           </div></div></div>
         </li>
-        <li class="row">
+        <li class="row sfade">
           <div class="row-h" tabindex="0"><span class="who">The William Vale Hotel</span><span class="role">Sales Coordinator</span><span class="when">2016 - 2017</span></div>
           <div class="row-d"><div><div class="in">
             <ul>
@@ -425,14 +428,14 @@
             </ul>
           </div></div></div>
         </li>
-        <li class="row">
+        <li class="row sfade">
           <div class="row-h" tabindex="0"><span class="who">New York University</span><span class="role">B.S. in Hospitality Management</span><span class="when">2011 - 2016</span></div>
           <div class="row-d"><div><div class="in">
             <ul><li>Marketing &amp; Revenue Management</li></ul>
           </div></div></div>
         </li>
       </ul>
-      <p class="hint" id="hint">Hover a row for details.</p>
+      <p class="hint sfade" id="hint">Hover a row for details.</p>
     </div>
   </section>
 </main>
@@ -682,6 +685,28 @@
   addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
 
   /* entrance */
+
+  /* scroll-linked fade for About and Experiences: each line eases in as it rises up the screen */
+  (function(){
+    const els = [...document.querySelectorAll('.sfade')];
+    if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let ticking = false;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight;
+      els.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        const p = Math.min(1, Math.max(0, (vh * .98 - top) / (vh * .32)));
+        const e = ease(p);
+        el.style.opacity = e.toFixed(3);
+        el.style.transform = e < 1 ? `translateY(${((1 - e) * 28).toFixed(1)}px)` : '';
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update); update();
+  })();
+
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.intro')) el.style.transitionDelay = (i * .12) + 's'; io.observe(el); });
 
