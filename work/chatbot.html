@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expedia — Partner FAQ Chatbot · Vivian Min</title>
+<meta name="description" content="A KakaoTalk chatbot that answered small Korean lodging owners’ everyday questions on Expedia — and cut repetitive support calls by about 70%.">
+<meta property="og:title" content="Partner FAQ Chatbot — Vivian Min">
+<meta property="og:description" content="From 300+ real partner questions to a chatbot that answers them in two taps.">
+<meta property="og:image" content="https://vivianmin.me/work/chatbot/cover.webp">
+<link rel="icon" href="../new/assets/favicon.png?v=face" type="image/png">
+<link rel="apple-touch-icon" href="../new/assets/apple-touch-icon.png">
+<script>
+  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter Tight';src:url(../new/assets/fonts/inter-tight.woff) format('woff');font-weight:100 900;font-display:swap}
+
+  :root{
+    --bg:#ffffff; --ink:#141414; --muted:#8c8a86; --line:#e4e2de; --soft:#f3f2ef;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    --side:31vw; --pad:32px;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- fixed frame (same as home) ---------- */
+  .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
+  .id a,.id span{display:block;color:var(--muted);text-decoration:none}
+  .id a{color:var(--ink)}
+  .id a:hover{text-decoration:underline;text-underline-offset:3px}
+  .id .disc{font-style:italic}
+  .id{max-width:calc(var(--side) - 2 * var(--pad))}
+  .outcome{margin-top:clamp(18px,2.6vh,28px);max-width:44em;font-size:17px;line-height:1.45;display:flex;gap:14px;align-items:baseline}
+  .outcome b{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:none}
+  .meta{position:absolute;left:var(--pad);top:calc(100vh - var(--pad));top:calc(100svh - var(--pad));transform:translateY(-100%);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
+    max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
+  .meta dt{color:var(--muted)}
+  .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+  .theme:hover{background:var(--soft)}
+  .theme svg{width:22px;height:22px}
+  .theme .sun{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  :root[data-theme="dark"] .theme .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme .sun{display:block}
+    :root:not([data-theme="light"]) .theme .moon{display:none}
+  }
+
+  main{margin-left:var(--side);padding-right:96px}
+
+  /* ---------- header ---------- */
+  .head{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(40px,7vh,72px)}
+  .crumb{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .crumb a{text-decoration:none}
+  .crumb a:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,min(4.6vw,8vh),76px);line-height:1.02;letter-spacing:-.035em;
+    font-variation-settings:'opsz' 72;margin-bottom:clamp(16px,2.4vh,28px)}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.5vw,4vh),40px);line-height:1.16;letter-spacing:-.022em;
+    font-variation-settings:'opsz' 60;max-width:25em}
+
+  /* ---------- figures ---------- */
+  .fig{background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;transition:background .45s ease}
+  .fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fig:hover img{transform:scale(1.012)}
+  figure{margin:0}
+  figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stack{display:grid;gap:14px}
+  .shots{margin-top:56px;display:grid;gap:14px}
+
+  /* ---------- numbered sections: no. | title | text ---------- */
+  .sec{padding-top:clamp(120px,20vh,200px)}
+  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
+  .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
+    font-variation-settings:'opsz' 60}
+  .sec-h .txt p{font-size:17px;line-height:1.5}
+  .sec-h .txt p + p{margin-top:12px}
+  .sec-h .txt ul{list-style:none;margin-top:14px;font-size:16px;line-height:1.5}
+  .sec-h .txt li{position:relative;padding-left:15px}
+  .sec-h .txt li + li{margin-top:6px}
+  .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+  blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
+    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
+
+  /* stat rows */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+
+  /* constraints list */
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .list .d{color:var(--muted)}
+
+  /* outcome */
+  .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .big div{background:var(--soft);padding:28px 26px 30px;border-radius:4px;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:18px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* prev / next */
+  .pn{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(120px,20vh,200px);padding:22px 0 0;border-top:1px solid var(--line);font-size:15px}
+  .pn a,.pn span{text-decoration:none;display:grid;gap:2px}
+  .pn small{color:var(--muted);font-size:13px}
+  .pn .nx{text-align:right;color:var(--muted)}
+  .pn a:hover b{text-decoration:underline;text-underline-offset:3px}
+  .pn b{font-weight:400}
+
+  /* contact band */
+  .contact{margin-top:18vh;background:#000;color:#f1efeb;padding:36px var(--pad) 20px;min-height:26vh;min-height:26svh;display:flex;flex-direction:column}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;font-variation-settings:'opsz' 60}
+  .contact ul{list-style:none;margin-top:18px;font-size:15px;display:grid;gap:8px}
+  .contact a{color:#f1efeb;text-underline-offset:3px}
+  .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0;display:flex;justify-content:space-between}
+  .contact .foot a{color:#b9b6b0;text-decoration:none}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.92);display:grid;place-items:center;padding:4vh 4vw;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
+
+  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .id{position:absolute;max-width:calc(100% - 90px)}
+    .meta{position:static;transform:none;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
+    .theme{top:14px;right:12px}
+    main{margin-left:0;padding:0 var(--pad)}
+    .head{min-height:0;padding-top:190px}
+    h1{font-size:clamp(36px,10vw,52px)}
+    .lede{font-size:clamp(20px,5.4vw,26px);line-height:1.2}
+    .sec{padding-top:110px}
+    .sec-h{grid-template-columns:minmax(0,1fr);gap:10px}
+    .sec-h .no{padding-top:0}
+    blockquote,.list{margin-left:0}
+    .pair,.stats,.big{grid-template-columns:minmax(0,1fr)}
+    .list li{grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+    .list .d{grid-column:2}
+    .contact{margin-top:120px;padding:32px var(--pad) 20px}
+  }
+
+  .fig.free img{aspect-ratio:auto}
+  .sec-h .txt ul + p{margin-top:14px}
+  .video{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
+  .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
+  .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .shift .ar{color:var(--muted)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+  .flow i{font-style:normal;color:var(--muted);align-self:center}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end span{display:block}
+  .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
+  @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
+  .fig.free img{aspect-ratio:auto}
+  .visit{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
+  .visit:hover{background:var(--ink);color:var(--bg)}
+  .hero-action{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;margin-left:80px;max-width:24em}
+  .souvenirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:56px}
+  .souvenir{background:var(--soft);border:1px solid var(--line);padding:0 0 13px;text-align:left;min-width:0;cursor:pointer;color:inherit;font:inherit;border-radius:3px;overflow:hidden;transition:border-color .3s,transform .3s}
+  .souvenir:hover,.souvenir:focus-visible{border-color:var(--ink);transform:translateY(-3px)}
+  .souvenir img{aspect-ratio:1;object-fit:cover;width:100%}
+  .souvenir small{display:block;color:var(--muted);font-size:12px;line-height:1.3;margin:12px 12px 4px}
+  .souvenir strong{display:block;font-size:14px;font-weight:500;line-height:1.35;margin:0 12px;min-height:2.6em}
+  .souvenir[data-selected="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .week-detail{margin-top:14px;border-top:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px}
+  .week-detail strong{font-weight:500}
+  .week-detail .week-info{color:var(--muted)}
+  .game-visual{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.65fr);gap:14px;align-items:stretch}
+  .game-visual .fig{height:100%}.game-visual .fig img{height:100%;object-fit:cover}
+  .link-line{margin-top:28px;border-top:1px solid var(--line);padding-top:19px;display:flex;align-items:center;justify-content:space-between;gap:22px;font-size:16px}
+  .link-line strong{font-weight:500}
+  .link-line .sub{font-size:15px;color:var(--muted);margin-top:3px}
+  .final-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:14px;align-items:start}
+  .outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .outcomes div{border-top:1px solid var(--line);padding-top:16px}
+  .outcomes b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,62px);letter-spacing:-.03em;line-height:1.05}
+  .outcomes span{display:block;font-size:15px;color:var(--muted);margin-top:10px}
+  @media (max-width:1100px){ .souvenirs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:900px){ .pull{margin-left:0} .game-visual,.final-photo,.outcomes{grid-template-columns:minmax(0,1fr)} .week-detail{flex-direction:column;gap:4px} .souvenir strong{font-size:13px} }
+  .credit .sep{margin:0 .6em;opacity:.6}
+  @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
+  .game-frame{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#fbd3e4;border:1px solid var(--line)}
+  .game-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  @media (max-width:900px){ .game-frame{aspect-ratio:3/4} }
+  /* ---------- chatbot case study ---------- */
+  .narrow{max-width:44em}
+  .hero-shot{border-radius:4px;overflow:hidden;background:#f6e27a}
+  .hero-shot img{display:block;width:100%;height:auto}
+  .tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(72px,12vh,120px)}
+  .tldr div{border-top:1px solid var(--ink);padding-top:14px}
+  .tldr b{display:block;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .tldr p{font-size:16px;line-height:1.45}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+  .kicker{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* before / after support flow */
+  .flowbox{margin-top:56px;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:26px 28px 30px;transition:background .45s ease}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+  .seg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .flowbox .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .flowbox .cap{font-size:15px;color:var(--muted)}
+  .lanes{position:relative;margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+  .node{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 16px 18px;transition:opacity .5s ease,transform .5s ease,border-color .5s ease;position:relative}
+  .node .ic{font-size:22px;line-height:1}
+  .node b{display:block;font-weight:500;font-size:16px;margin-top:10px}
+  .node span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .node.hot{border-color:var(--ink)}
+  .node.dim{opacity:.32}
+  .node .badge{position:absolute;top:12px;right:12px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--bg)}
+  .arrows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px;font-size:14px;color:var(--muted)}
+  .arrows div{min-height:1.4em;transition:opacity .4s}
+  .flowbox[data-v="before"] .after-only,.flowbox[data-v="after"] .before-only{display:none}
+
+  /* animated counters + knowledge funnel */
+  .funnel{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .funnel div{padding:22px 20px 24px;border-right:1px solid var(--line);position:relative}
+  .funnel div:last-child{border-right:0;background:var(--ink);color:var(--bg)}
+  .funnel b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .funnel span{display:block;font-size:14px;margin-top:10px;opacity:.75;line-height:1.4}
+  .funnel div:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);background:var(--bg);color:var(--muted);font-size:14px;line-height:18px;width:18px;text-align:center;z-index:1}
+
+  /* try it: knowledge map + phone */
+  .tryit{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+  .map .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .map .tabs button{border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:14px;padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .2s}
+  .map .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .map .tree{margin-top:20px;display:grid;gap:18px}
+  .map .topic{border-left:2px solid var(--ink);padding-left:16px}
+  .map .topic > b{display:block;font-weight:500;font-size:16px;margin-bottom:8px}
+  .map .topic ul{list-style:none;display:grid;gap:6px}
+  .map .topic button{width:100%;text-align:left;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.35;padding:9px 12px;border-radius:8px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;display:flex;justify-content:space-between;gap:10px}
+  .map .topic button:hover{border-color:var(--ink);transform:translateX(3px)}
+  .map .topic button.on{background:#ffe234;border-color:#e3c600;color:#141414}
+  .map .topic button i{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap;align-self:center}
+  .map .topic button.on i{color:#5c4f00}
+  .map .note{margin-top:16px;font-size:13px;color:var(--muted)}
+  .phone-col{position:sticky;top:24px}
+  .phone-col .hint{font-size:14px;color:var(--muted);margin-top:12px;text-align:center}
+
+  .kphone{width:340px;max-width:100%;margin:0 auto;background:#0b0b0c;border-radius:46px;padding:10px;box-shadow:0 30px 60px -28px rgba(0,0,0,.55);
+    font-family:-apple-system,BlinkMacSystemFont,'Inter Tight','Apple SD Gothic Neo',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+  .kphone .scr{position:relative;height:680px;border-radius:37px;overflow:hidden;background:#121212;display:flex;flex-direction:column}
+  .kphone .sb{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px;font-size:14px;font-weight:600}
+  .kphone .sb i{display:flex;gap:5px;align-items:center}
+  .kphone .sb svg{height:11px;fill:#fff}
+  .kphone .hdr{display:flex;align-items:center;gap:10px;padding:8px 16px 10px;font-size:15px;font-weight:600}
+  .kphone .hdr span{flex:1;text-align:center;white-space:nowrap;font-size:14px}
+  .kphone .hdr svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .kphone .log{flex:1;overflow-y:auto;padding:8px 14px 12px;scroll-behavior:smooth;scrollbar-width:none}
+  .kphone .log::-webkit-scrollbar{display:none}
+  .msg{display:flex;gap:8px;margin-top:10px;align-items:flex-end;animation:pop .28s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .msg .av{width:30px;height:30px;border-radius:12px;background:#1e5bd8;display:grid;place-items:center;flex:none;align-self:flex-start}
+  .msg .av svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .msg .col{display:flex;flex-direction:column;gap:4px;max-width:78%}
+  .msg .nm{font-size:11px;color:#c9c9c9}
+  .msg .bb{background:#fff;color:#191919;border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:13.5px;line-height:1.45}
+  .msg .bb b{font-weight:700}
+  .msg time{font-size:10px;color:#9a9a9a;white-space:nowrap}
+  .msg.me{justify-content:flex-end}
+  .msg.me .bb{background:#ffe234;border-radius:14px 4px 14px 14px;max-width:78%}
+  .msg.me .bb .em{margin-right:5px}
+  .typing .bb{display:flex;gap:4px;padding:12px 14px}
+  .typing .bb i{width:6px;height:6px;border-radius:50%;background:#9a9a9a;animation:dot 1s infinite}
+  .typing .bb i:nth-child(2){animation-delay:.15s}.typing .bb i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+  .sys{text-align:center;margin-top:12px;animation:pop .3s both}
+  .sys span{display:inline-block;font-size:11px;color:#cfcfcf;background:#2a2a2a;border-radius:999px;padding:4px 10px}
+  .kphone .sheet{background:#262626;border-radius:14px 14px 0 0;padding:8px 0 6px;max-height:46%;overflow-y:auto;scrollbar-width:none;transition:max-height .3s ease}
+  .kphone .sheet::-webkit-scrollbar{display:none}
+  .kphone .sheet::before{content:"";display:block;width:34px;height:4px;border-radius:2px;background:#555;margin:2px auto 8px}
+  .kphone .sheet .tt{display:flex;align-items:center;gap:8px;padding:2px 18px 8px;font-size:14px;font-weight:600}
+  .kphone .sheet button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;color:#f2f2f2;font:inherit;font-size:13.5px;line-height:1.4;padding:9px 18px;cursor:pointer;transition:background .15s}
+  .kphone .sheet button:hover,.kphone .sheet button:focus-visible{background:#333;outline:none}
+  .kphone .sheet button .n{color:#9a9a9a;min-width:1.2em}
+  .kphone .sheet button.alt{color:#ffe234}
+  .kphone .inp{display:flex;align-items:center;gap:10px;padding:8px 14px 18px;background:#1b1b1b}
+  .kphone .inp span:first-child{width:26px;height:26px;border-radius:50%;background:#333;display:grid;place-items:center;font-size:18px;color:#bbb;line-height:1}
+  .kphone .inp span:last-child{flex:1;background:#2c2c2c;border-radius:999px;padding:7px 14px;font-size:12px;color:#888}
+  .kphone .reset{background:#2a2a2a;border:0;color:#ddd;font:inherit;font-size:11px;border-radius:999px;padding:4px 9px;cursor:pointer}
+
+  /* principles */
+  .princ{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+  .princ li{background:var(--soft);border-radius:4px;padding:20px 20px 22px;font-size:15px;color:var(--muted);transition:background .45s ease}
+  .princ li b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin:10px 0 4px}
+  .princ li em{font-style:normal;font-size:22px}
+
+  /* rollout */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+  .steps li{border-top:1px solid var(--ink);padding-top:14px;font-size:15px;color:var(--muted)}
+  .steps li small{display:block;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .steps li b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:4px}
+
+  /* outcome chart */
+  .chart{margin-top:56px;border:1px solid var(--line);border-radius:4px;padding:26px 28px 22px}
+  .chart .bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:end;height:280px;margin-top:22px;border-bottom:1px solid var(--line)}
+  .chart .col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .chart .col b{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.6vw,40px);letter-spacing:-.02em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+  .chart .col i{display:block;width:min(100%,120px);height:0;background:var(--ink);border-radius:6px 6px 0 0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+  .chart .col.base i{background:color-mix(in srgb,var(--ink) 30%,transparent)}
+  .chart.in .col i{height:var(--h)}
+  .chart .lbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:10px;text-align:center;font-size:14px;color:var(--muted)}
+  .chart .lbl small{display:block;font-size:12px}
+  .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+  .big div{background:var(--soft);padding:24px 22px 26px;border-radius:4px;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(44px,4.6vw,76px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:14px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+  .lessons{list-style:none;margin:56px 0 0 80px;border-top:1px solid var(--line)}
+  .lessons li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .lessons li b{font-weight:500}
+  .lessons li span{color:var(--muted)}
+
+  @media (max-width:1100px){ .tryit{grid-template-columns:minmax(0,1fr)} .phone-col{position:static;order:-1} }
+  @media (max-width:900px){
+    .tldr,.princ,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats,.big{grid-template-columns:minmax(0,1fr)}
+    .lanes,.arrows{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .arrows{display:none}
+    .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .funnel div:nth-child(2){border-right:0}
+    .funnel div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .funnel div::after{display:none}
+    .chart .bars,.chart .lbl{gap:10px}
+    .chart .bars{height:220px}
+    .lessons{margin-left:0}
+    .lessons li{grid-template-columns:minmax(0,1fr);gap:4px}
+    .kphone .scr{height:620px}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="id">
+  <a href="../" aria-label="Vivian Min — home">Vivian Min</a>
+  <span>Expedia — Partner FAQ Chatbot</span>
+  <span class="disc">Conversation Design</span>
+</div>
+
+<button class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<main>
+  <header class="head">
+    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <h1 class="rise">Expedia — Partner FAQ Chatbot</h1>
+    <p class="lede rise">Small lodging owners in Korea — many in their 60s and 70s — joined Expedia and then got stuck in a self-service portal built for someone else. I led a chatbot on KakaoTalk, the app they already used every day, to answer their questions in their own language, in two taps.</p>
+    <p class="outcome rise"><b>Outcome</b><span>Within four weeks of launch, repetitive “how do I use Expedia” calls per manager fell from about 30 a week to fewer than 10 — built with no engineering team.</span></p>
+    <dl class="meta" id="meta">
+      <div><dt>Role</dt><dd>Project lead</dd></div>
+      <div><dt>Timeline</dt><dd>Jun – Aug 2019</dd></div>
+      <div><dt>Team</dt><dd>Me + 3 business development managers</dd></div>
+      <div><dt>Tools</dt><dd>KakaoTalk Chatbot Builder, Google Workspace</dd></div>
+    </dl>
+  </header>
+
+  <figure class="hero-shot rise"><img src="chatbot/cover.webp" alt="Three phone screens of the partner support chatbot: the topic menu, a list of questions, and an answer" width="2400" height="1350"></figure>
+
+  <div class="tldr rise">
+    <div><b>Problem</b><p>New small partners couldn’t run their listings alone, so they called their account manager — or quit.</p></div>
+    <div><b>My role</b><p>Led the project end to end: research, conversation design, approval and rollout.</p></div>
+    <div><b>What I did</b><p>Turned 300+ real questions into a two-tap chatbot, with a way to reach a person.</p></div>
+    <div><b>Result</b><p>Repetitive calls dropped by about 70%, freeing managers to sign new properties.</p></div>
+  </div>
+
+  <!-- 01 -->
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">01</span>
+      <h2>Growth that couldn’t stay</h2>
+      <div class="txt">
+        <p>By 2019 every major hotel in Korea was already on Expedia, so growth came from motels, guesthouses and family-run rentals. Local competitors onboarded these owners by phone; Expedia asked them to manage everything through a global portal and email.</p>
+        <p>We signed new properties quickly — and lost many of them just as fast. Owners who couldn’t change a rate or find a booking called their account manager, or simply closed their listing.</p>
+      </div>
+    </div>
+    <div class="stats rise">
+      <div class="stat"><b>100+</b><span>new properties signed per manager each quarter</span></div>
+      <div class="stat"><b>60+</b><span>typical age of the owners, used to phone support</span></div>
+      <div class="stat"><b>~30%</b><span>of each manager’s ~100 weekly calls were basic “how to” questions</span></div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">02</span>
+      <h2>Where the questions went</h2>
+      <div class="txt">
+        <p>Account managers were hired to sign partners, not to run support — so answers were rushed and inconsistent, and every call was time not spent growing the business. The fix had to meet owners where they already were: KakaoTalk, which nearly everyone in Korea uses every day.</p>
+      </div>
+    </div>
+    <div class="flowbox rise" id="flow" data-v="before">
+      <div class="top">
+        <div class="seg" role="group" aria-label="Support flow"><button aria-pressed="true" data-v="before">Before</button><button aria-pressed="false" data-v="after">After</button></div>
+        <span class="cap before-only">Every question lands on the account manager.</span>
+        <span class="cap after-only">The chatbot answers first; people step in only when needed.</span>
+      </div>
+      <div class="lanes">
+        <div class="node hot" data-k="owner"><span class="ic">🏠</span><b>Property owner</b><span>Has a question about rates, bookings or payouts</span></div>
+        <div class="node" data-k="bot"><span class="ic">💬</span><b>KakaoTalk chatbot</b><span>Answers common questions, 24/7</span><em class="badge after-only">~70%</em></div>
+        <div class="node" data-k="center"><span class="ic">☎️</span><b>Partner support center</b><span>Handles anything the bot can’t</span></div>
+        <div class="node" data-k="bdm"><span class="ic">🤝</span><b>Account manager</b><span class="before-only">Answers the same questions again and again</span><span class="after-only">Back to signing new properties</span></div>
+      </div>
+      <div class="arrows">
+        <div></div>
+        <div class="after-only">→ resolved in the chat</div>
+        <div class="after-only">→ unresolved, escalated</div>
+        <div class="before-only">← every question, by phone</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">03</span>
+      <h2>Listening to every call</h2>
+      <div class="txt">
+        <p>Before designing anything, I asked the team to log every inbound partner call for four weeks in one shared sheet. The same themes came up for all four managers — proof that the problem was the system, not individual partners.</p>
+        <p>We kept collecting, then grouped the questions into a knowledge base small enough to navigate by tapping, and complete enough to cover most calls.</p>
+      </div>
+    </div>
+    <div class="funnel rise" id="funnel">
+      <div><b data-to="4">0</b><span>weeks of logging every call</span></div>
+      <div><b data-to="200" data-plus>0</b><span>partner calls recorded</span></div>
+      <div><b data-to="300" data-plus>0</b><span>question entries collected</span></div>
+      <div><b data-to="12">0</b><span>question groups × 4, under 5 topics</span></div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">04</span>
+      <h2>Designing for two taps</h2>
+      <div class="txt">
+        <p>The owners weren’t going to type questions into a bot. So the conversation is a menu: pick a topic, pick a question, get a short answer — and there is always a way back, or to a person.</p>
+      </div>
+    </div>
+    <ul class="princ rise">
+      <li><em>👆</em><b>Tap, don’t type</b>Every step is a choice from a short list.</li>
+      <li><em>✌️</em><b>Two taps deep</b>Topic → question → answer. No dead ends.</li>
+      <li><em>🗣️</em><b>Plain words</b>Short answers in the owners’ language, not the portal’s.</li>
+      <li><em>🙋</em><b>Always a person</b>One tap to partner support when the bot can’t help.</li>
+    </ul>
+
+    <div class="tryit">
+      <div class="map rise">
+        <span class="kicker">Try it — the knowledge base</span>
+        <div class="tabs" role="tablist" aria-label="Topics" id="maptabs" style="margin-top:12px"></div>
+        <div class="tree" id="maptree"></div>
+        <p class="note">Tap any question to ask the chatbot. The questions are the real ones we collected; the answers are recreated samples.</p>
+      </div>
+      <div class="phone-col rise">
+        <div class="kphone" id="bot">
+          <div class="scr">
+            <div class="sb"><span>09:00</span><i><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2.5" width="3" height="8.5"/><rect x="15" y="0" width="3" height="11"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/></svg></i></div>
+            <div class="hdr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Expedia Partner Support</span><button class="reset" id="botreset" type="button">Restart</button><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+            <div class="log" id="botlog" aria-live="polite"></div>
+            <div class="sheet" id="botsheet"></div>
+            <div class="inp"><span>+</span><span>메시지 입력</span></div>
+          </div>
+        </div>
+        <p class="hint">Tap the options in the chat, or pick any question from the list.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">05</span>
+      <h2>Rolling it out without engineers</h2>
+      <div class="txt">
+        <p>There was no product or tech team to lean on, so everything was built with local tools: the KakaoTalk chatbot builder and Google Workspace. The harder part was people — owners used to calling were wary at first, so we introduced the bot as the faster, always-open option, with partner support one tap away.</p>
+      </div>
+    </div>
+    <ol class="steps rise">
+      <li><small>WEEKS 1–4</small><b>Log & group</b>Every call logged; questions grouped and scripts drafted.</li>
+      <li><small>WEEKS 5–6</small><b>Design & test</b>Conversation flows built and tested in KakaoTalk.</li>
+      <li><small>WEEKS 7–8</small><b>Launch</b>Rolled out to new partners, with escalation to partner support.</li>
+      <li><small>WEEKS 9–12</small><b>Adopt & measure</b>The whole Korea team on board; calls tracked weekly.</li>
+    </ol>
+  </section>
+
+  <!-- Outcome -->
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no"></span>
+      <h2>Outcome</h2>
+      <div class="txt">
+        <p>Calls stayed flat in the launch week, then fell fast as owners got used to asking the bot first. Account managers got their time back for signing — and partners got consistent answers any time of day.</p>
+      </div>
+    </div>
+    <div class="chart rise" id="chart">
+      <span class="kicker">Repetitive support calls per manager, per week</span>
+      <div class="bars">
+        <div class="col base" style="--h:93%"><b>~30</b><i></i></div>
+        <div class="col" style="--h:100%"><b>32</b><i></i></div>
+        <div class="col" style="--h:56%"><b>18</b><i></i></div>
+        <div class="col" style="--h:28%"><b>&lt;10</b><i></i></div>
+      </div>
+      <div class="lbl"><span>Before<small>baseline</small></span><span>Week 9<small>launch</small></span><span>Week 10</span><span>Weeks 11–12</span></div>
+    </div>
+    <div class="big rise">
+      <div><b>~70%</b><h3>Fewer repetitive calls</h3><p>Within four weeks of launch</p></div>
+      <div><b>48</b><h3>Questions answered</h3><p>12 groups × 4, under 5 topics</p></div>
+      <div><b>24/7</b><h3>Answers for partners</h3><p>With a path to a person</p></div>
+    </div>
+  </section>
+
+  <!-- Reflection -->
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no"></span>
+      <h2>What I’d do next time</h2>
+      <div class="txt">
+        <p>The biggest lesson was local: a self-service model that works for small businesses in the US needed a different bridge in Korea. The call data made the case — but more could have been measured.</p>
+      </div>
+    </div>
+    <ul class="lessons rise">
+      <li><b>Track retention, not only calls</b><span>Measuring churn over months would have shown the full business impact.</span></li>
+      <li><b>Share earlier across APAC</b><span>Other markets with similar partners could have adopted and improved it sooner.</span></li>
+      <li><b>Add guides and short videos</b><span>Step-by-step onboarding would help with the tasks a chat can’t show.</span></li>
+    </ul>
+  </section>
+
+  <nav class="pn" aria-label="More work">
+    <a href="15-weeks-of-design.html"><small>← Previous</small><b>15 Weeks of Design</b></a>
+    <a class="nx" href="player-customization.html"><small>Next →</small><b>Panopto — Player Customization</b></a>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Let's connect the dots.</h2>
+  <ul>
+    <li><a href="mailto:vivian.h.min@gmail.com">Email</a></li>
+    <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <p class="foot"><span>Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></span><a href="#top" id="top-link">↑ Top</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  const btn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* keep the fixed project details above the black footer */
+  const meta = document.getElementById('meta'), foot = document.getElementById('contact');
+  function lift(){
+    return;
+    const over = innerHeight - foot.getBoundingClientRect().top;
+    
+  }
+  addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); lift();
+
+  document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
+
+  /* click an image to see it larger */
+  const lb = document.getElementById('lb'), big = lb.querySelector('img');
+  document.querySelectorAll('.fig img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; lb.classList.add('on');
+  }));
+  const close = () => lb.classList.remove('on');
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+
+
+
+
+
+  /* project details fade out as soon as scrolling starts, so they never run into the name */
+  (function(){
+    const m = document.getElementById('meta'); if (!m) return;
+    m.style.transition = 'opacity .2s linear';
+    const fade = () => {
+      if (getComputedStyle(m).position === 'static') { m.style.opacity = ''; m.style.visibility = ''; return; }
+      const o = Math.max(0, 1 - scrollY / (innerHeight * .3));
+      m.style.opacity = o; m.style.visibility = o === 0 ? 'hidden' : '';
+    };
+    addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
+  })();
+
+const QA = [
+ { cat: 'Getting Started', icon: '🌱', topics: [
+   { t: 'How do I list my property online?', qs: [
+     ['What information do I need to prepare before registering?', 'Have your business registration, bank account, room types, photos and a contact number ready. Your BDM sends a short checklist when you sign.'],
+     ['How long does the approval process take?', 'It usually takes up to 48 business hours for the approval process. Please check your partner central account for the latest approval status.'],
+     ['Can I edit my property details after the listing goes live?', 'Yes. Most details — description, photos, amenities — can be edited anytime in Partner Central under Property.'],
+     ['Is there a cost to list my property?', 'There’s no fee to list. A commission is applied only when a guest completes a stay booked through Expedia.'] ] },
+   { t: 'How do I set my room types and rates?', qs: [
+     ['Can I add different room types later?', 'Yes. Go to Rooms and rates → Add room type. New room types go live once their rates and availability are set.'],
+     ['How do I set weekday vs weekend pricing?', 'In Rates and availability, select the dates (for example, every Friday and Saturday) and set a different rate for them.'],
+     ['Can I change rates after publishing them?', 'Yes, anytime. Changes apply to new bookings only — confirmed bookings keep the rate the guest booked.'],
+     ['Is there a bulk edit option for rate changes?', 'Yes. Use the calendar’s bulk update to change rates for a date range and several room types at once.'] ] },
+   { t: 'How do I manage availability and inventory?', qs: [
+     ['How do I close out certain dates if my rooms are sold out?', 'Open the calendar, select the dates and set availability to 0, or switch the room to Closed for those days.'],
+     ['Can I connect my channel manager or PMS?', 'Yes. If your channel manager is a connected partner, ask them to map your property — inventory then updates automatically.'],
+     ['How often should I update my inventory?', 'Whenever your rooms change. Keeping it current avoids overbookings and keeps your property visible in search.'],
+     ['What happens if I forget to update availability?', 'You may get bookings for rooms you can’t offer. If that happens, contact partner support right away to relocate the guest.'] ] } ] },
+ { cat: 'Reservation Management', icon: '📅', topics: [
+   { t: 'How do I receive and confirm reservations?', qs: [
+     ['Will I get notifications for new bookings?', 'Yes — by email and in the Partner Central app. You can add more email addresses under Contacts.'],
+     ['How do I cancel or modify a booking if needed?', 'Open the booking in Reservations and request the change. Changes the guest hasn’t agreed to go through partner support.'],
+     ['What if a guest doesn’t show up?', 'Mark the booking as a no-show in Reservations within the reporting window. Your cancellation policy decides any charge.'],
+     ['How soon do I get paid after a guest’s stay?', 'Payment timing depends on your payment model. You can check expected payouts in the Finance section.'] ] },
+   { t: 'How do I handle guest cancellations and refunds?', qs: [
+     ['Who pays the refund if the guest cancels?', 'It depends on your cancellation policy. Within a free-cancellation period, the guest is refunded and no fee applies.'],
+     ['Can I set a cancellation policy for my property?', 'Yes. Set it per rate plan under Policies — for example free cancellation up to 3 days before arrival.'],
+     ['What happens if I want to waive a cancellation fee?', 'Open the booking and choose to waive the fee. The guest is refunded and the booking closes.'],
+     ['Does Expedia notify me if a guest cancels?', 'Yes. You’ll get an email and the booking updates in Reservations right away.'] ] } ] },
+ { cat: 'Payment', icon: '💳', topics: [
+   { t: 'How does billing and payment work?', qs: [
+     ['When will I get paid for completed bookings?', 'After the guest checks out, payouts follow the schedule for your payment model. See Finance → Payments.'],
+     ['Can I change my bank account details later?', 'Yes. Update them under Finance → Banking. Changes are verified before the next payout.'],
+     ['Are there service fees or deductions from payouts?', 'The commission in your contract is deducted. Any other adjustments appear line by line in your payment report.'],
+     ['How do I view or download payment reports?', 'Go to Finance → Reports to view or download statements by month.'] ] },
+   { t: 'What is Expedia’s commission or margin?', qs: [
+     ['How is commission calculated?', 'As a percentage of the booking value, set in your contract and applied to completed stays.'],
+     ['Can the commission rate change over time?', 'Only through a contract update. Your BDM will always discuss it with you first.'],
+     ['Is there a way to negotiate a lower commission?', 'Talk to your BDM — options can depend on programs you join and your property’s performance.'],
+     ['Are there extra fees I should know about?', 'No hidden fees. Optional programs, like promotions, are explained before you opt in.'] ] },
+   { t: 'How do I handle taxes and invoices?', qs: [
+     ['Does Expedia collect taxes on my behalf?', 'It depends on how the booking is paid. Your payment report shows which taxes were included.'],
+     ['How do I issue tax invoices to guests if needed?', 'If the guest pays at your property, you issue the invoice. Otherwise, contact partner support for the right document.'],
+     ['Can I see a breakdown of taxes on payouts?', 'Yes. Each payment report lists taxes per booking.'],
+     ['Do I need to register for VAT or similar local taxes?', 'Please follow local tax rules — your accountant can confirm what applies to your business.'] ] } ] },
+ { cat: 'Marketing', icon: '📣', topics: [
+   { t: 'How do I improve my property’s ranking and visibility?', qs: [
+     ['What factors affect search ranking on Expedia?', 'Price competitiveness, availability, reviews, content quality and conversion all play a part.'],
+     ['Does joining promotions help me rank higher?', 'Promotions can improve conversion, which can help your visibility over time.'],
+     ['How do I get better reviews and ratings?', 'Reply to reviews, keep your listing accurate and make check-in easy — small details matter to guests.'],
+     ['Should I use photos or amenities to improve visibility?', 'Both. Bright, recent photos and a complete amenity list help guests choose you.'] ] },
+   { t: 'How do I join promotions or marketing campaigns?', qs: [
+     ['How do Expedia promotions work?', 'You offer a discount to selected guests or dates. Promoted rates are highlighted in search results.'],
+     ['Can I create discounts for specific dates or seasons?', 'Yes. Create a promotion and choose the stay dates and booking window you want.'],
+     ['Will promotions lower my profit margins?', 'They reduce the rate per night but can fill rooms that would stay empty. Start small and compare.'],
+     ['Can I opt out of a campaign once I’ve joined?', 'Yes. You can end a promotion anytime; existing bookings keep their rate.'] ] } ] },
+ { cat: 'Support', icon: '☎️', topics: [
+   { t: 'What support options are available if I need help?', qs: [
+     ['Can I call someone if the chatbot can’t help?', '__ESCALATE__'],
+     ['Is there an emergency support line for urgent booking issues?', 'Yes. For guests arriving today, call partner support directly — it’s open 24/7.'],
+     ['What’s the response time for email support?', 'Usually within one business day. For anything urgent, please call.'],
+     ['Is there support available in Korean (or my local language)?', 'Yes. Korean-speaking agents are available at the partner support center.'] ] },
+   { t: 'How can I sell better and attract more bookings?', qs: [
+     ['Should I join Expedia’s loyalty program or promotions?', 'Members-only deals reach repeat travelers. Your BDM can help you pick the right one.'],
+     ['How do I price competitively against other local properties?', 'Check rates of similar properties nearby for the same dates and keep yours within range.'],
+     ['Are there tools to track my performance vs competitors?', 'Yes. The Analytics section compares your bookings and rates with a local comp set.'],
+     ['How can I improve my property photos and descriptions?', 'Use daylight photos of every room type and describe what makes your place special in a few lines.'] ] } ] }
+];
+
+
+  /* ---------- the chatbot ---------- */
+  (function(){
+    const log = document.getElementById('botlog'), sheet = document.getElementById('botsheet');
+    if (!log) return;
+    const AV = '<span class="av"><svg viewBox="0 0 24 24"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18M7 9V6h4v3"/></svg></span>';
+    let clock = 0, busy = false, run = 0;
+    const time = () => { const m = clock++; return `09:${String(m).padStart(2, '0')}`; };
+    const scroll = () => { log.scrollTop = log.scrollHeight; };
+    function bot(html){
+      const d = document.createElement('div'); d.className = 'msg';
+      d.innerHTML = `${AV}<div class="col"><span class="nm">Expedia Partner Support</span><div class="bb">${html}</div></div><time>${time()}</time>`;
+      log.appendChild(d); scroll();
+    }
+    function me(text, em){
+      const d = document.createElement('div'); d.className = 'msg me';
+      d.innerHTML = `<time>${time()}</time><div class="bb">${em ? `<span class="em">${em}</span>` : ''}${text}</div>`;
+      log.appendChild(d); scroll();
+    }
+    function sys(text){ const d = document.createElement('div'); d.className = 'sys'; d.innerHTML = `<span>${text}</span>`; log.appendChild(d); scroll(); }
+    new ResizeObserver(() => scroll()).observe(log);
+    function typing(ms){
+      return new Promise(res => {
+        const d = document.createElement('div'); d.className = 'msg typing';
+        d.innerHTML = `${AV}<div class="col"><span class="nm">Expedia Partner Support</span><div class="bb"><i></i><i></i><i></i></div></div>`;
+        log.appendChild(d); scroll();
+        setTimeout(() => { d.remove(); res(); }, ms);
+      });
+    }
+    function options(title, items, back){
+      sheet.innerHTML = (title ? `<div class="tt">${back ? '<span aria-hidden="true">‹</span>' : ''}${title}</div>` : '');
+      items.forEach(([label, fn, cls, n]) => {
+        const b = document.createElement('button'); b.type = 'button'; if (cls) b.className = cls;
+        b.innerHTML = (n ? `<span class="n">${n}</span>` : '') + `<span>${label}</span>`;
+        b.addEventListener('click', () => { if (!busy) fn(); });
+        sheet.appendChild(b);
+      });
+      sheet.scrollTop = 0;
+      requestAnimationFrame(() => requestAnimationFrame(scroll));
+    }
+    async function step(fn){ busy = true; const r = run; await fn(r); if (r === run) busy = false; }
+    const ok = r => r === run;
+
+    function menu(){
+      options('', QA.map((c, i) => [c.cat, () => pickCat(i), '', c.icon]));
+    }
+    function pickCat(ci, then){
+      step(async r => {
+        sheet.innerHTML = ''; const c = QA[ci];
+        me(c.cat, c.icon); await typing(650); if (!ok(r)) return;
+        bot(`Out of the “${c.cat}” questions, which topic do you need more assistance with?`);
+        topics(ci);
+        if (then) then();
+      });
+    }
+    function topics(ci){
+      const c = QA[ci];
+      options(`${c.icon} ${c.cat}`, [...c.topics.map((t, i) => [t.t, () => pickTopic(ci, i), '', `${i + 1}.`]), ['Main menu', () => { sheet.innerHTML = ''; bot('What else can I help you with? Tap a topic below.'); menu(); }, 'alt', '‹']], true);
+    }
+    function pickTopic(ci, ti, then){
+      step(async r => {
+        sheet.innerHTML = ''; const t = QA[ci].topics[ti];
+        me(t.t); await typing(600); if (!ok(r)) return;
+        bot('Here are the questions partners ask most about this. Tap one to see the answer.');
+        questions(ci, ti);
+        if (then) then();
+      });
+    }
+    function questions(ci, ti){
+      const t = QA[ci].topics[ti];
+      options(t.t, [...t.qs.map(([q], i) => [q, () => ask(ci, ti, i), '', `${i + 1}.`]), ['Go back to other topics', () => topics(ci), 'alt', '‹']], true);
+    }
+    function ask(ci, ti, qi){
+      step(async r => {
+        sheet.innerHTML = ''; const [q, a] = QA[ci].topics[ti].qs[qi];
+        me(q); await typing(800); if (!ok(r)) return;
+        if (a === '__ESCALATE__') return escalate(r);
+        bot(a);
+        options('', [['Go back to other questions', () => questions(ci, ti), 'alt', '‹'], ['Main menu', () => { bot('What else can I help you with? Tap a topic below.'); menu(); }, '', '☰'], ['Talk to a person', () => step(r2 => escalate(r2)), '', '🙋']]);
+      });
+    }
+    async function escalate(r){
+      sheet.innerHTML = '';
+      bot('No problem — I’ll connect you to <b>Expedia Partner Support</b>. An agent will pick up from here.');
+      await typing(900); if (!ok(r)) return;
+      sys('Transferred to partner support · available 24/7');
+      options('', [['Back to the main menu', () => { bot('What else can I help you with? Tap a topic below.'); menu(); }, 'alt', '‹']]);
+    }
+    function start(){
+      run++; busy = false; clock = 0; log.innerHTML = ''; sheet.innerHTML = '';
+      bot('Thank you for adding the Expedia Partner Central Support channel.<br><br>Through this channel, you can learn how to sell on Expedia using the <b>Partner Central platform</b> and get answers to frequently asked questions.<br><br>Tap a question below to see the answer.');
+      menu();
+    }
+    document.getElementById('botreset').addEventListener('click', start);
+    start();
+
+    /* knowledge map → asks the bot */
+    const tabs = document.getElementById('maptabs'), tree = document.getElementById('maptree');
+    let curCat = 0;
+    function drawMap(ci){
+      curCat = ci;
+      tabs.innerHTML = '';
+      QA.forEach((c, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', i === ci); b.textContent = `${i + 1}. ${c.cat}`;
+        b.addEventListener('click', () => drawMap(i)); tabs.appendChild(b);
+      });
+      tree.innerHTML = QA[ci].topics.map((t, ti) => `<div class="topic"><b>${t.t}</b><ul>${t.qs.map(([q], qi) => `<li><button type="button" data-t="${ti}" data-q="${qi}"><span>${q}</span><i>Ask →</i></button></li>`).join('')}</ul></div>`).join('');
+      tree.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        tree.querySelectorAll('button.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
+        const ti = +b.dataset.t, qi = +b.dataset.q;
+        start();
+        if (innerWidth < 1100) document.getElementById('bot').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        pickCat(curCat, () => setTimeout(() => pickTopic(curCat, ti, () => setTimeout(() => ask(curCat, ti, qi), 350)), 350));
+      }));
+    }
+    drawMap(0);
+  })();
+
+  /* before / after flow */
+  (function(){
+    const f = document.getElementById('flow'); if (!f) return;
+    const set = v => {
+      f.dataset.v = v;
+      f.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+      const on = v === 'before' ? ['owner', 'bdm'] : ['owner', 'bot', 'center'];
+      f.querySelectorAll('.node').forEach(n => { n.classList.toggle('hot', on.includes(n.dataset.k)); n.classList.toggle('dim', !on.includes(n.dataset.k) && !(v === 'after' && n.dataset.k === 'bdm')); });
+    };
+    f.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
+    set('before');
+  })();
+
+  /* counters and chart animate in */
+  (function(){
+    const fun = document.getElementById('funnel'), ch = document.getElementById('chart');
+    const count = el => {
+      const to = +el.dataset.to, plus = el.hasAttribute('data-plus'), t0 = performance.now();
+      const tick = now => { const p = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e) + (plus && p === 1 ? '+' : ''); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+    const io2 = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; io2.unobserve(e.target);
+      if (e.target === fun) fun.querySelectorAll('b[data-to]').forEach(count);
+      else e.target.classList.add('in');
+    }), { threshold: .35 });
+    if (fun) io2.observe(fun); if (ch) io2.observe(ch);
+  })();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
