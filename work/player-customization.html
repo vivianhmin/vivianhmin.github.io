@@ -186,6 +186,14 @@
   /* phones in a row */
   .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
   .phones figure{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:28px 18px 18px;display:grid;justify-items:center;align-content:start;gap:16px;transition:background .45s ease}
+  /* the clip that is playing sits on sky blue; the others are greyed out until their turn */
+  .phones figure{transition:background .45s ease,border-color .45s ease}
+  .phones figure .clip,.phones figure .crop{transition:filter .45s ease,opacity .45s ease}
+  .phones.playing figure:not(.live) .clip{filter:grayscale(1);opacity:.45}
+  .phones.playing figure:not(.live) figcaption{opacity:.5}
+  .phones figure figcaption{transition:opacity .45s ease}
+  .phones figure.live{background:#dcebff;border-color:#b9d4fb}
+  :root[data-theme="dark"] .phones figure.live{background:#1d2c44;border-color:#2e4870}
   .phones img{width:min(100%,240px);height:auto}
   /* the three problems play as short clips, one after another */
   .clip{position:relative;width:min(100%,240px);aspect-ratio:405/864;container-type:inline-size}
@@ -616,8 +624,8 @@
     let on = false, running = false;
     new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !running) loop(); }, { threshold: .35 }).observe(row);
     async function loop(){ running = true;
-      while (on) { for (const c of clips) { if (!on) break; await play[c.dataset.clip](c); await wait(400); } }
-      running = false; }
+      while (on) { for (const c of clips) { if (!on) break; row.classList.add('playing'); const f = c.closest('figure'); row.querySelectorAll('figure').forEach(x => x.classList.toggle('live', x === f)); await play[c.dataset.clip](c); await wait(400); } }
+      row.querySelectorAll('figure').forEach(x => x.classList.remove('live')); row.classList.remove('playing'); running = false; }
   });
 })();
 </script>
