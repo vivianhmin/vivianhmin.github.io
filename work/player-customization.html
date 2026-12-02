@@ -187,6 +187,23 @@
   .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
   .phones figure{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:28px 18px 18px;display:grid;justify-items:center;align-content:start;gap:16px;transition:background .45s ease}
   .phones img{width:min(100%,240px);height:auto}
+  /* the three problems play as short clips, one after another */
+  .clip{position:relative;width:min(100%,240px);aspect-ratio:405/864;container-type:inline-size}
+  .clip img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s ease}
+  .clip img.on{opacity:1}
+  .clip .tap{position:absolute;width:9cqw;height:9cqw;margin:-4.5cqw 0 0 -4.5cqw;border-radius:50%;background:rgba(255,255,255,.55);
+    box-shadow:0 0 0 1.5cqw rgba(255,255,255,.18);opacity:0;transform:scale(.4);pointer-events:none}
+  .clip .tap.go{animation:tap .55s ease-out}
+  @keyframes tap{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+  .clip .spin{position:absolute;left:50%;top:16.2%;width:9cqw;height:9cqw;margin:-4.5cqw 0 0 -4.5cqw;border-radius:50%;
+    border:.9cqw solid rgba(255,255,255,.22);border-top-color:#fff;opacity:0;transition:opacity .25s;animation:spin .8s linear infinite}
+  .clip .spin.on{opacity:1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .clip .trk{position:absolute;left:3.95%;width:92.1%;top:27.6%;height:.55cqw;margin-top:-.27cqw;background:rgba(255,255,255,.38);border-radius:1cqw}
+  .clip .trk .fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,48%);background:#fff;border-radius:1cqw;transition:width .35s ease}
+  .clip .trk .knob{position:absolute;top:50%;left:var(--p,48%);width:2cqw;height:2cqw;margin:-1cqw 0 0 -1cqw;border-radius:50%;background:#fff;transition:left .35s ease}
+  .clip .tm{position:absolute;right:60.5%;top:28.75%;font:400 4.5cqw/1 var(--sans);color:#fff;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
   .phones figcaption{margin:0;text-align:left;justify-self:stretch}
   .phones figcaption b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:2px}
   /* decision table */
@@ -243,6 +260,7 @@
     .bar-row{grid-template-columns:120px minmax(0,1fr) 44px;font-size:14px}
     .phones,.cons,.big,.stats{grid-template-columns:minmax(0,1fr)}
     .phones img{width:min(70%,240px)}
+    .clip{width:min(70%,240px)}
     .proto{grid-template-columns:minmax(0,1fr)}
     .proto .info{padding:24px 20px}
     .decide{font-size:14px}
@@ -342,9 +360,9 @@
       </div>
     </div>
     <div class="phones">
-      <figure class="rise"><img src="player-customization/fig/q-before-settings.webp" alt="Mobile player settings menu with only Captions and Speed" width="405" height="864" loading="lazy"><figcaption><b>No quality control</b>Settings offered captions and speed, but no way to lower quality, so videos buffered and used more data.</figcaption></figure>
-      <figure class="rise"><img src="player-customization/fig/c-before.webp" alt="Oversized captions covering most of the video on a phone" width="405" height="864" loading="lazy"><figcaption><b>Captions that cover the content</b>Subtitles kept their desktop size and buried the slides people were trying to read.</figcaption></figure>
-      <figure class="rise"><img src="player-customization/fig/s-before.webp" alt="Scrubbing a 25-minute lecture with no preview" width="405" height="864" loading="lazy"><figcaption><b>Searching blind</b>In a 25-minute lecture, finding one moment meant jumping, checking and jumping again.</figcaption></figure>
+      <figure class="rise"><div class="clip" data-clip="q" role="img" aria-label="Mobile player: the video buffers, the settings menu opens with only Captions and Speed"><img class="on" src="player-customization/fig/q-before.webp" alt=""><img src="player-customization/fig/q-before-settings.webp" alt=""><i class="spin"></i><i class="tap"></i></div><figcaption><b>No quality control</b>Settings offered captions and speed, but no way to lower quality, so videos buffered and used more data.</figcaption></figure>
+      <figure class="rise"><div class="clip" data-clip="c" role="img" aria-label="Turning captions on fills the video with oversized subtitles"><img class="on" src="player-customization/fig/c-off.webp" alt=""><img src="player-customization/fig/c-before-settings.webp" alt=""><img src="player-customization/fig/c-before.webp" alt=""><i class="tap"></i></div><figcaption><b>Captions that cover the content</b>Subtitles kept their desktop size and buried the slides people were trying to read.</figcaption></figure>
+      <figure class="rise"><div class="clip" data-clip="s" role="img" aria-label="Scrubbing a 25-minute lecture with no preview, jumping back and forth"><img class="on" src="player-customization/fig/s-clean.webp" alt=""><i class="trk"><i class="fill"></i><i class="knob"></i></i><span class="tm">12:00</span><i class="tap"></i></div><figcaption><b>Searching blind</b>In a 25-minute lecture, finding one moment meant jumping, checking and jumping again.</figcaption></figure>
     </div>
   </section>
 
@@ -586,6 +604,40 @@
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+<script>
+/* problems as clips: each plays once, then the next one; loops while the row is on screen */
+(() => {
+  const clips = [...document.querySelectorAll('.clip')]; if (!clips.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const W = 405, H = 864, wait = ms => new Promise(r => setTimeout(r, ms));
+  const tap = async (c, x, y) => { const t = c.querySelector('.tap'); t.style.left = x / W * 100 + '%'; t.style.top = y / H * 100 + '%';
+    t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); await wait(260); };
+  const show = (c, i) => c.querySelectorAll('img').forEach((im, k) => im.classList.toggle('on', k === i));
+  const fmt = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  const setT = (c, sec) => { c.querySelector('.trk').style.setProperty('--p', (sec / 1500 * 100) + '%'); c.querySelector('.tm').textContent = fmt(sec); };
+  const play = {
+    async q(c) { const sp = c.querySelector('.spin');
+      show(c, 0); sp.classList.add('on'); await wait(1700);
+      await tap(c, 358, 259); sp.classList.remove('on'); show(c, 1); await wait(900);
+      await tap(c, 300, 200); await wait(600); await tap(c, 300, 223); await wait(900);
+      await tap(c, 358, 259); show(c, 0); sp.classList.add('on'); await wait(1500); sp.classList.remove('on'); },
+    async c(c) {
+      show(c, 0); await wait(1300);
+      await tap(c, 344, 275); show(c, 1); await wait(1000);
+      await tap(c, 300, 188); show(c, 2); await wait(2600); show(c, 0); },
+    async s(c) {
+      setT(c, 720); await wait(700);
+      for (const sec of [330, 1180, 550, 920, 760]) {
+        await tap(c, 16 + 373 * sec / 1500, 238.5); setT(c, sec); await wait(900); }
+      await wait(500); setT(c, 720); }
+  };
+  let on = false, running = false;
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !running) loop(); }, { threshold: .35 }).observe(clips[0].closest('.phones'));
+  async function loop(){ running = true;
+    while (on) { for (const c of clips) { if (!on) break; c.closest('figure').classList.add('playing'); await play[c.dataset.clip](c); c.closest('figure').classList.remove('playing'); await wait(400); } }
+    running = false; }
 })();
 </script>
 </body>
