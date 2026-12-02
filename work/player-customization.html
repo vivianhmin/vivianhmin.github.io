@@ -213,10 +213,28 @@
   .clip .prev b{font:500 2.9cqw/1 var(--sans);color:#fff;background:rgba(0,0,0,.7);padding:1.1cqw 1.8cqw;border-radius:1.2cqw;font-variant-numeric:tabular-nums}
   .clip.dragging .trk .fill,.clip.dragging .trk .knob,.clip.dragging .prev{transition:none}
   .phones figcaption .concept{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:500;color:var(--muted);vertical-align:2px}
-  .clip .tm{position:absolute;right:60.5%;top:28.75%;font:400 4.5cqw/1 var(--sans);color:#fff;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .clip .tm{position:absolute;left:28.9%;top:28.75%;font:400 4.5cqw/1 var(--sans);color:#fff;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 
   .phones figcaption{margin:0;text-align:left;justify-self:stretch}
   .phones figcaption b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:2px}
+  /* before / after pairs */
+  .pair-row{margin-top:64px}
+  .pair-row + .pair-row{margin-top:72px}
+  .pair-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .pair-h .pn{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+  .pair-h h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;line-height:1.1;margin-right:auto}
+  .pair-h .dem{font-size:14px;color:var(--muted)}
+  .pair-h .dem b{color:var(--ink);font-weight:600}
+  .pair-h .st{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+  .pair-h .st.shipped{background:#dff3e6;color:#17663a}
+  .pair-h .st.deferred{background:#f1eee8;color:#6d6a64}
+  .phones.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+  .phones.pair .crop{width:min(100%,330px);aspect-ratio:405/520;overflow:hidden;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+  .phones.pair .clip{width:100%}
+  .phones.pair figcaption b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .phones.pair figure:last-child figcaption b{color:var(--ink)}
+  :root[data-theme="dark"] .pair-h .st.shipped{background:#173a26;color:#8fe0b2}
+  :root[data-theme="dark"] .pair-h .st.deferred{background:#2a2926;color:#b9b6b0}
   /* decision table */
   .decide{width:calc(100% - 80px);margin:56px 0 0 80px;border-collapse:collapse;font-size:16px}
   .decide th{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 12px 0;border-bottom:1px solid var(--ink)}
@@ -270,6 +288,9 @@
     .bars,.decide,.lessons{margin-left:0;width:100%}
     .bar-row{grid-template-columns:120px minmax(0,1fr) 44px;font-size:14px}
     .phones,.cons,.big,.stats{grid-template-columns:minmax(0,1fr)}
+    .phones.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .phones.pair figure{padding:16px 8px 12px}
+    .phones.pair .crop{width:100%}
     .phones img{width:min(70%,240px)}
     .clip{width:min(70%,240px)}
     .proto{grid-template-columns:minmax(0,1fr)}
@@ -365,15 +386,31 @@
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">03</span>
-      <h2>Three problems, seen on a phone</h2>
+      <h2>Three problems, before and after</h2>
       <div class="txt">
-        <p>The research narrowed fifteen complaints down to three moments where the mobile player let people down.</p>
+        <p>The research narrowed fifteen complaints down to three moments where the mobile player let people down. Each one below plays on a phone: what people struggled with, then what changed.</p>
       </div>
     </div>
-    <div class="phones">
-      <figure class="rise"><div class="clip" data-clip="q" role="img" aria-label="Mobile player: the video buffers, the settings menu opens with only Captions and Speed"><img class="on" src="player-customization/fig/q-before.webp" alt=""><img src="player-customization/fig/q-before-settings.webp" alt=""><i class="spin"></i><i class="tap"></i></div><figcaption><b>No quality control</b>Settings offered captions and speed, but no way to lower quality, so videos buffered and used more data.</figcaption></figure>
-      <figure class="rise"><div class="clip" data-clip="c" role="img" aria-label="Turning captions on fills the video with oversized subtitles"><img class="on" src="player-customization/fig/c-off.webp" alt=""><img src="player-customization/fig/c-before-settings.webp" alt=""><img src="player-customization/fig/c-before.webp" alt=""><i class="tap"></i></div><figcaption><b>Captions that cover the content</b>Subtitles kept their desktop size and buried the slides people were trying to read.</figcaption></figure>
-      <figure class="rise"><div class="clip" data-clip="s" role="img" aria-label="Scrubbing a 25-minute lecture with no preview, jumping back and forth"><img class="on" src="player-customization/fig/s-clean.webp" alt=""><i class="trk"><i class="fill"></i><i class="knob"></i></i><span class="tm">12:00</span><i class="tap"></i></div><figcaption><b>Searching blind</b>In a 25-minute lecture, finding one moment meant jumping, checking and jumping again.</figcaption></figure>
+    <div class="pair-row rise">
+      <div class="pair-h"><span class="pn">1</span><h3>Videos kept buffering</h3><span class="dem"><b>46%</b> of users asked for this</span><span class="st shipped">Shipped</span></div>
+      <div class="phones pair">
+        <figure><div class="crop"><div class="clip" data-clip="q" role="img" aria-label="Before: the video buffers and settings has only Captions and Speed"><img class="on" src="player-customization/fig/q-before.webp" alt=""><img src="player-customization/fig/q-before-settings.webp" alt=""><i class="spin"></i><i class="tap"></i></div></div><figcaption><b>Before</b>Settings offered only captions and speed, with no way to lower quality, so videos buffered and used more data.</figcaption></figure>
+        <figure><div class="crop"><div class="clip" data-clip="qa" role="img" aria-label="After: settings has a Quality row; choosing Low switches to 360p"><img class="on" src="player-customization/fig/q-after.webp" alt=""><img src="player-customization/fig/q-after-settings.webp" alt=""><img src="player-customization/fig/q-after-quality.webp" alt=""><span class="toast"></span><i class="tap"></i></div></div><figcaption><b>After</b>A Quality row in the same settings menu: High, Medium, Low or Automatic. Automatic stays the default.</figcaption></figure>
+      </div>
+    </div>
+    <div class="pair-row rise">
+      <div class="pair-h"><span class="pn">2</span><h3>Captions covered the slides</h3><span class="dem"><b>33%</b> of users asked for this</span><span class="st shipped">Shipped</span></div>
+      <div class="phones pair">
+        <figure><div class="crop"><div class="clip" data-clip="c" role="img" aria-label="Before: captions fill the screen and hide the slides"><img class="on" src="player-customization/fig/c-off.webp" alt=""><img src="player-customization/fig/c-before-settings.webp" alt=""><img src="player-customization/fig/c-before.webp" alt=""><i class="tap"></i></div></div><figcaption><b>Before</b>Subtitles kept their desktop size and buried the slides people were trying to read.</figcaption></figure>
+        <figure><div class="crop"><div class="clip" data-clip="ca" role="img" aria-label="After: captions sized to the phone, slides stay visible"><img class="on" src="player-customization/fig/c-off.webp" alt=""><img src="player-customization/fig/c-after.webp" alt=""><i class="tap"></i></div></div><figcaption><b>After</b>Caption size now follows the player, so on a phone the slides stay readable.</figcaption></figure>
+      </div>
+    </div>
+    <div class="pair-row rise">
+      <div class="pair-h"><span class="pn">3</span><h3>Finding a moment was guesswork</h3><span class="dem"><b>17%</b> of users asked for this</span><span class="st deferred">Deferred</span></div>
+      <div class="phones pair">
+        <figure><div class="crop"><div class="clip" data-clip="s" role="img" aria-label="Before: jumping around the timeline with no preview"><img class="on" src="player-customization/fig/s-clean.webp" alt=""><i class="trk"><i class="fill"></i><i class="knob"></i></i><span class="tm">12:00</span><i class="tap"></i></div></div><figcaption><b>Before</b>In a 25-minute lecture, finding one moment meant jumping, checking and jumping again.</figcaption></figure>
+        <figure><div class="crop"><div class="clip" data-clip="seek" role="img" aria-label="Concept: dragging the bar shows a thumbnail of each moment"><img class="on" src="player-customization/fig/s-clean.webp" alt=""><i class="trk"><i class="fill"></i><i class="knob"></i></i><span class="tm">12:00</span><span class="prev"><img src="player-customization/fig/th-b.webp" alt=""><b>12:00</b></span><i class="tap"></i></div></div><figcaption><b>Concept</b>A thumbnail follows your finger along the bar. Logged for the roadmap rather than promised.</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -384,7 +421,7 @@
       <h2>Deciding what not to build</h2>
       <div class="txt">
         <p>Fixing all three wasn’t realistic. The request competed with priorities set far from Korea, so the plan had to fit inside them rather than fight them.</p>
-        <p>I used the survey to rank by demand and paired it with what Product could actually deliver this cycle. Two fixes covered almost 80% of what users asked for; the third went on the roadmap instead of being promised and missed.</p>
+        <p>So I ranked the three by survey demand and matched them to what Product could deliver this cycle. Two fixes covered almost 80% of what users asked for; the third went on the roadmap instead of being promised and missed.</p>
       </div>
     </div>
     <ul class="cons rise">
@@ -392,37 +429,12 @@
       <li><b>A competing launch</b>Another product took priority that quarter.</li>
       <li><b>Less capacity</b>Product and Engineering had 20% fewer people.</li>
     </ul>
-    <table class="decide rise">
-      <thead><tr><th>Issue</th><th>Demand</th><th>Decision</th></tr></thead>
-      <tbody>
-        <tr><td>Manual video quality</td><td>46%</td><td><span class="pill ship">Ship</span></td></tr>
-        <tr><td>Responsive subtitles</td><td>33%</td><td><span class="pill ship">Ship</span></td></tr>
-        <tr><td>Thumbnail previews (Smart Seek)</td><td>17%</td><td><span class="pill">Defer</span> &nbsp;<span style="color:var(--muted)">logged as a roadmap candidate</span></td></tr>
-      </tbody>
-    </table>
   </section>
 
   <!-- 05 -->
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">05</span>
-      <h2>Small changes, in the places people already look</h2>
-      <div class="txt">
-        <p>Both fixes lived inside the existing player instead of adding new screens. Quality became a third row in the settings menu people already used, defaulting to <i>Automatic</i> so nothing changed unless a viewer chose to. Captions now scale with the player, so a phone gets the same proportions as a laptop.</p>
-        <p>Below, each fix plays on a phone, one after another.</p>
-      </div>
-    </div>
-    <div class="phones fixes">
-      <figure class="rise"><div class="clip" data-clip="qa" role="img" aria-label="Settings now has a Quality row; choosing Low switches the video to 360p"><img class="on" src="player-customization/fig/q-after.webp" alt=""><img src="player-customization/fig/q-after-settings.webp" alt=""><img src="player-customization/fig/q-after-quality.webp" alt=""><span class="toast"></span><i class="tap"></i></div><figcaption><b>Quality, where people already look</b>A third row in the settings menu: High, Medium, Low or Automatic. Automatic stays the default.</figcaption></figure>
-      <figure class="rise"><div class="clip" data-clip="ca" role="img" aria-label="Turning captions on shows subtitles sized to the phone, leaving the slides visible"><img class="on" src="player-customization/fig/c-off.webp" alt=""><img src="player-customization/fig/c-after.webp" alt=""><i class="tap"></i></div><figcaption><b>Captions that scale with the player</b>Caption size follows the player, so on a phone the slides stay readable.</figcaption></figure>
-      <figure class="rise"><div class="clip" data-clip="seek" role="img" aria-label="Dragging along the progress bar shows a thumbnail preview of each moment"><img class="on" src="player-customization/fig/s-clean.webp" alt=""><i class="trk"><i class="fill"></i><i class="knob"></i></i><span class="tm">12:00</span><span class="prev"><img src="player-customization/fig/th-b.webp" alt=""><b>12:00</b></span><i class="tap"></i></div><figcaption><b>Smart Seek previews <span class="concept">Concept</span></b>A thumbnail follows your finger along the bar. Logged for the roadmap rather than promised.</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- 06 -->
-  <section class="sec">
-    <div class="sec-h rise">
-      <span class="no">06</span>
       <h2>Keeping two time zones moving together</h2>
       <div class="txt">
         <p>The hardest part wasn’t the design; it was keeping a customer in Seoul and a product team in the US moving at the same speed. I ran thirteen weekly alignment meetings, brought in the APAC VP and the Chief Product Officer as sponsors, and gave the customer a checkpoint at every stage so they could see progress before the renewal decision.</p>
@@ -593,7 +605,7 @@
         const t0 = performance.now();
         await new Promise(res => { (function step(now){ const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, sec = from + (to - from) * e;
           c.style.setProperty('--p', (sec / 1500 * 100) + '%'); t.style.transition = 'none'; pos(t, tx(sec), 238.5);
-          const src = thumb(sec); if (!im.src.endsWith(src)) im.src = src; lab.textContent = fmt(sec);
+          const src = thumb(sec); if (!im.src.endsWith(src)) im.src = src; lab.textContent = fmt(sec); c.querySelector('.tm').textContent = fmt(sec);
           k < 1 ? requestAnimationFrame(step) : res(); })(performance.now()); });
         from = to; await wait(250);
       }
