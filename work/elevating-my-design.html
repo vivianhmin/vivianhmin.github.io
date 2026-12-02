@@ -492,7 +492,7 @@
     </div>
     <div class="st-act">
       <button type="button" class="call" id="el-call"><span class="arrow">▲</span> Call the elevator</button>
-      <a class="stairs" id="el-stairs" href="#stairs" hidden>I’ll take the stairs ↓</a>
+      <a class="stairs" id="el-stairs" href="#xp" hidden>I’ll take the stairs ↓</a>
     </div>
     <p class="st-note" id="el-note">The story continues on the outside walls.</p>
   </div>
@@ -604,32 +604,6 @@
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">04</span>
-      <h2>Take the stairs</h2>
-      <div class="txt">
-        <p>All ten floors, in the order you read them in the book: up one wall, then turn the book around and come down the other. Use the arrows to climb.</p>
-      </div>
-    </div>
-    <div class="stage rise" id="stairs">
-      <div class="v-tabs"><button type="button" data-side="up" aria-pressed="true">↑ On My Way Up</button><button type="button" data-side="down" aria-pressed="false">↓ On My Way Down</button></div>
-      <p class="st-kicker" id="s-k">Climb through how my design mind grows.</p>
-      <div class="book3d" id="book3d" data-side="up">
-        <div class="lyr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="wall"><div class="side" aria-hidden="true"></div><div class="face" id="s-face"><img id="s-img" alt=""></div></div>
-      </div>
-      <p class="s-count" id="s-count">Upward staircase · 1 of 5</p>
-      <h3 class="s-title" id="s-title">1F · Curiosity</h3>
-      <p class="s-cap" id="s-cap">Questioning what I take for granted.</p>
-      <div class="s-nav">
-        <button type="button" id="v-prev" aria-label="Previous floor">←</button>
-        <div class="v-dots" id="v-dots"></div>
-        <button type="button" id="v-next" aria-label="Next floor">→</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h rise">
-      <span class="no">05</span>
       <h2>Visual language</h2>
       <div class="txt">
         <p>Each choice had to read at a glance, without a word of explanation.</p>
@@ -654,7 +628,7 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">06</span>
+      <span class="no">05</span>
       <h2>Why this shape</h2>
       <div class="txt">
         <p>For a non-expert reader, I didn't want to explain my process in a list. I wanted them to walk it. Every choice in the form says something about how I design.</p>
@@ -672,7 +646,7 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">07</span>
+      <span class="no">06</span>
       <h2>Making it</h2>
       <div class="txt">
         <p>I planned the floors by hand, drafted one module in Illustrator and tested the structure in plain paper before cutting the real thing.</p>
@@ -718,38 +692,6 @@
     setTimeout(()=>{ ind.classList.remove('blink'); ind.textContent='—'; box.classList.add('open'); say('The elevator isn’t coming. There is another way up.'); },2600);
     setTimeout(()=>{ call.hidden=true; stairs.hidden=false; },3800);
   });
-  /* staircase book */
-  const F={up:[['1F','Curiosity','Questioning what I take for granted.'],['2F','Observation','Noticing what others might overlook.'],['3F','Discomfort','Embracing the unfamiliar and unknown.'],['4F','Experiment','Learning through making and remaking.'],['5F','Elevation','Discovering a new perspective.']],
-           down:[['5F','Reframe','Seeing the familiar in a new way.'],['4F','Apply','Making ideas work in the real world.'],['3F','Adapt','Finding better ways through trial and error.'],['2F','Connect','Bridging different perspectives.'],['1F','Return','Same world. Different perspective.']]};
-  const book=document.getElementById('book3d'), face=document.getElementById('s-face'), img=document.getElementById('s-img'),
-        cnt=document.getElementById('s-count'), ttl=document.getElementById('s-title'), cap=document.getElementById('s-cap'),
-        sk=document.getElementById('s-k'), dots=document.getElementById('v-dots'), tabs=[...document.querySelectorAll('#stairs .v-tabs button')];
-  let side='up', i=0, busy=false;
-  Object.keys(F).forEach(s=>F[s].forEach(f=>{ new Image().src=`zine/${s}-${f[0][0]}.webp`; }));
-  function text(){
-    const f=F[side][i];
-    cnt.textContent=`${side==='up'?'Upward':'Downward'} staircase · ${i+1} of 5`;
-    ttl.textContent=`${f[0]} · ${f[1]}`; cap.textContent=f[2];
-    sk.textContent= side==='up' ? 'Climb through how my design mind grows.' : 'Carry it back down, into the world.';
-    dots.innerHTML=F[side].map((_,n)=>`<i class="${n===i?'on':''}" data-k="${n}"></i>`).join('');
-    tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===side));
-    book.dataset.side=side;
-  }
-  function draw(anim=true){
-    const f=F[side][i], src=`zine/${side}-${f[0][0]}.webp?v=3`;
-    text();
-    if(!anim){ img.src=src; img.alt=`${f[0]} ${f[1]}: ${f[2]}`; return; }
-    busy=true; face.classList.add('fold');
-    setTimeout(()=>{ img.src=src; img.alt=`${f[0]} ${f[1]}: ${f[2]}`; face.classList.remove('fold'); setTimeout(()=>busy=false,320); },320);
-  }
-  function step(d){ if(busy) return; i+=d; if(i>4){ if(side==='up'){side='down';i=0;} else {i=4;return;} } if(i<0){ if(side==='down'){side='up';i=4;} else {i=0;return;} } draw(); }
-  document.getElementById('v-next').onclick=()=>step(1);
-  document.getElementById('v-prev').onclick=()=>step(-1);
-  dots.onclick=e=>{ if(e.target.dataset.k && !busy){ i=+e.target.dataset.k; draw(); } };
-  tabs.forEach(b=>b.onclick=()=>{ if(busy||side===b.dataset.side) return; side=b.dataset.side; i=0; draw(); });
-  face.onclick=()=>{ const lb=document.getElementById('lb'); lb.querySelector('img').src=img.src; lb.classList.add('on'); };
-  face.style.cursor='zoom-in';
-  draw(false);
 })();
 (() => {
   const scene=document.getElementById('xp-scene'), world=document.getElementById('xp-world'), fold=document.getElementById('xp-fold');
