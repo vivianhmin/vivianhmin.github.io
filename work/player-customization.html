@@ -237,7 +237,7 @@
   .pair-h .st.shipped{background:#dff3e6;color:#17663a}
   .pair-h .st.deferred{background:#f1eee8;color:#6d6a64}
   .phones.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
-  .phones.pair .crop{width:min(100%,330px);aspect-ratio:405/375;overflow:hidden;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+  .phones.pair .crop{width:min(100%,330px);aspect-ratio:405/520;overflow:hidden;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
   .phones.pair .clip{width:100%}
   .phones.pair figcaption b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .phones.pair figure:last-child figcaption b{color:var(--ink)}
@@ -590,9 +590,9 @@
       await tap(c, 344, 275); show(c, 1); await wait(1000);
       await tap(c, 300, 188); show(c, 2); await wait(2600); show(c, 0); },
     async s(c) {
-      setT(c, 720); await wait(700);
-      for (const sec of [330, 1180, 550, 920, 760]) { await tap(c, tx(sec), 238.5); setT(c, sec); await wait(900); }
-      await wait(500); setT(c, 720); },
+      setT(c, 720); await wait(300);
+      for (const sec of [330, 1180, 760]) { await tap(c, tx(sec), 238.5); setT(c, sec); await wait(450); }
+      await wait(150); setT(c, 720); },
     async qa(c) {
       show(c, 0); await wait(1100);
       await tap(c, 359, 260); show(c, 1); await wait(1000);
