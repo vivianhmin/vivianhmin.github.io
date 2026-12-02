@@ -261,7 +261,7 @@
   .bldg-foot span:nth-child(2){text-align:center}
   .bldg-foot span:last-child{text-align:right}
   /* physical anatomy */
-  .phys{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:56px;align-items:center}
+  .phys{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px;align-items:center}
   .phys svg{width:100%;height:auto;display:block}
   .phys svg text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
   .phys svg .lbl{fill:var(--ink);font-size:13px}
@@ -395,6 +395,38 @@
   .s-nav .v-dots i{background:#d9cfbd}.s-nav .v-dots i.on{background:#2a4f4a}
   :root[data-theme="dark"] .s-nav button{border-color:#e9e3d6}
   @media (max-width:700px){ .elev{grid-template-columns:24fr 52fr 24fr} .flap{padding:4%;border-width:2px} .call,.stairs{font-size:15px;padding:10px 16px} }
+  /* ---------- structure explorer ---------- */
+  .xp{text-align:left;padding:clamp(20px,3vw,32px)}
+  .xp-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .xp-h{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#8a7a6a}
+  .seg{display:inline-flex;border:1px solid #d9cfbd;border-radius:6px;padding:4px;gap:4px}
+  .seg button,.views button{font:inherit;font-size:16px;background:none;border:0;color:inherit;padding:8px 16px;border-radius:4px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#24534d;color:#fbf6ec}
+  .xp-scene{position:relative;height:clamp(420px,52vw,620px);perspective:2000px;perspective-origin:50% 40%;cursor:grab;touch-action:none;user-select:none;overflow:hidden}
+  .xp-scene:active{cursor:grabbing}
+  .xp-world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+  .xp-world.drag{transition:none}
+  .xp-world *{transform-style:preserve-3d}
+  .xp-g{position:absolute;left:0;top:0;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+  .xp-fr,.xp-p,.xp-flap,.xp-floor{position:absolute;transition:transform .5s ease}
+  .xp-fr{border:calc(var(--u)*.05) solid #c47466;box-shadow:inset 0 0 0 calc(var(--u)*.055) #24534d,0 0 0 1px #a85d50}
+  .xp-p{background-repeat:no-repeat;backface-visibility:hidden}
+  .xp-p.b{background:#e3aabb!important;backface-visibility:hidden}
+  .xp-p.t::after,.xp-p.bt::after{content:"";position:absolute;inset:0;pointer-events:none}
+  .xp-p.t::after{background:linear-gradient(rgba(255,255,255,.12),rgba(0,0,0,.06))}
+  .xp-p.bt::after{background:linear-gradient(rgba(0,0,0,.1),rgba(255,255,255,.05))}
+  .xp-floor{background:#e0a6b8}
+  .xp-floor svg{position:absolute;top:8%;height:84%;width:41%}
+  .xp-flap{background:#0f5257 center/contain no-repeat;border:2px solid #e9b9c3}
+  .xp-hint{text-align:center;color:#9a8a78;font-size:16px;margin-top:6px}
+  .xp-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid #e6dccb;margin-top:16px;padding-top:14px}
+  .views{display:flex;gap:4px;flex-wrap:wrap}
+  .views button{border:1px solid transparent}
+  .views button[aria-pressed="true"]{border-color:#d9cfbd;background:#fffdf8}
+  :root[data-theme="dark"] .views button[aria-pressed="true"]{background:#2a2824}
+  .fold{display:flex;align-items:center;gap:10px;font-size:16px;color:#8a7a6a}
+  .fold input{accent-color:#24534d;width:clamp(120px,18vw,240px)}
+  @media (max-width:700px){ .views button,.seg button{font-size:14px;padding:6px 10px} }
 </style>
 </head>
 <body>
@@ -544,31 +576,18 @@
     </div>
     <div class="bldg-foot"><span>Read bottom to top</span><span>Open the doors, wait</span><span>Read top to bottom</span></div>
 
+    <div class="stage xp rise" id="xp">
+      <div class="xp-top"><span class="xp-h">Explore the structure</span>
+        <div class="seg" role="group" aria-label="Arrangement"><button type="button" data-mode="together" aria-pressed="true">Together</button><button type="button" data-mode="apart" aria-pressed="false">Pull apart</button></div>
+      </div>
+      <div class="xp-scene" id="xp-scene"><div class="xp-world" id="xp-world"></div></div>
+      <p class="xp-hint">Drag to turn the structure</p>
+      <div class="xp-bar">
+        <div class="views"><button type="button" data-view="overview" aria-pressed="true">Overview</button><button type="button" data-view="into">Into the elevator</button><button type="button" data-view="up">Up side</button><button type="button" data-view="down">Down side</button></div>
+        <label class="fold">Fold <input type="range" id="xp-fold" min="0.12" max="0.98" step="0.01" value="0.6" aria-label="Fold or open the book"> Open</label>
+      </div>
+    </div>
     <div class="phys rise">
-      <svg viewBox="0 0 520 330" role="img" aria-label="Top-down plan of the tunnel book: six stacked frames in the middle, accordion walls folding out on both sides, the pink door cover at the front">
-        <g stroke="#d8343f" stroke-width="5" stroke-linecap="round">
-          <line x1="180" y1="50" x2="340" y2="50"/><line x1="180" y1="92" x2="340" y2="92"/><line x1="180" y1="134" x2="340" y2="134"/>
-          <line x1="180" y1="176" x2="340" y2="176"/><line x1="180" y1="218" x2="340" y2="218"/>
-        </g>
-        <line x1="170" y1="262" x2="350" y2="262" stroke="var(--zp)" stroke-width="8" stroke-linecap="round"/>
-        <line x1="260" y1="256" x2="260" y2="268" stroke="var(--zy)" stroke-width="2"/>
-        <polyline points="180,262 148,240 180,218 148,197 180,176 148,155 180,134 148,113 180,92 148,71 180,50" fill="none" stroke="var(--zt)" stroke-width="2.2" stroke-linejoin="round"/>
-        <polyline points="340,262 372,240 340,218 372,197 340,176 372,155 340,134 372,113 340,92 372,71 340,50" fill="none" stroke="var(--zpd)" stroke-width="2.2" stroke-linejoin="round"/>
-        <g text-anchor="end"><text x="140" y="244">1F</text><text x="140" y="201">2F</text><text x="140" y="159">3F</text><text x="140" y="117">4F</text><text x="140" y="75">5F</text></g>
-        <g><text x="380" y="244">1F</text><text x="380" y="201">2F</text><text x="380" y="159">3F</text><text x="380" y="117">4F</text><text x="380" y="75">5F</text></g>
-        <path d="M112 250 V70" stroke="var(--zt)" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
-        <path d="M408 70 V250" stroke="var(--zpd)" stroke-width="1.4" fill="none" marker-end="url(#ah2)"/>
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--zt)"/></marker>
-          <marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--zpd)"/></marker>
-        </defs>
-        <text class="lbl" x="100" y="164" text-anchor="end">Up</text><text class="lbl" x="420" y="164">Down</text>
-        <text x="260" y="154" text-anchor="middle" class="lbl">Shaft</text>
-        <text x="260" y="168" text-anchor="middle">empty, by design</text>
-        <text x="260" y="30" text-anchor="middle">Frames, stacked front to back</text>
-        <text x="260" y="292" text-anchor="middle" class="lbl">Cover: pink elevator doors</text>
-        <text x="260" y="310" text-anchor="middle">You look in from here</text>
-      </svg>
       <ul class="spec">
         <li><span>Six frame tiers</span><span>Aligned openings that make the depth of the shaft</span></li>
         <li><span>Five accordion bays</span><span>One floor between each pair of frames, folded across its middle</span></li>
@@ -736,6 +755,60 @@
   face.onclick=()=>{ const lb=document.getElementById('lb'); lb.querySelector('img').src=img.src; lb.classList.add('on'); };
   face.style.cursor='zoom-in';
   draw(false);
+})();
+(() => {
+  const scene=document.getElementById('xp-scene'), world=document.getElementById('xp-world'), fold=document.getElementById('xp-fold');
+  const UP=['up-1','up-2','up-3','up-4','up-5'], DOWN=['down-1','down-2','down-3','down-4','down-5'];
+  let U, W, D, H, mode='together', rx=-24, ry=-34;
+  const gUp=document.createElement('div'), gDown=document.createElement('div'), gFr=document.createElement('div');
+  [gFr,gUp,gDown].forEach(g=>{g.className='xp-g'; world.appendChild(g);});
+  const doorSVG='<svg viewBox="0 0 200 520" preserveAspectRatio="none"><rect width="200" height="520" fill="#8fbcb8"/><rect width="200" height="520" fill="none" stroke="#f2dc8c" stroke-width="14"/><path d="M100 0V520" stroke="#6e9c98" stroke-width="3"/></svg>';
+  function build(){
+    U=Math.min(scene.clientWidth*.4,scene.clientHeight*.36,260); W=U; D=U*.62; H=U*1330/1601;
+    world.style.setProperty('--u',U+'px');
+    gFr.innerHTML=''; gUp.innerHTML=''; gDown.innerHTML='';
+    for(let k=0;k<6;k++){ const f=document.createElement('div'); f.className='xp-fr'; Object.assign(f.style,{width:W+'px',height:D+'px',left:-W/2+'px',top:-D/2+'px'}); f.dataset.k=k; gFr.appendChild(f); }
+    const fl=document.createElement('div'); fl.className='xp-floor'; Object.assign(fl.style,{width:W*.88+'px',height:D*.84+'px',left:-W*.44+'px',top:-D*.42+'px'});
+    fl.innerHTML=`<svg viewBox="0 0 200 520" preserveAspectRatio="none" style="left:9%;position:absolute;top:8%;height:84%;width:41%"><rect width="200" height="520" fill="#8fbcb8"/><rect width="200" height="520" fill="none" stroke="#f2dc8c" stroke-width="14"/></svg><svg viewBox="0 0 200 520" preserveAspectRatio="none" style="right:9%;position:absolute;top:8%;height:84%;width:41%"><rect width="200" height="520" fill="#8fbcb8"/><rect width="200" height="520" fill="none" stroke="#f2dc8c" stroke-width="14"/></svg>`;
+    gFr.appendChild(fl);
+    const fw=D*241/810*1.05;
+    ['down','up'].forEach((s,j)=>{ const f=document.createElement('div'); f.className='xp-flap'; f.style.backgroundImage=`url(zine/dir-${s}.webp)`;
+      Object.assign(f.style,{width:fw+'px',height:D+'px',left:(j? W/2+2 : -W/2-fw-2)+'px',top:-D/2+'px'}); f.dataset.flap=j; gFr.appendChild(f); });
+    const mk=(g,list)=>list.forEach((n,k)=>['t','bt'].forEach(h=>{ ['f','b'].forEach(face=>{
+      const p=document.createElement('div'); p.className='xp-p '+h+(face==='b'?' b':'');
+      Object.assign(p.style,{width:W+'px',height:H/2+'px',left:-W/2+'px',top:(h==='t'?0:-H/2)+'px',backgroundImage:`url(zine/${n}.webp)`,backgroundSize:`${W}px ${H}px`,backgroundPosition:h==='t'?'top':'bottom',transformOrigin:h==='t'?'50% 0':'50% 100%'});
+      p.dataset.k=k; p.dataset.face=face; g.appendChild(p); }); }));
+    mk(gUp,UP); mk(gDown,DOWN);
+    layout();
+  }
+  function layout(){
+    const v=+fold.value, h=H*v, th=Math.acos(Math.min(v,.999))*180/Math.PI, y0=2.5*h;
+    gFr.querySelectorAll('.xp-fr').forEach(f=>{ const k=+f.dataset.k; f.style.transform=`translate3d(0,${y0-k*h}px,0) rotateX(90deg)`; });
+    gFr.querySelector('.xp-floor').style.transform=`translate3d(0,${y0-1}px,0) rotateX(90deg)`;
+    gFr.querySelectorAll('.xp-flap').forEach(f=>{ f.style.transform=`translate3d(0,${y0}px,0) rotateX(90deg)`; });
+    [gUp,gDown].forEach(g=>g.querySelectorAll('.xp-p').forEach(p=>{
+      const k=+p.dataset.k, top=p.classList.contains('t'), back=p.dataset.face==='b';
+      const y= top ? y0-(k+1)*h : y0-k*h;
+      p.style.transform=`translate3d(0,${y}px,${D/2}px) rotateX(${top?th:-th}deg)${back?' rotateY(180deg)':''}`;
+    }));
+    const apart=mode==='apart', off=W*1.22;
+    gUp.style.transform= apart?`translate3d(${off}px,0,${-D/2}px)`:'none';
+    gDown.style.transform= apart?`translate3d(${-off}px,0,${-D/2}px)`:'rotateY(180deg)';
+    const sc=apart?Math.min(1,scene.clientWidth/(3.9*W)):1; world.dataset.sc=sc;
+    world.style.transform=`scale(${sc}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  }
+  const VIEWS={overview:[-24,-34],into:[-78,0],up:[-6,0],down:[-6,180]};
+  const vb=[...document.querySelectorAll('.views button')], mb=[...document.querySelectorAll('.seg button')];
+  vb.forEach(b=>b.onclick=()=>{ [rx,ry]=VIEWS[b.dataset.view]; if(mode==='apart'&&b.dataset.view==='down'){ry=0;} vb.forEach(x=>x.setAttribute('aria-pressed',x===b)); layout(); });
+  mb.forEach(b=>b.onclick=()=>{ mode=b.dataset.mode; mb.forEach(x=>x.setAttribute('aria-pressed',x===b)); if(mode==='apart'){rx=-20;ry=-8;} else {rx=-24;ry=-34;} vb.forEach(x=>x.setAttribute('aria-pressed',x.dataset.view==='overview')); layout(); });
+  fold.addEventListener('input',()=>{ world.classList.add('drag'); layout(); world.classList.remove('drag'); });
+  let sx,sy,srx,sry,dn=false;
+  scene.addEventListener('pointerdown',e=>{ dn=true; sx=e.clientX; sy=e.clientY; srx=rx; sry=ry; world.classList.add('drag'); scene.setPointerCapture(e.pointerId); });
+  scene.addEventListener('pointermove',e=>{ if(!dn) return; ry=sry+(e.clientX-sx)*.4; rx=Math.max(-85,Math.min(10,srx-(e.clientY-sy)*.3)); world.style.transform=`scale(${world.dataset.sc||1}) rotateX(${rx}deg) rotateY(${ry}deg)`; });
+  const up=()=>{ if(!dn) return; dn=false; world.classList.remove('drag'); vb.forEach(x=>x.setAttribute('aria-pressed','false')); };
+  scene.addEventListener('pointerup',up); scene.addEventListener('pointercancel',up);
+  let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(build,200); });
+  build();
 })();
 </script>
 
