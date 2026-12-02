@@ -703,7 +703,7 @@
   [gFr,gUp,gDown].forEach(g=>{g.className='xp-g'; world.appendChild(g);});
   const doorSVG='<svg viewBox="0 0 200 520" preserveAspectRatio="none"><rect width="200" height="520" fill="#8fbcb8"/><rect width="200" height="520" fill="none" stroke="#f2dc8c" stroke-width="14"/><path d="M100 0V520" stroke="#6e9c98" stroke-width="3"/></svg>';
   function build(){
-    U=Math.min(scene.clientWidth*.4,scene.clientHeight*.36,260); W=U; D=U*.62; H=U*1330/1601;
+    U=Math.min(scene.clientWidth*.4,scene.clientHeight*.36,260); W=U; D=U*.9; H=U*1330/1601;
     world.style.setProperty('--u',U+'px');
     gFr.innerHTML=''; gUp.innerHTML=''; gDown.innerHTML='';
     for(let k=0;k<6;k++){ const f=document.createElement('div'); f.className='xp-fr'; Object.assign(f.style,{width:W+'px',height:D+'px',left:-W/2+'px',top:-D/2+'px'}); f.dataset.k=k; gFr.appendChild(f); }
@@ -729,7 +729,7 @@
     [gUp,gDown].forEach(g=>g.querySelectorAll('.xp-p').forEach(p=>{
       const k=+p.dataset.k, top=p.classList.contains('t'), back=p.dataset.face==='b';
       const y= top ? y0-(k+1)*h : y0-k*h;
-      p.style.transform=`translate3d(0,${y}px,${D/2}px) rotateX(${top?th:-th}deg)${back?' rotateY(180deg)':''}`;
+      p.style.transform=`translate3d(0,${y}px,${D/2}px) rotateX(${top?-th:th}deg)${back?' rotateY(180deg)':''}`;
     }));
     const apart=mode==='apart', off=W*1.22;
     gUp.style.transform= apart?`translate3d(${off}px,0,${-D/2}px)`:'none';
