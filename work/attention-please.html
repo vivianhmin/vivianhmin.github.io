@@ -81,7 +81,7 @@
 
   /* ---------- numbered sections: no. | title | text ---------- */
   .sec{padding-top:clamp(120px,20vh,200px)}
-  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
   .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
   .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
     font-variation-settings:'opsz' 60}
@@ -93,7 +93,7 @@
   .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
 
   blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
-    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+    margin-top:56px;max-width:26em;margin-left:0}
   blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
 
   /* stat rows */
@@ -103,7 +103,7 @@
   .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
 
   /* constraints list */
-  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
   .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
   .list .d{color:var(--muted)}
@@ -137,7 +137,7 @@
   .lb.on{opacity:1;pointer-events:auto}
   .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise{}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 
@@ -194,7 +194,7 @@
 
 <main>
   <header class="head">
-    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <p class="crumb rise"><a href="../#work">Work</a></p>
     <h1 class="rise">Attention, Please!</h1>
     <p class="lede rise">Three posters for Amnesty International on technology, online violence and corporate accountability. Each is built on one image, where the thing that causes harm becomes the one it harms, so someone walking past understands the issue in seconds and knows how to act.</p>
     <dl class="meta" id="meta">
@@ -214,7 +214,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">01</span>
       <h2>The brief</h2>
       <div class="txt">
         <p>Make three posters for Amnesty International that move people from noticing an issue to acting on it, without over-explaining the cause.</p>
@@ -225,7 +224,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">02</span>
       <h2>Finding the thread</h2>
       <div class="txt">
         <p>I mapped Amnesty's 20+ causes and kept circling one word: <i>control</i>. It tied together three topics (technology, online violence and corporate accountability) and became the lens for the series.</p>
@@ -238,7 +236,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">03</span>
       <h2>Sketching on paper</h2>
       <div class="txt">
         <p>I started with ten sketches plus one, some of them homages to posters I admired. In critique, two stood out, and they led to a word-object idea: SPILL, SHOOT and MONITOR, each word shaped into the object it named.</p>
@@ -257,7 +254,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">04</span>
       <h2>Testing it on the wall</h2>
       <div class="txt">
         <p>I printed the first versions and watched people read them from a distance. They recognized the topics, but the posters had weak hierarchy, too much empty space, and statistics that didn't connect to Amnesty's message.</p>
@@ -271,7 +267,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">05</span>
       <h2>Starting over with one rule</h2>
       <div class="txt">
         <p>I kept the subjects but threw out most of the first round. Every issue had the same shape: something causes harm, and something receives it. So the rule became simple: <b>the thing that harms turns into the one it harms</b>.</p>
@@ -298,7 +293,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">06</span>
       <h2>A reading order and a color system</h2>
       <div class="txt">
         <p>I planned the order a viewer's eye should follow: see the image, understand the consequence, see the evidence, understand Amnesty's position, then act. Each statistic was tied to a specific argument, and a "Take Part" call to action closed every poster.</p>
@@ -314,7 +308,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">07</span>
       <h2>Final critique</h2>
       <div class="txt">
         <p>Peers asked for a series that read as one, with a single key idea pushed forward through type or color. The final round tightened the rest:</p>
@@ -336,7 +329,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no"></span>
       <h2>Final series</h2>
       <div class="txt">
         <p>Three posters, three colors, one logic. Each reads in the same order (image, consequence, evidence, action), so the series holds together while every poster tells its own story.</p>
@@ -349,7 +341,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no"></span>
       <h2>Learning how to see</h2>
       <div class="txt">
         <p>This project changed how I notice alignment, spacing, hierarchy and color in everyday design.</p>
@@ -363,13 +354,13 @@
   </section>
 
   <nav class="pn" aria-label="More work">
-    <a href="player-customization.html"><small>← Previous</small><b>Panopto: Player Customization</b></a>
-    <a class="nx" href="end-child-marriage.html"><small>Next →</small><b>End Child Marriage</b></a>
+    <a href="player-customization.html"><small>Previous</small><b>Panopto: Player Customization</b></a>
+    <a class="nx" href="end-child-marriage.html"><small>Next</small><b>End Child Marriage</b></a>
   </nav>
 </main>
 
 <footer class="contact" id="contact">
-  <h2><em>Day or night,</em> let’s connect the dots.</h2>
+  <h2>Day or night, let’s connect the dots.</h2>
   <ul>
     <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>

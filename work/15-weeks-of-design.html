@@ -84,7 +84,7 @@
 
   /* ---------- numbered sections: no. | title | text ---------- */
   .sec{padding-top:clamp(120px,20vh,200px)}
-  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
   .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
   .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
     font-variation-settings:'opsz' 60}
@@ -96,7 +96,7 @@
   .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
 
   blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
-    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+    margin-top:56px;max-width:26em;margin-left:0}
   blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
 
   /* stat rows */
@@ -106,7 +106,7 @@
   .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
 
   /* constraints list */
-  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
   .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
   .list .d{color:var(--muted)}
@@ -140,7 +140,7 @@
   .lb.on{opacity:1;pointer-events:auto}
   .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise{}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 
@@ -171,14 +171,14 @@
   .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
   .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
   .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
-  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
   .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
   .shift .ar{color:var(--muted)}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:0}
   .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
   .flow i{font-style:normal;color:var(--muted);align-self:center}
-  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:0;max-width:22em}
   .end span{display:block}
   .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
   @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
@@ -186,7 +186,7 @@
   .visit{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
   .visit:hover{background:var(--ink);color:var(--bg)}
   .hero-action{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;margin-left:80px;max-width:24em}
+  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;margin-top:56px;margin-left:0;max-width:24em}
   .souvenirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:56px}
   .souvenir{background:var(--soft);border:1px solid var(--line);padding:0 0 13px;text-align:left;min-width:0;cursor:pointer;color:inherit;font:inherit;border-radius:3px;overflow:hidden;transition:border-color .3s,transform .3s}
   .souvenir:hover,.souvenir:focus-visible{border-color:var(--ink);transform:translateY(-3px)}
@@ -235,7 +235,7 @@
 
 <main>
   <header class="head">
-    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <p class="crumb rise"><a href="../#work">Work</a></p>
     <h1 class="rise">15 Weeks of Design</h1>
     <p class="lede rise">My final project for Design Principles & Practices. I turned my first fifteen weeks of design school into a trip: each week became a destination with its own illustrated magnet, collected in a playable 3D journey, a refrigerator display and a design passport.</p>
     <dl class="meta" id="meta">
@@ -250,12 +250,11 @@
     <div class="game-frame">
       <iframe src="../15-weeks-of-design/" title="15 Weeks of Design: playable 3D journey" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
     </div>
-    <figcaption>Play it right here. Click to travel. Sound on. <a href="../15-weeks-of-design/" target="_blank" rel="noopener">Open full screen ↗</a></figcaption>
+    <figcaption>Play it here, with sound on: click a landmark to travel. <a href="../15-weeks-of-design/" target="_blank" rel="noopener">Open full screen</a></figcaption>
   </figure>
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">01</span>
       <div class="h-col"><h2>A semester as a journey</h2>
       <figure class="fridge-fig"><img src="../work/after-hours/fridge.webp" alt="My refrigerator door covered in about 250 travel magnets" width="615" height="1384" loading="lazy"><figcaption>My fridge, where the idea started.</figcaption></figure></div>
       <div class="txt">
@@ -269,7 +268,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">02</span>
       <h2>One week, one souvenir</h2>
       <div class="txt">
         <p>Each week became a small, recognizable object: a measuring tape for anthropometry, a camera for 3D modeling, an hourglass for transition design, my own face inside a sketchbook for drawing class.</p>
@@ -277,12 +275,11 @@
       </div>
     </div>
     <div class="souvenirs rise" id="souvenir-grid" aria-label="Fifteen illustrated weekly souvenirs"></div>
-    <div class="week-detail rise" id="week-detail" aria-live="polite"><strong>Week 01 · First Week of Class</strong><span class="week-info">Aug 24 · World map</span></div>
+    <div class="week-detail rise" id="week-detail" aria-live="polite"><strong>Week 01: First Week of Class</strong><span class="week-info">Aug 24, World map</span></div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">03</span>
       <h2>From screen to object</h2>
       <div class="txt">
         <p>Each illustration was printed, trimmed and made into a 5 × 5 cm magnet. A collection of digital images became something I could touch, rearrange and keep.</p>
@@ -299,11 +296,10 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">04</span>
       <h2>Making the journey playable</h2>
       <div class="txt">
         <p>I wanted the presentation itself to feel like travel, so I built a small 3D game: a planet with fifteen destinations, an explorer, and a landmark for each week.</p>
-        <p>On arrival, a flag marks the stop and a Polaroid reveals the souvenir, while the sky shifts from morning to sunset to night as the semester unfolds. Instead of clicking through slides, I traveled, placing each matching magnet on the real refrigerator as I went.</p>
+        <p>On arrival, a flag marks the stop and a Polaroid reveals the souvenir, while the sky shifts from morning to sunset to night as the semester unfolds. Instead of clicking through slides, I traveled, placing each matching magnet on my own refrigerator as I went.</p>
       </div>
     </div>
     <div class="shots">
@@ -313,20 +309,19 @@
       </div>
       <div class="pair">
         <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/game-week-1.webp" alt="Game showing the first souvenir collected: a world map Polaroid" width="1142" height="730" loading="lazy"></div><figcaption>Each destination rewards a souvenir Polaroid.</figcaption></figure>
-        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/game-week-3.webp" alt="Week three in the game: the explorer with the sketchbook Polaroid" width="1154" height="750" loading="lazy"></div><figcaption>Every landmark connects to a real magnet.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/game-week-3.webp" alt="Week three in the game: the explorer with the sketchbook Polaroid" width="1154" height="750" loading="lazy"></div><figcaption>Every landmark connects to a physical magnet.</figcaption></figure>
       </div>
     </div>
-    <div class="link-line rise"><div><strong>Try the journey</strong><p class="sub">Explore fifteen stops and collect the whole semester.</p></div><a class="visit" href="../15-weeks-of-design/" target="_blank" rel="noopener">Launch game <span aria-hidden="true">↗</span></a></div>
+    <div class="link-line rise"><div><strong>Try the journey</strong><p class="sub">Explore fifteen stops and collect the whole semester.</p></div><a class="visit" href="../15-weeks-of-design/" target="_blank" rel="noopener">Launch game</a></div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">05</span>
       <h2>Bringing it home</h2>
       <div class="txt">
         <p>At the end of the trip, the souvenirs came home. I printed a pale-blue retro refrigerator, mounted it on an 11 × 17 inch steel board, and the fifteen magnets found their places on its doors.</p>
         <p>I didn’t want the presentation to simply end at week fifteen. So the game has a last chapter: the fifteen souvenirs arrive shuffled, and they go on the fridge only in the order they happened. Together with my classmates, we walked back through the semester (<em>which week came first, what came after, what each one taught us</em>) and placed the magnets one by one as we remembered.</p>
-        <p>A wrong guess gets a gentle “Not yet,” so the order becomes something we reconstruct together rather than a list I recite. The game and the board told the same story in two ways: one animated and shared, the other quiet and tangible.</p>
+        <p>A wrong guess gets a gentle “Not yet,” so the order becomes something we reconstruct together rather than a list I recite. The game and the board told the same story in two ways: one animated and shared, the other still and tangible.</p>
       </div>
     </div>
     <div class="shots">
@@ -344,11 +339,10 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">06</span>
       <h2>A passport for the trip</h2>
       <div class="txt">
         <p>Every trip needs a passport. I designed a 20-page Design Passport to carry the journey in a pocket: a traveler record, an introduction, and one entry stamp for every week.</p>
-        <p>Each stamp turns that week's souvenir into a line drawing with its own shape, date and color, so the fifteen pages read like real border stamps collected along the way. The booklet is printed on US Letter, folded and stapled by hand.</p>
+        <p>Each stamp turns that week's souvenir into a line drawing with its own shape, date and color, so the fifteen pages read like border stamps collected along the way. The booklet is printed on US Letter, folded and stapled by hand.</p>
       </div>
     </div>
     <div class="shots">
@@ -358,12 +352,11 @@
         <figure class="rise"><div class="fig free"><img src="../assets/15-weeks-of-design/passport-spread-a.webp" alt="Passport pages with the Week 1 and Week 2 entry stamps" loading="lazy"></div><figcaption>The first two entries.</figcaption></figure>
       </div>
     </div>
-    <div class="link-line rise"><div><strong>Flip through the passport</strong><p class="sub">All 20 pages, in reading order. <a href="../assets/15-weeks-of-design/design-passport-print.pdf" target="_blank" rel="noopener" style="color:inherit">Print-ready version ↗</a></p></div><a class="visit" href="../assets/15-weeks-of-design/design-passport.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a></div>
+    <div class="link-line rise"><div><strong>Flip through the passport</strong><p class="sub">All 20 pages, in reading order. <a href="../assets/15-weeks-of-design/design-passport-print.pdf" target="_blank" rel="noopener" style="color:inherit">Print-ready version</a></p></div><a class="visit" href="../assets/15-weeks-of-design/design-passport.pdf" target="_blank" rel="noopener">Open PDF</a></div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">07</span>
       <h2>What stayed with me</h2>
       <div class="txt">
         <p>The project started with something I already loved, collecting souvenirs, and became a way to make sense of everything I'd learned, moving between illustration, fabrication, storytelling and interaction.</p>
@@ -379,13 +372,13 @@
   </section>
 
   <nav class="pn" aria-label="More work">
-    <a href="art-of-being-bothered.html"><small>← Previous</small><b>The Art of Being Bothered</b></a>
-    <a class="nx" href="elevating-my-design.html"><small>Next →</small><b>Elevating My Design</b></a>
+    <a href="art-of-being-bothered.html"><small>Previous</small><b>The Art of Being Bothered</b></a>
+    <a class="nx" href="elevating-my-design.html"><small>Next</small><b>Elevating My Design</b></a>
   </nav>
 </main>
 
 <footer class="contact" id="contact">
-  <h2><em>Day or night,</em> let’s connect the dots.</h2>
+  <h2>Day or night, let’s connect the dots.</h2>
   <ul>
     <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
@@ -445,7 +438,7 @@
     b.innerHTML = `<img loading="lazy" src="../assets/15-weeks-of-design/week-${n}.webp" alt="${object} souvenir illustration"><small>WEEK ${n}</small><strong>${object}</strong>`;
     b.addEventListener('click', () => {
       sgrid.querySelectorAll('.souvenir').forEach(x => x.dataset.selected = 'false'); b.dataset.selected = 'true';
-      sdetail.innerHTML = `<strong>Week ${n} · ${course}</strong><span class="week-info">${when} · ${object}</span>`;
+      sdetail.innerHTML = `<strong>Week ${n}: ${course}</strong><span class="week-info">${when}, ${object}</span>`;
     });
     sgrid.appendChild(b);
   });

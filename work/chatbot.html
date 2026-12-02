@@ -84,7 +84,7 @@
 
   /* ---------- numbered sections: no. | title | text ---------- */
   .sec{padding-top:clamp(120px,20vh,200px)}
-  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
   .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
   .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
     font-variation-settings:'opsz' 60}
@@ -96,7 +96,7 @@
   .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
 
   blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
-    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+    margin-top:56px;max-width:26em;margin-left:0}
   blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
 
   /* stat rows */
@@ -106,7 +106,7 @@
   .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
 
   /* constraints list */
-  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
   .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
   .list .d{color:var(--muted)}
@@ -140,7 +140,7 @@
   .lb.on{opacity:1;pointer-events:auto}
   .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise{}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 
@@ -171,14 +171,14 @@
   .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
   .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
   .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
-  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
   .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
   .shift .ar{color:var(--muted)}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:0}
   .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
   .flow i{font-style:normal;color:var(--muted);align-self:center}
-  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:0;max-width:22em}
   .end span{display:block}
   .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
   @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
@@ -186,7 +186,7 @@
   .visit{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
   .visit:hover{background:var(--ink);color:var(--bg)}
   .hero-action{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;margin-left:80px;max-width:24em}
+  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;margin-top:56px;margin-left:0;max-width:24em}
   .souvenirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:56px}
   .souvenir{background:var(--soft);border:1px solid var(--line);padding:0 0 13px;text-align:left;min-width:0;cursor:pointer;color:inherit;font:inherit;border-radius:3px;overflow:hidden;transition:border-color .3s,transform .3s}
   .souvenir:hover,.souvenir:focus-visible{border-color:var(--ink);transform:translateY(-3px)}
@@ -220,13 +220,13 @@
   .hero-shot img{display:block;width:100%;height:auto}
   .tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(72px,12vh,120px)}
   .tldr div{border-top:1px solid var(--ink);padding-top:14px}
-  .tldr b{display:block;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .tldr b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
   .tldr p{font-size:16px;line-height:1.45}
   .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
   .stat{border-top:1px solid var(--line);padding-top:16px}
   .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
-  .kicker{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .kicker{font-size:15px;font-weight:600;color:var(--ink)}
 
   /* before / after support flow */
   .flowbox{margin-top:56px;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:26px 28px 30px;transition:background .45s ease}
@@ -261,7 +261,7 @@
   .map .tabs button{border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:14px;padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .2s}
   .map .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   .map .tree{margin-top:20px;display:grid;gap:18px}
-  .map .topic{border-left:2px solid var(--ink);padding-left:16px}
+  .map .topic{border-top:1px solid var(--line);padding-top:12px}
   .map .topic > b{display:block;font-weight:500;font-size:16px;margin-bottom:8px}
   .map .topic ul{list-style:none;display:grid;gap:6px}
   .map .topic button{width:100%;text-align:left;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.35;padding:9px 12px;border-radius:8px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;display:flex;justify-content:space-between;gap:10px}
@@ -316,10 +316,10 @@
   .kphone .reset{background:#2a2a2a;border:0;color:#ddd;font:inherit;font-size:11px;border-radius:999px;padding:4px 9px;cursor:pointer}
 
   /* principles */
-  .princ{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
-  .princ li{background:var(--soft);border-radius:4px;padding:20px 20px 22px;font-size:15px;color:var(--muted);transition:background .45s ease}
-  .princ li b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin:10px 0 4px}
-  .princ li em{font-style:normal;font-size:22px}
+  .princ{list-style:none;margin-top:56px;border-top:1px solid var(--line)}
+  .princ li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--muted)}
+  .princ li b{color:var(--ink);font-weight:500;font-size:16px}
+  @media (max-width:700px){ .princ li{grid-template-columns:minmax(0,1fr);gap:4px} }
 
   /* rollout */
   .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
@@ -381,7 +381,7 @@
 
 <main>
   <header class="head">
-    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <p class="crumb rise"><a href="../#work">Work</a></p>
     <h1 class="rise">Expedia: Partner FAQ Chatbot</h1>
     <p class="lede rise">Expedia’s partner portal was built for tech-savvy, younger users, so small lodging owners in Korea, many in their 60s and 70s, called their account manager for every question, or left. I led a two-tap KakaoTalk chatbot that answers their questions in plain Korean and cut repetitive calls by about 70%.</p>
     <dl class="meta" id="meta">
@@ -397,14 +397,13 @@
   <div class="tldr rise">
     <div><b>Problem</b><p>New small partners couldn’t run their listings alone, so they called their account manager, or quit.</p></div>
     <div><b>My role</b><p>Led the project end to end: research, conversation design, approval and rollout.</p></div>
-    <div><b>What I did</b><p>Turned 300+ real questions into a two-tap chatbot, with a way to reach a person.</p></div>
+    <div><b>What I did</b><p>Turned 300+ logged partner questions into a two-tap chatbot, with a way to reach a person.</p></div>
     <div><b>Result</b><p>Repetitive calls dropped by about 70%, freeing managers to sign new properties.</p></div>
   </div>
 
   <!-- 01 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">01</span>
       <h2>Signed fast, lost just as fast</h2>
       <div class="txt">
         <p>By 2019 every major hotel in Korea was already on Expedia, so growth came from motels, guesthouses and family-run rentals. Local competitors onboarded these owners by phone; Expedia asked them to manage everything through a global portal and email.</p>
@@ -421,7 +420,6 @@
   <!-- 02 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">02</span>
       <h2>Where the questions went</h2>
       <div class="txt">
         <p>Account managers were hired to sign partners, not to run support, so answers were rushed and inconsistent, and every call was time not spent growing the business. The fix had to meet owners where they already were: KakaoTalk, which nearly everyone in Korea uses every day.</p>
@@ -434,10 +432,10 @@
         <span class="cap after-only">The chatbot answers first; people step in only when needed.</span>
       </div>
       <div class="lanes">
-        <div class="node hot" data-k="owner"><span class="ic">🏠</span><b>Property owner</b><span>Has a question about rates, bookings or payouts</span></div>
-        <div class="node" data-k="bot"><span class="ic">💬</span><b>KakaoTalk chatbot</b><span>Answers common questions, 24/7</span><em class="badge after-only">~70%</em></div>
-        <div class="node" data-k="center"><span class="ic">☎️</span><b>Partner support center</b><span>Handles anything the bot can’t</span></div>
-        <div class="node" data-k="bdm"><span class="ic">🤝</span><b>Account manager</b><span class="before-only">Answers the same questions again and again</span><span class="after-only">Back to signing new properties</span></div>
+        <div class="node hot" data-k="owner"><b>Property owner</b><span>Has a question about rates, bookings or payouts</span></div>
+        <div class="node" data-k="bot"><b>KakaoTalk chatbot</b><span>Answers common questions, 24/7</span><em class="badge after-only">~70%</em></div>
+        <div class="node" data-k="center"><b>Partner support center</b><span>Handles anything the bot can’t</span></div>
+        <div class="node" data-k="bdm"><b>Account manager</b><span class="before-only">Answers the same questions again and again</span><span class="after-only">Back to signing new properties</span></div>
       </div>
       <div class="arrows">
         <div></div>
@@ -451,7 +449,6 @@
   <!-- 03 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">03</span>
       <h2>Listening to every call</h2>
       <div class="txt">
         <p>Before designing anything, I asked the team to log every inbound partner call for four weeks in one shared sheet. The same themes came up for all four managers: proof that the problem was the system, not individual partners.</p>
@@ -469,17 +466,16 @@
   <!-- 04 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">04</span>
       <h2>Designing for two taps</h2>
       <div class="txt">
         <p>The owners weren’t going to type questions into a bot. So the conversation is a menu: pick a topic, pick a question, get a short answer, and there is always a way back, or to a person.</p>
       </div>
     </div>
     <ul class="princ rise">
-      <li><em>👆</em><b>Tap, don’t type</b>Every step is a choice from a short list.</li>
-      <li><em>✌️</em><b>Two taps deep</b>Topic → question → answer. No dead ends.</li>
-      <li><em>🗣️</em><b>Plain words</b>Short answers in everyday Korean, not portal jargon.</li>
-      <li><em>🙋</em><b>Always a person</b>One tap to partner support when the bot can’t help.</li>
+      <li><b>Tap, don’t type</b>Every step is a choice from a short list.</li>
+      <li><b>Two taps deep</b>Topic, then question, then answer, with no dead ends.</li>
+      <li><b>Plain words</b>Short answers in everyday Korean, not portal jargon.</li>
+      <li><b>Always a person</b>One tap to partner support when the bot can’t help.</li>
     </ul>
 
     <div class="tryit">
@@ -487,7 +483,7 @@
         <span class="kicker">Try it: the knowledge base</span>
         <div class="tabs" role="tablist" aria-label="Topics" id="maptabs" style="margin-top:12px"></div>
         <div class="tree" id="maptree"></div>
-        <p class="note">Tap any question to ask the chatbot. The questions are the real ones we collected; the answers are recreated samples.</p>
+        <p class="note">Tap any question to ask the chatbot. The questions are the ones we collected; the answers are recreated samples.</p>
       </div>
       <div class="phone-col rise">
         <div class="kphone" id="bot">
@@ -507,7 +503,6 @@
   <!-- 05 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">05</span>
       <h2>Rolling it out without engineers</h2>
       <div class="txt">
         <p>There was no product or tech team to lean on, so everything was built with local tools: the KakaoTalk chatbot builder and Google Workspace. The harder part was people. Owners used to calling were wary at first, so we introduced the bot as the faster, always-open option, with partner support one tap away.</p>
@@ -524,7 +519,6 @@
   <!-- Outcome -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no"></span>
       <h2>Outcome</h2>
       <div class="txt">
         <p>Calls stayed flat in the launch week, then fell fast as owners got used to asking the bot first. Account managers got their time back for signing, and partners got consistent answers any time of day.</p>
@@ -550,7 +544,6 @@
   <!-- Reflection -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no"></span>
       <h2>What I’d do next time</h2>
       <div class="txt">
         <p>The biggest lesson was local: a self-service model that works for small businesses in the US needed a different bridge in Korea. The call data made the case, but more could have been measured.</p>
@@ -564,13 +557,13 @@
   </section>
 
   <nav class="pn" aria-label="More work">
-    <a href="15-weeks-of-design.html"><small>← Previous</small><b>15 Weeks of Design</b></a>
-    <a class="nx" href="player-customization.html"><small>Next →</small><b>Panopto: Player Customization</b></a>
+    <a href="15-weeks-of-design.html"><small>Previous</small><b>15 Weeks of Design</b></a>
+    <a class="nx" href="player-customization.html"><small>Next</small><b>Panopto: Player Customization</b></a>
   </nav>
 </main>
 
 <footer class="contact" id="contact">
-  <h2><em>Day or night,</em> let’s connect the dots.</h2>
+  <h2>Day or night, let’s connect the dots.</h2>
   <ul>
     <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
@@ -807,7 +800,7 @@ const QA = [
         b.setAttribute('aria-selected', i === ci); b.textContent = `${i + 1}. ${c.cat}`;
         b.addEventListener('click', () => drawMap(i)); tabs.appendChild(b);
       });
-      tree.innerHTML = QA[ci].topics.map((t, ti) => `<div class="topic"><b>${t.t}</b><ul>${t.qs.map(([q], qi) => `<li><button type="button" data-t="${ti}" data-q="${qi}"><span>${q}</span><i>Ask →</i></button></li>`).join('')}</ul></div>`).join('');
+      tree.innerHTML = QA[ci].topics.map((t, ti) => `<div class="topic"><b>${t.t}</b><ul>${t.qs.map(([q], qi) => `<li><button type="button" data-t="${ti}" data-q="${qi}"><span>${q}</span><i>Ask</i></button></li>`).join('')}</ul></div>`).join('');
       tree.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
         tree.querySelectorAll('button.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
         const ti = +b.dataset.t, qi = +b.dataset.q;

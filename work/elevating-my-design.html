@@ -84,7 +84,7 @@
 
   /* ---------- numbered sections: no. | title | text ---------- */
   .sec{padding-top:clamp(120px,20vh,200px)}
-  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
   .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
   .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
     font-variation-settings:'opsz' 60}
@@ -96,7 +96,7 @@
   .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
 
   blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
-    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+    margin-top:56px;max-width:26em;margin-left:0}
   blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
 
   /* stat rows */
@@ -106,7 +106,7 @@
   .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
 
   /* constraints list */
-  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
   .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
   .list .d{color:var(--muted)}
@@ -140,7 +140,7 @@
   .lb.on{opacity:1;pointer-events:auto}
   .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise{}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 
@@ -171,14 +171,14 @@
   .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
   .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
   .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
-  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
   .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
   .shift .ar{color:var(--muted)}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:0}
   .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
   .flow i{font-style:normal;color:var(--muted);align-self:center}
-  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:0;max-width:22em}
   .end span{display:block}
   .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
   @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
@@ -186,7 +186,7 @@
   .visit{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
   .visit:hover{background:var(--ink);color:var(--bg)}
   .hero-action{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;margin-left:80px;max-width:24em}
+  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;margin-top:56px;margin-left:0;max-width:24em}
   .souvenirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:56px}
   .souvenir{background:var(--soft);border:1px solid var(--line);padding:0 0 13px;text-align:left;min-width:0;cursor:pointer;color:inherit;font:inherit;border-radius:3px;overflow:hidden;transition:border-color .3s,transform .3s}
   .souvenir:hover,.souvenir:focus-visible{border-color:var(--ink);transform:translateY(-3px)}
@@ -221,15 +221,16 @@
 
   /* ---------- zine page ---------- */
   :root{--zp:#ef8fb1;--zpd:#d9567f;--zt:#16857f;--zy:#f2c230}
-  .brief{margin-top:56px;margin-left:80px;border:0;border-radius:4px;padding:28px 30px;background:#f2f2f2;max-width:44em;transition:background .45s ease}
+  .brief{margin-top:56px;margin-left:0;border:0;border-radius:4px;padding:28px 30px;background:#f2f2f2;max-width:44em;transition:background .45s ease}
   :root[data-theme="dark"] .brief{background:#1f1f1f} :root[data-theme="dark"] .brief li{background:#2a2a2a;border-color:#3a3a3a;color:var(--ink)}
   .brief small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
   .brief p{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.7vw,26px);line-height:1.3;letter-spacing:-.015em}
   .brief ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
   .brief li{border:1px solid #dcdcdc;border-radius:999px;padding:6px 12px;font-size:14px;background:#fff;color:#141414}
+  .brief .req{margin-top:16px;font-size:16px;line-height:1.5}
   .brief .due{margin-top:16px;font-size:14px;color:var(--muted)}
   /* metaphor steps */
-  .meta-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px;margin-left:80px}
+  .meta-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px;margin-left:0}
   .meta-steps div{border-top:1px solid var(--line);padding-top:16px}
   .meta-steps small{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
   .meta-steps b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 8px}
@@ -270,7 +271,7 @@
   .spec li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
   .spec li span:first-child{color:var(--muted)}
   /* why */
-  .why{list-style:none;margin-top:56px;margin-left:80px;border-top:1px solid var(--line)}
+  .why{list-style:none;margin-top:56px;margin-left:0;border-top:1px solid var(--line)}
   .why li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
   .why b{font-family:var(--serif);font-weight:300;font-size:clamp(22px,1.9vw,28px);letter-spacing:-.02em;line-height:1.15}
   .why p{font-size:16px;line-height:1.5}
@@ -279,7 +280,7 @@
   .proto video{width:100%;display:block;border-radius:4px;background:#000;aspect-ratio:9/16;object-fit:cover}
   .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .fig.sq img{aspect-ratio:3/4;object-fit:cover}
-  .end-exit{margin-top:56px;margin-left:80px;display:inline-flex;align-items:center;gap:14px;background:#1f9d55;color:#fff;border-radius:3px;padding:14px 20px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+  .end-exit{margin-top:56px;margin-left:0;display:inline-flex;align-items:center;gap:14px;background:#1f9d55;color:#fff;border-radius:3px;padding:14px 20px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
   .end-exit svg{width:26px;height:26px}
   @media (max-width:900px){
     .brief,.meta-steps,.why,.end-exit{margin-left:0}
@@ -297,11 +298,11 @@
   /* v2 additions */
   .hero-photo{margin-top:clamp(28px,4vh,48px)}
   .hero-photo .fig img{aspect-ratio:auto}
-  .day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:56px;margin-left:80px}
+  .day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:56px;margin-left:0}
   .day div{border-radius:3px;aspect-ratio:5/3;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3;color:#fff}
   .day small{opacity:.85}
   .day b{font-weight:500;font-size:13px}
-  .day-cap{margin-left:80px;margin-top:10px;font-size:14px;color:var(--muted)}
+  .day-cap{margin-left:0;margin-top:10px;font-size:14px;color:var(--muted)}
   .viewer{margin-top:56px}
   .v-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
   .v-tabs button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
@@ -320,7 +321,7 @@
   .v-dots{display:flex;gap:6px;margin-left:auto}
   .v-dots i{width:22px;height:3px;background:var(--line);border-radius:2px;cursor:pointer}
   .v-dots i.on{background:var(--ink)}
-  .lang{list-style:none;margin-top:56px;margin-left:80px;border-top:1px solid var(--line)}
+  .lang{list-style:none;margin-top:56px;margin-left:0;border-top:1px solid var(--line)}
   .lang li{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
   .lang li b{font-weight:500}
   .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid rgba(0,0,0,.08)}
@@ -367,7 +368,7 @@
   .call .arrow{font-size:12px}
   .stairs{background:var(--ink);color:var(--bg);border:1px solid var(--ink);font-size:17px}
   
-  .st-note{margin-top:16px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .st-note{margin-top:16px;font-size:14px;color:var(--muted)}
   /* staircase book */
   .stage .v-tabs{justify-content:center;margin-bottom:22px}
   .stage .v-tabs button{border-color:var(--line);color:inherit;font:inherit;font-size:15px}
@@ -400,7 +401,7 @@
   /* ---------- structure explorer ---------- */
   .xp{text-align:left;padding:clamp(20px,3vw,32px)}
   .xp-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-  .xp-h{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+  .xp-h{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;color:var(--ink)}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;padding:4px;gap:4px}
   .seg button,.views button{font:inherit;font-size:16px;background:none;border:0;color:inherit;padding:8px 16px;border-radius:4px;cursor:pointer}
   .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -435,7 +436,7 @@
 <div class="id">
   <a href="../" aria-label="Vivian H. Min, home">Vivian H. Min</a>
   <span>Elevating My Design</span>
-  <span class="disc">Zine · Paper engineering</span>
+  <span class="disc">Handmade zine</span>
 </div>
 
 <button class="theme" id="theme" aria-label="Switch to dark mode">
@@ -445,12 +446,12 @@
 
 <main>
   <header class="head">
-    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <p class="crumb rise"><a href="../#work">Work</a></p>
     <h1 class="rise">Elevating My Design</h1>
     <p class="lede rise">A handmade zine that explains how my design mind works to readers who aren’t designers. You open the pink elevator doors, the elevator never comes, so you take the stairs: five floors up show how I learn, five floors down show how I apply it.</p>
     <dl class="meta" id="meta">
       <div><dt>Role</dt><dd>Concept, illustration, paper engineering &amp; making</dd></div>
-      <div><dt>Year</dt><dd>Fall 2026 · Design Minds, CMU</dd></div>
+      <div><dt>Year</dt><dd>Fall 2026, Design Minds, CMU</dd></div>
       <div><dt>Deliverables</dt><dd>Handmade tunnel zine (under 750 words), online flip-through</dd></div>
       <div><dt>Tools</dt><dd>Illustrator, ChatGPT, paper, board &amp; glue</dd></div>
     </dl>
@@ -498,7 +499,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">01</span>
       <h2>The brief</h2>
       <div class="txt">
         <p>Look inward: how does my design mind actually work? Then make it understandable to someone who has never studied design, in something they can hold.</p>
@@ -506,16 +506,14 @@
       </div>
     </div>
     <div class="brief rise">
-      <small>Assignment</small>
-      <p>Design and produce a zine to present our unique perspective on design: reflect on how our design mind works, sketch a compelling way to share it, and make it.</p>
-      <ul><li>Accessible to a non-expert reader</li><li>Visually engaging</li><li>No more than 750 words</li></ul>
+            <p>Design and produce a zine to present our unique perspective on design: reflect on how our design mind works, sketch a compelling way to share it, and make it.</p>
+      <p class="req">It had to be accessible to a non-expert reader, visually engaging, and no more than 750 words.</p>
       <p class="due">Due December 7, 2026</p>
     </div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">02</span>
       <h2>The elevator never comes</h2>
       <div class="txt">
         <p>I started with diving. I'm afraid of deep water, and design often feels the same: I don't begin certain, I step into what feels uncomfortable and learn by going in. The first title was <em>The Deep End of My Design Mind</em>, a rabbit hole you fall into.</p>
@@ -524,15 +522,14 @@
       </div>
     </div>
     <div class="meta-steps rise">
-      <div><small>First idea</small><b><s>Diving in</s></b><p>The deep end. Fear, then curiosity. A hole you fall into.</p></div>
-      <div><small>Turn</small><b><s>The elevator</s></b><p>Design as elevation. But an elevator carries you; you don't climb.</p></div>
-      <div><small>Final</small><b>The stairs</b><p>The elevator never comes, so you walk. Every floor is a step in how I think.</p></div>
+      <div><b><s>Diving in</s></b><p>The deep end. Fear, then curiosity. A hole you fall into.</p></div>
+      <div><b><s>The elevator</s></b><p>Design as elevation. But an elevator carries you; you don't climb.</p></div>
+      <div><b>The stairs</b><p>The elevator never comes, so you walk. Every floor is a step in how I think.</p></div>
     </div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">03</span>
       <h2>Anatomy of the book</h2>
       <div class="txt">
         <p>The book reads like a building. The middle is the elevator shaft: you look into it through the pink doors, and it stays empty, because that's the ride that never comes.</p>
@@ -542,7 +539,7 @@
 
     <div class="bldg rise" aria-label="Section view of the book as a building">
       <div class="wing up">
-        <header><small>Outside wall · Up</small><b>On My Way Up</b><span>Design in the Making</span></header>
+        <header><b>On My Way Up</b><span>Design in the Making</span></header>
         <div class="fl"><span class="n">5F</span><div><b>ELEVATION</b><i>Discovering a new perspective.</i></div></div>
         <div class="fl"><span class="n">4F</span><div><b>EXPERIMENT</b><i>Learning through making and remaking.</i></div></div>
         <div class="fl"><span class="n">3F</span><div><b>DISCOMFORT</b><i>Embracing the unfamiliar.</i></div></div>
@@ -555,7 +552,7 @@
         <div class="door"><em>Cover</em><span></span><span></span></div>
       </div>
       <div class="wing down">
-        <header><small>Outside wall · Down</small><b>On My Way Down</b><span>Design in Action</span></header>
+        <header><b>On My Way Down</b><span>Design in Action</span></header>
         <div class="fl"><span class="n">5F</span><div><b>REFRAME</b><i>Seeing the familiar in a new way.</i></div></div>
         <div class="fl"><span class="n">4F</span><div><b>APPLY</b><i>Turning ideas into action.</i></div></div>
         <div class="fl"><span class="n">3F</span><div><b>ADAPT</b><i>Finding what works by embracing change.</i></div></div>
@@ -596,7 +593,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">04</span>
       <h2>Visual language</h2>
       <div class="txt">
         <p>The look started from <em>The Grand Budapest Hotel</em>: a pink hotel facade, bellhops in purple uniforms, a service elevator and floor signs set in Futura. It already felt like a building you could walk through.</p>
@@ -608,7 +604,7 @@
       <li class="rise"><b>Two walls, one palette, flipped</b><span>Going up: <i class="sw" style="background:#8ed3d3"></i>teal wall, <i class="sw" style="background:#f6b8d4"></i>pink stairs. Going down: pink wall, teal stairs. The same building, seen from the other side.</span></li>
       <li class="rise"><b>The traveler</b><span>A bellhop with a bun and a backpack, a smiley charm swinging from it. She walks every floor, so the reader always has someone to follow.</span></li>
       <li class="rise"><b>The window</b><span>Every floor has one window with one line of text. The sky inside changes from floor to floor, so the climb also feels like time passing.</span></li>
-      <li class="rise"><b>Floor plates</b><span>Each stage is a numbered sign, like the plates beside a real elevator: teal frames on the way up, red on the way down.</span></li>
+      <li class="rise"><b>Floor plates</b><span>Each stage is a numbered sign, like the plates beside an elevator door: teal frames on the way up, red on the way down.</span></li>
       <li class="rise"><b>The directory</b><span>Borrowed from building signage. Before you climb, the cover tells you every floor you'll pass, so a non-designer knows the whole route up front.</span></li>
     </ul>
     <div class="day rise" aria-hidden="true">
@@ -623,7 +619,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">05</span>
       <h2>Why this shape</h2>
       <div class="txt">
         <p>For a non-expert reader, I didn't want to explain my process in a list. I wanted them to walk it. Every choice in the form says something about how I design.</p>
@@ -634,17 +629,16 @@
       <li class="rise"><b>An empty elevator, because there's no shortcut</b><p>The shaft in the middle is the obvious way up, and it never arrives. Good ideas don't come delivered; you have to climb to them.</p></li>
       <li class="rise"><b>Stairs, because it's step by step</b><p>Each floor is one fold of the accordion. You can't skip a floor, the same way I can't skip noticing, questioning or remaking.</p></li>
       <li class="rise"><b>Outside, not inside</b><p>The story is on the outer walls, so you turn the book in your hands to read it. Moving around the object is moving through the process.</p></li>
-      <li class="rise"><b>Up, then down</b><p>Going up is learning. Coming down is applying it, for real people and real problems. Design only matters once it comes back to the ground floor.</p></li>
+      <li class="rise"><b>Up, then down</b><p>Going up is learning. Coming down is applying it, for the people and problems around me. Design only matters once it comes back to the ground floor.</p></li>
       <li class="rise"><b>Back where you started</b><p>The last floor is the same 1F you entered from. The building hasn't changed; the person walking out has. <em>Same world, different perspective.</em></p></li>
     </ol>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">06</span>
       <h2>Making it</h2>
       <div class="txt">
-        <p>I planned the floors by hand, drafted one module in Illustrator and tested the structure in plain paper before cutting the real thing.</p>
+        <p>I planned the floors by hand, drafted one module in Illustrator and tested the structure in plain paper before cutting the final boards.</p>
         <p>The paper prototype answered the hard question: whether the folded walls could hold the frames apart and still collapse flat. Then came scoring, cutting and gluing, and test prints of the walls.</p>
       </div>
     </div>
@@ -665,12 +659,11 @@
       </div>
     </div>
     <blockquote class="pull rise">The elevator never came. That's the point. I took the stairs, and the view at the top was worth every floor.</blockquote>
-    <div class="end-exit rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="M8 21l3-6 3 2v4M11 15l1-5 4 3h3M12 10l-4 1-2 3"/></svg>The final exit · Same world. Different perspective.</div>
   </section>
 
   <nav class="pn" aria-label="More work">
-    <a href="15-weeks-of-design.html"><small>← Previous</small><b>15 Weeks of Design</b></a>
-    <a class="nx" href="art-of-being-bothered.html"><small>Next →</small><b>The Art of Being Bothered</b></a>
+    <a href="15-weeks-of-design.html"><small>Previous</small><b>15 Weeks of Design</b></a>
+    <a class="nx" href="art-of-being-bothered.html"><small>Next</small><b>The Art of Being Bothered</b></a>
   </nav>
 </main>
 <script>
@@ -747,7 +740,7 @@
 
 
 <footer class="contact" id="contact">
-  <h2><em>Day or night,</em> let’s connect the dots.</h2>
+  <h2>Day or night, let’s connect the dots.</h2>
   <ul>
     <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>

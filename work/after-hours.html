@@ -81,7 +81,7 @@
 
   /* ---------- numbered sections: no. | title | text ---------- */
   .sec{padding-top:clamp(120px,20vh,200px)}
-  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
   .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
   .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
     font-variation-settings:'opsz' 60}
@@ -93,7 +93,7 @@
   .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
 
   blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
-    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+    margin-top:56px;max-width:26em;margin-left:0}
   blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
 
   /* stat rows */
@@ -103,7 +103,7 @@
   .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
 
   /* constraints list */
-  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
   .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
   .list .d{color:var(--muted)}
@@ -137,7 +137,7 @@
   .lb.on{opacity:1;pointer-events:auto}
   .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise{}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 
@@ -255,18 +255,18 @@
     <h1 id="fr-h" class="sentence rise"><small>My life in one sentence.</small>I live to travel, <b>take pictures</b> and pine over art, food and coffee, maybe <b>collecting magnets</b> and staring at dogs along the way.</h1>
     <figure class="rise">
       <img src="after-hours/fridge.webp" alt="My refrigerator door covered in about 250 travel magnets from around the world" width="615" height="1384">
-      <figcaption><b>01 · Magnets</b><span>About 250 so far, one from almost every trip.</span></figcaption>
+      <figcaption><b>Magnets</b><span>About 250 so far, one from almost every trip.</span></figcaption>
     </figure>
   </section>
 
   <section class="rolls" aria-labelledby="ro-h">
-    <p class="rolls-cap rise"><b id="ro-h">02 · Film</b><span>One roll per country. Scroll over each strip to unroll it, and click a frame to open it.</span></p>
+    <p class="rolls-cap rise"><b id="ro-h">Film</b><span>One roll per country. Scroll over each strip to unroll it, and click a frame to open it.</span></p>
     <div id="rolls"></div>
   </section>
 </main>
 
 <footer class="contact" id="contact">
-  <h2><em>Day or night,</em> let’s connect the dots.</h2>
+  <h2>Day or night, let’s connect the dots.</h2>
   <ul>
     <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>

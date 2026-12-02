@@ -81,7 +81,7 @@
 
   /* ---------- numbered sections: no. | title | text ---------- */
   .sec{padding-top:clamp(120px,20vh,200px)}
-  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
   .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
   .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
     font-variation-settings:'opsz' 60}
@@ -93,7 +93,7 @@
   .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
 
   blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
-    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+    margin-top:56px;max-width:26em;margin-left:0}
   blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
 
   /* stat rows */
@@ -103,7 +103,7 @@
   .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
 
   /* constraints list */
-  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
   .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
   .list .d{color:var(--muted)}
@@ -137,7 +137,7 @@
   .lb.on{opacity:1;pointer-events:auto}
   .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise{}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 
@@ -168,14 +168,14 @@
   .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
   .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
   .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
-  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
   .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
   .shift .ar{color:var(--muted)}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:0}
   .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
   .flow i{font-style:normal;color:var(--muted);align-self:center}
-  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:0;max-width:22em}
   .end span{display:block}
   .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
   @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
@@ -198,13 +198,13 @@
 
 <main>
   <header class="head">
-    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <p class="crumb rise"><a href="../#work">Work</a></p>
     <h1 class="rise">End Child Marriage, Before It Ends Childhood</h1>
     <p class="lede rise">A one-minute animated video on child marriage for UN Sustainable Development Goal 5, Gender Equality. A birthday cake carries the story from celebration to a childhood cut short, and it ends with a clear next step. It was my first video, and it taught me to communicate by removing, not adding.</p>
     <dl class="meta" id="meta">
       <div><dt>Role</dt><dd>Designer &amp; animator</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Context</dt><dd>CMU · MA Studio I</dd></div>
+      <div><dt>Context</dt><dd>CMU, MA Studio I</dd></div>
       <div><dt>Tools</dt><dd>Illustrator, After Effects, Firefly</dd></div>
     </dl>
   </header>
@@ -213,7 +213,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">01</span>
       <h2>From one frame to sixty seconds</h2>
       <div class="txt">
         <p>My last project was a poster: one frame to get someone's attention. This time I had 45–60 seconds, plus motion, sound and time, to turn a global issue into something people could understand and remember.</p>
@@ -224,7 +223,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">02</span>
       <h2>Restarting from the right place</h2>
       <div class="txt">
         <p>I was assigned Goal 10, Reduced Inequalities, and narrowed it with a Lotus Flower exercise toward women and immigrants. Midway, I realized I had misread the brief: the video had to start from the UN's own goals, targets and data, not from an outside organization.</p>
@@ -243,7 +241,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">03</span>
       <h2>Storyboards that were too ambitious</h2>
       <div class="txt">
         <p>My first idea followed one circle through every scene (ball, clock, wedding ring, globe, legal seal), morphing continuously. Seventeen scenes later, I had a storyboard I could never animate after a week of learning After Effects.</p>
@@ -262,7 +259,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">04</span>
       <h2>Mood, figures and sound</h2>
       <div class="txt">
         <p>The video is about girls who should be seen as girls, not brides, so the tone had to feel youthful. I collected references for the mood, simple human figures, hand-drawn lines and a call to action, then drew a new storyboard and planned sound for every scene: children laughing, a pencil, a thud, pages flipping, a single drop of water.</p>
@@ -285,7 +281,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">05</span>
       <h2>What the first animatic told me</h2>
       <div class="txt">
         <ul>
@@ -301,7 +296,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">06</span>
       <h2>A birthday cake</h2>
       <div class="txt">
         <p>Everyone has birthdays. The cake became the main device for time: the camera moves in while the candle counts 12, 13, 14, 15, 16, then a veil falls over the girl, and the bright celebration turns muted and restrained.</p>
@@ -327,7 +321,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">07</span>
       <h2>Can it work without words?</h2>
       <div class="txt">
         <p>In the last review I stopped asking how to polish transitions and started asking whether each scene needed to exist. The test became simple: the story should make sense with the sound off.</p>
@@ -344,11 +337,10 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">08</span>
       <h2>Polishing by removing</h2>
       <div class="txt">
         <p>The final rounds were mostly subtraction. I switched the serious scenes to the plain sans serif from the marriage papers, turned the background warm yellow as the veil lifts, removed the balloons, and took most of the text off screen so it no longer repeated the narration.</p>
-        <p>Even "Make a wish" had to go: on its own it read like the Make-A-Wish charity. And the ending still bothered me: it built empathy, but didn't give it anywhere to go. So the last edit closes a dark circle around the cake (the loophole) until childhood disappears, then points to a real next step.</p>
+        <p>Even "Make a wish" had to go: on its own it read like the Make-A-Wish charity. And the ending still bothered me: it built empathy, but didn't give it anywhere to go. So the last edit closes a dark circle around the cake (the loophole) until childhood disappears, then points to a concrete next step.</p>
       </div>
     </div>
     <p class="end rise"><span>“Let children be children.</span><span>Together, let's close the loopholes.</span><span>End child marriage before it ends childhood.”</span><small>LEARN MORE. TAKE ACTION. GIRLSNOTBRIDES.ORG</small></p>
@@ -356,7 +348,6 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no"></span>
       <h2>Change early, then commit</h2>
       <div class="txt">
         <p>This project changed direction many times, and at first that felt like losing progress. I learned the opposite: the moment something feels wrong is the cheapest moment to change it. Waiting just means polishing something that isn't working.</p>
@@ -366,13 +357,13 @@
   </section>
 
   <nav class="pn" aria-label="More work">
-    <a href="attention-please.html"><small>← Previous</small><b>Attention, Please!</b></a>
-    <a class="nx" href="art-of-being-bothered.html"><small>Next →</small><b>The Art of Being Bothered</b></a>
+    <a href="attention-please.html"><small>Previous</small><b>Attention, Please!</b></a>
+    <a class="nx" href="art-of-being-bothered.html"><small>Next</small><b>The Art of Being Bothered</b></a>
   </nav>
 </main>
 
 <footer class="contact" id="contact">
-  <h2><em>Day or night,</em> let’s connect the dots.</h2>
+  <h2>Day or night, let’s connect the dots.</h2>
   <ul>
     <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>

@@ -81,7 +81,7 @@
 
   /* ---------- numbered sections: no. | title | text ---------- */
   .sec{padding-top:clamp(120px,20vh,200px)}
-  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
   .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
   .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
     font-variation-settings:'opsz' 60}
@@ -93,7 +93,7 @@
   .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
 
   blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
-    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+    margin-top:56px;max-width:26em;margin-left:0}
   blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
 
   /* stat rows */
@@ -103,7 +103,7 @@
   .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
 
   /* constraints list */
-  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
   .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
   .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
   .list .d{color:var(--muted)}
@@ -137,7 +137,7 @@
   .lb.on{opacity:1;pointer-events:auto}
   .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise{}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 
@@ -169,10 +169,10 @@
   /* TL;DR */
   .tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(72px,12vh,120px)}
   .tldr div{border-top:1px solid var(--ink);padding-top:14px}
-  .tldr b{display:block;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .tldr b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
   .tldr p{font-size:16px;line-height:1.45}
   /* bars */
-  .bars{margin-top:56px;margin-left:80px;display:grid;gap:18px;max-width:760px}
+  .bars{margin-top:56px;margin-left:0;display:grid;gap:18px;max-width:760px}
   .bar-row{display:grid;grid-template-columns:200px minmax(0,1fr) 52px;gap:16px;align-items:center;font-size:16px}
   .bar-row .track{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
   .bar-row .track i{display:block;height:100%;width:0;background:var(--ink);border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -233,16 +233,16 @@
   .pair-h h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;line-height:1.1;margin-right:auto}
   .pair-h .dem{font-size:14px;color:var(--muted)}
   .pair-h .dem b{color:var(--ink);font-weight:600}
-  .pair-h .st{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
-  .pair-h .st.shipped{background:#dff3e6;color:#17663a}
-  .pair-h .st.deferred{background:#f1eee8;color:#6d6a64}
+  .pair-h .st{font-size:14px;color:var(--muted)}
+  .pair-h .st.shipped{color:var(--ink);font-weight:600}
+  
   .phones.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
   .phones.pair .crop{width:min(100%,330px);aspect-ratio:405/520;overflow:hidden;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
   .phones.pair .clip{width:100%}
   .phones.pair figcaption b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .phones.pair figure:last-child figcaption b{color:var(--ink)}
-  :root[data-theme="dark"] .pair-h .st.shipped{background:#173a26;color:#8fe0b2}
-  :root[data-theme="dark"] .pair-h .st.deferred{background:#2a2926;color:#b9b6b0}
+  
+  
   /* decision table */
   .decide{width:calc(100% - 80px);margin:56px 0 0 80px;border-collapse:collapse;font-size:16px}
   .decide th{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 12px 0;border-bottom:1px solid var(--ink)}
@@ -325,7 +325,7 @@
 
 <main>
   <header class="head">
-    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <p class="crumb rise"><a href="../#work">Work</a></p>
     <h1 class="rise">Panopto: Player Customization</h1>
     <p class="lede rise">Our largest enterprise customer in Asia-Pacific watched Panopto recordings on their phones, but the video player was designed for laptops, and they were ready not to renew. I led the research and delivery with the US product team, shipped two mobile fixes to every customer, and kept the $400K contract.</p>
     <dl class="meta" id="meta">
@@ -352,7 +352,6 @@
   <!-- 01 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">01</span>
       <h2>A player built for laptops, watched on phones</h2>
       <div class="txt">
         <p>Panopto turns recorded lectures and meetings into something people can search and rewatch. Its player was designed around desktop viewing in its biggest markets, and there it worked.</p>
@@ -369,10 +368,9 @@
   <!-- 02 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">02</span>
       <h2>One email doesn’t move a roadmap</h2>
       <div class="txt">
-        <p>Product priorities were set at headquarters for much larger markets. A single angry email from Korea would be read as one customer’s opinion, so before asking for anything, I needed to know whether this was a real pattern, and which part of it mattered most.</p>
+        <p>Product priorities were set at headquarters for much larger markets. A single angry email from Korea would be read as one customer’s opinion, so before asking for anything, I needed to know whether this was a pattern, and which part of it mattered most.</p>
         <p>I logged every player issue the customer had raised and ranked them by how often they came up. Then I surveyed the people who actually used and ran the platform, from executives to everyday viewers.</p>
       </div>
     </div>
@@ -392,28 +390,27 @@
   <!-- 03 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">03</span>
       <h2>Three problems, before and after</h2>
       <div class="txt">
         <p>The research narrowed fifteen complaints down to three moments where the mobile player let people down. Each one below plays on a phone: what people struggled with, then what changed.</p>
       </div>
     </div>
     <div class="pair-row rise">
-      <div class="pair-h"><span class="pn">1</span><h3>Videos kept buffering</h3><span class="dem"><b>46%</b> of users asked for this</span><span class="st shipped">Shipped</span></div>
+      <div class="pair-h"><h3>Videos kept buffering</h3><span class="dem"><b>46%</b> of users asked for this</span><span class="st shipped">Shipped</span></div>
       <div class="phones pair">
         <figure><div class="crop"><div class="clip" data-clip="q" role="img" aria-label="Before: the video buffers and settings has only Captions and Speed"><img class="on" src="player-customization/fig/q-before.webp?v=3" alt=""><img src="player-customization/fig/q-before-settings.webp?v=3" alt=""><i class="spin"></i><i class="tap"></i></div></div><figcaption><b>Before</b>Settings offered only captions and speed, with no way to lower quality, so videos buffered and used more data.</figcaption></figure>
         <figure><div class="crop"><div class="clip" data-clip="qa" role="img" aria-label="After: settings has a Quality row; choosing Low switches to 360p"><img class="on" src="player-customization/fig/q-after.webp?v=3" alt=""><img src="player-customization/fig/q-after-settings.webp?v=3" alt=""><img src="player-customization/fig/q-after-quality.webp?v=3" alt=""><span class="toast"></span><i class="tap"></i></div></div><figcaption><b>After</b>A Quality row in the same settings menu: High, Medium, Low or Automatic. Automatic stays the default.</figcaption></figure>
       </div>
     </div>
     <div class="pair-row rise">
-      <div class="pair-h"><span class="pn">2</span><h3>Captions covered the slides</h3><span class="dem"><b>33%</b> of users asked for this</span><span class="st shipped">Shipped</span></div>
+      <div class="pair-h"><h3>Captions covered the slides</h3><span class="dem"><b>33%</b> of users asked for this</span><span class="st shipped">Shipped</span></div>
       <div class="phones pair">
         <figure><div class="crop"><div class="clip" data-clip="c" role="img" aria-label="Before: captions fill the screen and hide the slides"><img class="on" src="player-customization/fig/c-off.webp" alt=""><img src="player-customization/fig/c-before-settings.webp" alt=""><img src="player-customization/fig/c-before.webp" alt=""><i class="tap"></i></div></div><figcaption><b>Before</b>Subtitles kept their desktop size and buried the slides people were trying to read.</figcaption></figure>
         <figure><div class="crop"><div class="clip" data-clip="ca" role="img" aria-label="After: captions sized to the phone, slides stay visible"><img class="on" src="player-customization/fig/c-off.webp" alt=""><img src="player-customization/fig/c-after.webp" alt=""><i class="tap"></i></div></div><figcaption><b>After</b>Caption size now follows the player, so on a phone the slides stay readable.</figcaption></figure>
       </div>
     </div>
     <div class="pair-row rise">
-      <div class="pair-h"><span class="pn">3</span><h3>Finding a moment was guesswork</h3><span class="dem"><b>17%</b> of users asked for this</span><span class="st deferred">Deferred</span></div>
+      <div class="pair-h"><h3>Finding a moment was guesswork</h3><span class="dem"><b>17%</b> of users asked for this</span><span class="st deferred">Deferred</span></div>
       <div class="phones pair">
         <figure><div class="crop"><div class="clip" data-clip="s" role="img" aria-label="Before: jumping around the timeline with no preview"><img class="on" src="player-customization/fig/s-clean.webp?v=3" alt=""><i class="trk"><i class="fill"></i><i class="knob"></i></i><span class="tm">12:00</span><i class="tap"></i></div></div><figcaption><b>Before</b>In a 25-minute lecture, finding one moment meant jumping, checking and jumping again.</figcaption></figure>
         <figure><div class="crop"><div class="clip" data-clip="seek" role="img" aria-label="Concept: dragging the bar shows a thumbnail of each moment"><img class="on" src="player-customization/fig/s-clean.webp?v=3" alt=""><i class="trk"><i class="fill"></i><i class="knob"></i></i><span class="tm">12:00</span><span class="prev"><img src="player-customization/fig/th-b.webp" alt=""><b>12:00</b></span><i class="tap"></i></div></div><figcaption><b>Concept</b>A thumbnail follows your finger along the bar. Logged for the roadmap rather than promised.</figcaption></figure>
@@ -424,7 +421,6 @@
   <!-- 04 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">04</span>
       <h2>Deciding what not to build</h2>
       <div class="txt">
         <p>Fixing all three wasn’t realistic. The request competed with priorities set far from Korea, so the plan had to fit inside them rather than fight them.</p>
@@ -441,7 +437,6 @@
   <!-- 05 -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">05</span>
       <h2>Keeping two time zones moving together</h2>
       <div class="txt">
         <p>The hardest part wasn’t the design; it was keeping a customer in Seoul and a product team in the US moving at the same speed. I ran thirteen weekly alignment meetings, brought in the APAC VP and the Chief Product Officer as sponsors, and gave the customer a checkpoint at every stage so they could see progress before the renewal decision.</p>
@@ -458,7 +453,6 @@
   <!-- Outcome -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no"></span>
       <h2>Outcome</h2>
       <div class="txt">
         <p>Both improvements shipped before the customer’s budgeting deadline, and the contract was renewed. Because they shipped in the core product, every Panopto customer got a better mobile player, not just the one who asked.</p>
@@ -474,10 +468,9 @@
   <!-- Reflection -->
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no"></span>
       <h2>Who and what are we missing?</h2>
       <div class="txt">
-        <p>This started as one customer’s complaint, but the gap it exposed was bigger: products designed for the default market can quietly fail everyone else. What I’d do differently:</p>
+        <p>This started as one customer’s complaint, but the gap it exposed was bigger: products designed for the default market can fail everyone else without anyone noticing. What I’d do differently:</p>
       </div>
     </div>
     <ul class="lessons rise">
@@ -490,12 +483,12 @@
 
   <nav class="pn" aria-label="More work">
     <a href="../#work"><small>← Back</small><b>All work</b></a>
-    <a class="nx" href="attention-please.html"><small>Next →</small><b>Attention, Please!</b></a>
+    <a class="nx" href="attention-please.html"><small>Next</small><b>Attention, Please!</b></a>
   </nav>
 </main>
 
 <footer class="contact" id="contact">
-  <h2><em>Day or night,</em> let’s connect the dots.</h2>
+  <h2>Day or night, let’s connect the dots.</h2>
   <ul>
     <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
