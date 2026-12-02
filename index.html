@@ -80,8 +80,9 @@
   .face svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .face .pupil{fill:var(--ink);transition:fill .45s ease}
   .face .glint{fill:var(--bg);transition:fill .45s ease}
-  .hello{font-family:var(--serif);font-weight:300;font-size:clamp(44px,min(5.6vw,9vh),90px);line-height:1;letter-spacing:-.035em;
-    font-variation-settings:'opsz' 72;margin-bottom:clamp(14px,2vh,28px)}
+  @font-face{font-family:'Cutive';src:url(new/assets/fonts/cutive.ttf) format('truetype');font-display:swap}
+  .hello{font-family:'American Typewriter','Cutive',serif;font-weight:400;font-size:clamp(40px,min(5.2vw,8.4vh),84px);line-height:1.05;letter-spacing:0;
+    margin-bottom:clamp(14px,2vh,28px)}
   .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.8vw,4.3vh),44px);line-height:1.14;letter-spacing:-.025em;font-variation-settings:'opsz' 60;max-width:24em}
   .lede b{font-weight:600;letter-spacing:-.02em}
 
@@ -522,6 +523,7 @@
     }, delay);
   }
   type(GREET[root.dataset.time], 300);
+  if (document.fonts) document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
 
 
   /* where I am: Pittsburgh, with my local time */

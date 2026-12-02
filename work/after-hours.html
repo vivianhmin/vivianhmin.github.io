@@ -235,6 +235,20 @@
     .roll-body{margin-right:calc(-1 * var(--pad))}
     .roll-head{flex-wrap:wrap;gap:4px 12px}
   }
+
+  /* ---------- night to morning sky, top to bottom ---------- */
+  html{background:#cfe3f5}
+  body{background:linear-gradient(180deg,#101a42 0%,#1b2758 14%,#26366e 24%,#5a4a86 36%,#c9789c 46%,#f08a9c 52%,#fbc6a2 62%,#f9e2c4 70%,#9cc0ea 82%,#5f8bcb 92%,#9cc0ea 100%) no-repeat;background-size:100% 100%;min-height:100vh}
+  .fridge{--ink:#eef1ff;--muted:#aab3d6;color:#eef1ff}
+  .fridge img{filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
+  .rolls{--ink:#141414;--muted:#3d4256;--line:rgba(20,20,20,.18);color:#141414}
+  .rolls-cap{--ink:#eef1ff;--muted:#aab3d6}
+  .rolls h2.group:first-of-type{color:#eef1ff}
+  html.ah-night .theme svg{color:#eef1ff}
+  html:not(.ah-night) .id span{color:#3d4256}
+  html.ah-night .id,html.ah-night .id a{color:#eef1ff}
+  html.ah-night .id span{color:#aab3d6}
+  html.ah-night .theme{color:#eef1ff}
 </style>
 </head>
 <body>
@@ -381,6 +395,13 @@
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+<script>
+(() => {
+  const fr=document.querySelector('.fridge'), r=document.documentElement;
+  const upd=()=>r.classList.toggle('ah-night', (scrollY+60)/document.body.scrollHeight < .40);
+  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
 })();
 </script>
 </body>
