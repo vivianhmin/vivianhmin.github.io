@@ -198,11 +198,10 @@
   .roll-body{position:relative;display:flex;align-items:center;margin-right:-96px}
   /* black 35mm canister + black film; only the lettering carries the continent colour */
   .roll.asia{--acc:#f2c94c;--tin:#f6b21b}.roll.us{--acc:#7fb2ff;--tin:#3f86e8}.roll.eu{--acc:#5fd39b;--tin:#33b06a}.roll.me{--acc:#f0a46a;--tin:#ee7f3a}
-  .can{position:relative;z-index:2;flex:none;width:calc(var(--h) * .79);height:calc(var(--h) * 1.65);margin-right:calc(var(--h) * -.115);
-    filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))}
-  .can svg{display:block;width:100%;height:100%;overflow:visible}
-  .can .tin{fill:var(--tin)}
-  .can .cty{fill:#15120e;font-family:var(--sans);font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+  .can{position:relative;z-index:2;flex:none;height:calc(var(--h) * 1.62);aspect-ratio:192/376;margin-right:calc(var(--h) * -.06);
+    filter:drop-shadow(0 14px 16px rgba(0,0,0,.3)) drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+  .can img,.can svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .can .cty{fill:#1a140d;font-family:var(--sans);font-weight:800;letter-spacing:.01em;mix-blend-mode:multiply;opacity:.94}
   .lane{position:relative;flex:1;min-width:0;height:var(--h);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;
     -webkit-mask:linear-gradient(90deg,#000 calc(100% - 80px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 80px),transparent)}
   .lane::-webkit-scrollbar{display:none}
@@ -316,45 +315,19 @@
   GROUPS[2].rolls.forEach(r => { r.kind = 'eu'; });
   GROUPS[3].rolls.forEach(r => { r.kind = 'me'; });
   const PHOTOS = GROUPS.flatMap(g => g.rolls.flatMap(r => r.photos));
-  /* a 35mm canister drawn in SVG: silver end caps, spool knob, glossy black body, velvet light-trap lip.
-     the country name is printed vertically, the way it runs on a real canister */
+  /* a real 35mm canister photo (one per continent colour); only the country name is printed on it, turned 90° */
   const canSVG = r => {
-    // country name only, printed big and turned 90° like the brand on a real canister; long names split into two lines
-    const room = 142, words = r.name.toUpperCase().split(' ');
+    const room = 262, words = r.name.toUpperCase().split(' ');
     const lines = words.length > 1 && r.name.length > 9 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : [words.join(' ')];
     const longest = Math.max(...lines.map(l => l.length));
-    const fs = Math.min(36, Math.max(lines.length > 1 ? 22 : 24, room / (longest * .7)));
-    const lh = fs * .98, y0 = 50 - (lines.length - 1) * lh / 2;
+    const fs = Math.min(lines.length > 1 ? 54 : 70, Math.max(lines.length > 1 ? 40 : 44, room / (longest * .7)));
+    const lh = fs * .96, x0 = 95, yc = 202, top = -(lines.length - 1) * lh / 2;
     const txt = lines.map((l, i) => {
       const fit = l.length * fs * .7 > room ? ` textLength="${room}" lengthAdjust="spacingAndGlyphs"` : '';
-      return `<text class="cty" x="119" y="${(y0 + i * lh).toFixed(1)}" text-anchor="middle" dominant-baseline="central" style="font-size:${fs.toFixed(1)}px"${fit}>${l}</text>`;
+      return `<text x="${yc}" y="${(-x0 + top + i * lh).toFixed(1)}" text-anchor="middle" dominant-baseline="central" style="font-size:${fs.toFixed(1)}px"${fit}>${l}</text>`;
     }).join('');
-    const ribs = Array.from({ length: 6 }, (_, i) => `<line x1="${41 + i * 3.6}" y1="9" x2="${41 + i * 3.6}" y2="21"/>`).join('');
-    return `<svg viewBox="0 0 110 230" preserveAspectRatio="xMidYMid meet">
-      <ellipse cx="52" cy="224" rx="44" ry="4" fill="rgba(0,0,0,.2)"/>
-      <rect x="86" y="46" width="16" height="142" rx="6" fill="url(#cFelt)"/>
-      <rect x="9" y="28" width="82" height="182" class="tin"/>
-      <g transform="rotate(90 50 50) translate(0 0)">${txt}</g>
-      <rect x="9" y="28" width="82" height="182" fill="url(#cShade)"/>
-      <rect x="9" y="28" width="82" height="182" fill="url(#cShadeV)"/>
-      <rect x="5" y="200" width="90" height="15" rx="5" fill="url(#cCap)"/>
-      <rect x="5" y="200" width="90" height="2" rx="1" fill="rgba(255,255,255,.18)"/>
-      <rect x="40" y="214" width="20" height="6" rx="1.5" fill="url(#cCap)"/>
-      <rect x="5" y="21" width="90" height="15" rx="5" fill="url(#cCap)"/>
-      <rect x="5" y="33.5" width="90" height="2" rx="1" fill="rgba(0,0,0,.45)"/>
-      <rect x="38" y="7" width="24" height="15" rx="3" fill="url(#cCap)"/>
-      <g stroke="rgba(255,255,255,.08)" stroke-width="1">${ribs}</g>
-      <ellipse cx="50" cy="7.5" rx="12" ry="2" fill="#3a3a3a"/>
-    </svg>`;
+    return `<img src="after-hours/can-${r.kind}.webp" alt="" draggable="false"><svg viewBox="0 0 192 376"><g class="cty" transform="rotate(90)">${txt}</g></svg>`;
   };
-  if (!document.getElementById('canDefs')) document.body.insertAdjacentHTML('afterbegin', `<svg id="canDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <linearGradient id="cShade" x1="0" x2="1"><stop offset="0" stop-color="rgba(0,0,0,.55)"/><stop offset=".1" stop-color="rgba(0,0,0,.18)"/><stop offset=".19" stop-color="rgba(255,255,255,.42)"/><stop offset=".25" stop-color="rgba(255,255,255,.1)"/><stop offset=".55" stop-color="rgba(0,0,0,0)"/><stop offset=".85" stop-color="rgba(0,0,0,.22)"/><stop offset="1" stop-color="rgba(0,0,0,.6)"/></linearGradient>
-    <linearGradient id="cShadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(0,0,0,.35)"/><stop offset=".05" stop-color="rgba(0,0,0,0)"/><stop offset=".95" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.35)"/></linearGradient>
-    <linearGradient id="cCap" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".18" stop-color="#2e2e2e"/><stop offset=".26" stop-color="#5a5a5a"/><stop offset=".36" stop-color="#1c1c1c"/><stop offset=".8" stop-color="#161616"/><stop offset="1" stop-color="#030303"/></linearGradient>
-    <linearGradient id="cFelt" x1="0" x2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset=".55" stop-color="#1d1a1a"/><stop offset="1" stop-color="#070707"/></linearGradient>
-    <pattern id="cFeltTex" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="transparent"/><rect width="1" height="1" fill="rgba(255,255,255,.05)"/></pattern>
-    <linearGradient id="cFeltSheen" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".7" stop-color="rgba(255,255,255,.06)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
-  </defs></svg>`);
   const rollHTML = r => `
       <div class="roll ${r.kind} rise" aria-label="${r.name}" role="group">
         <div class="roll-body">
