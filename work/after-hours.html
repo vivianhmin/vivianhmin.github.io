@@ -236,19 +236,22 @@
     .roll-head{flex-wrap:wrap;gap:4px 12px}
   }
 
-  /* ---------- night to morning sky, top to bottom ---------- */
-  html{background:#cfe3f5}
-  body{background:linear-gradient(180deg,#101a42 0%,#1b2758 14%,#26366e 24%,#5a4a86 36%,#c9789c 46%,#f08a9c 52%,#fbc6a2 62%,#f9e2c4 70%,#9cc0ea 82%,#5f8bcb 92%,#9cc0ea 100%) no-repeat;background-size:100% 100%;min-height:100vh}
-  .fridge{--ink:#eef1ff;--muted:#aab3d6;color:#eef1ff}
-  .fridge img{filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
-  .rolls{--ink:#141414;--muted:#3d4256;--line:rgba(20,20,20,.18);color:#141414}
-  .rolls-cap{--ink:#eef1ff;--muted:#aab3d6}
-  .rolls h2.group:first-of-type{color:#eef1ff}
-  html.ah-night .theme svg{color:#eef1ff}
-  html:not(.ah-night) .id span{color:#3d4256}
-  html.ah-night .id,html.ah-night .id a{color:#eef1ff}
-  html.ah-night .id span{color:#aab3d6}
-  html.ah-night .theme{color:#eef1ff}
+  /* ---------- After Hours: night sky with stars ---------- */
+  html{background:#0b1233}
+  body{background:linear-gradient(180deg,#0a1233 0%,#101a42 35%,#1b2758 75%,#26366e 100%) no-repeat;min-height:100vh;
+    --bg:#101a42;--ink:#eef1ff;--muted:#aab3d6;--line:rgba(238,241,255,.18);--soft:rgba(255,255,255,.06);color:#eef1ff;color-scheme:dark}
+  .id,.id a{color:#eef1ff} .id span{color:#aab3d6} .theme,.theme svg{color:#eef1ff}
+  .fridge img{filter:drop-shadow(0 18px 34px rgba(0,0,0,.5))}
+  .stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  main{position:relative;z-index:1}
+  .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.55);
+    opacity:var(--o,.7);animation:twinkle var(--d,4s) ease-in-out var(--w,0s) infinite}
+  .stars i.big{width:3px;height:3px;box-shadow:0 0 10px 2px rgba(220,230,255,.8)}
+  .stars i.big::before,.stars i.big::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1.5px;
+    background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%)}
+  .stars i.big::after{transform:translate(-50%,-50%) rotate(90deg)}
+  @keyframes twinkle{0%,100%{opacity:calc(var(--o,.7) * .25)}50%{opacity:var(--o,.7)}}
+  @media (prefers-reduced-motion: reduce){ .stars i{animation:none} }
 </style>
 </head>
 <body>
@@ -399,9 +402,12 @@
 </script>
 <script>
 (() => {
-  const fr=document.querySelector('.fridge'), r=document.documentElement;
-  const upd=()=>r.classList.toggle('ah-night', (scrollY+60)/document.body.scrollHeight < .40);
-  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  const sky=document.createElement('div'); sky.className='stars'; sky.setAttribute('aria-hidden','true');
+  const n=Math.round(innerWidth*innerHeight/9000);
+  for(let k=0;k<n;k++){ const st=document.createElement('i'); if(Math.random()<.12) st.className='big';
+    st.style.cssText=`left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;--o:${(.35+Math.random()*.6).toFixed(2)};--d:${(2.5+Math.random()*4).toFixed(1)}s;--w:${(-Math.random()*6).toFixed(1)}s`;
+    sky.appendChild(st); }
+  document.body.prepend(sky);
 })();
 </script>
 </body>
