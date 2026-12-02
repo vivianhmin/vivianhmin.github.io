@@ -292,6 +292,46 @@
     .shaft .door em{display:none}
     .phys,.proto,.why li{grid-template-columns:minmax(0,1fr)}
   }
+
+  /* v2 additions */
+  .hero-photo{margin-top:clamp(28px,4vh,48px)}
+  .hero-photo .fig img{aspect-ratio:auto}
+  .day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:56px;margin-left:80px}
+  .day div{border-radius:3px;aspect-ratio:5/3;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3;color:#fff}
+  .day small{opacity:.85}
+  .day b{font-weight:500;font-size:13px}
+  .day-cap{margin-left:80px;margin-top:10px;font-size:14px;color:var(--muted)}
+  .viewer{margin-top:56px}
+  .v-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+  .v-tabs button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+  .v-tabs button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+  .v-tabs .sp{flex:1}
+  .v-stage{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:stretch}
+  .v-img{position:relative;border-radius:4px;overflow:hidden;background:var(--soft);border:1px solid var(--line);aspect-ratio:1601/1330;cursor:zoom-in}
+  .v-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s ease}
+  .v-dir{border-radius:4px;overflow:hidden;background:#0f5257;position:relative}
+  .v-dir img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .v-bar{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:15px}
+  .v-bar button{border:1px solid var(--line);background:none;color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px}
+  .v-bar button:hover{border-color:var(--ink)}
+  .v-bar .t b{font-weight:500;letter-spacing:.08em}
+  .v-bar .t span{color:var(--muted)}
+  .v-dots{display:flex;gap:6px;margin-left:auto}
+  .v-dots i{width:22px;height:3px;background:var(--line);border-radius:2px;cursor:pointer}
+  .v-dots i.on{background:var(--ink)}
+  .lang{list-style:none;margin-top:56px;margin-left:80px;border-top:1px solid var(--line)}
+  .lang li{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+  .lang li b{font-weight:500}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid rgba(0,0,0,.08)}
+  .three{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  @media (max-width:900px){
+    .day,.day-cap,.lang{margin-left:0}
+    .day{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+    .day div{padding:6px;font-size:10px}.day b{font-size:11px}
+    .v-stage{grid-template-columns:minmax(0,1fr)}
+    .v-dir{display:none}
+    .lang li,.three{grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 </head>
 <body>
@@ -311,23 +351,25 @@
   <header class="head">
     <p class="crumb rise"><a href="../#work">← Work</a></p>
     <h1 class="rise">Elevating My Design</h1>
-    <p class="lede rise">A handmade zine about how my design mind works. You open a pink elevator door and wait. The elevator never comes, so you take the stairs: up through how I learn, and back down through how I apply it.</p>
-    <p class="outcome rise"><b>Outcome</b><span>A tunnel book built like a building: an empty elevator shaft in the middle, and two accordion stairwells on the outside that carry the story, five floors up and five floors down.</span></p>
+    <p class="lede rise">A handmade book about how my design mind works. Open the pink doors and wait for the elevator. It never comes, so you take the stairs: five floors up through how I learn, five floors down through how I use it.</p>
+    <p class="outcome rise"><b>Outcome</b><span>A tunnel book built like a building, with ten illustrated floors on its outside walls, two floor directories on the cover and an online version of the same journey.</span></p>
     <dl class="meta" id="meta">
-      <div><dt>Role</dt><dd>Designer, illustrator &amp; maker</dd></div>
+      <div><dt>Role</dt><dd>Concept, illustration, paper engineering &amp; making</dd></div>
       <div><dt>Year</dt><dd>Fall 2026 · Design Minds, CMU</dd></div>
-      <div><dt>Deliverables</dt><dd>A handmade tunnel zine, under 750 words</dd></div>
-      <div><dt>Tools</dt><dd>Illustrator, ChatGPT, paper, board &amp; cloth</dd></div>
+      <div><dt>Deliverables</dt><dd>Handmade tunnel zine (under 750 words), online flip-through</dd></div>
+      <div><dt>Tools</dt><dd>Illustrator, ChatGPT, paper, board &amp; glue</dd></div>
     </dl>
   </header>
+
+  <figure class="rise hero-photo"><div class="fig free"><img src="zine/book-cover.webp" alt="The finished book held open: a red and green frame around pink elevator doors, with the On My Way Down directory on the left flap and On My Way Up on the right" width="810" height="455"></div><figcaption>The finished book. Pink elevator doors in the middle, a floor directory on each side.</figcaption></figure>
 
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">01</span>
       <h2>The brief</h2>
       <div class="txt">
-        <p>The assignment asked us to look inward: how does my design mind actually work, and how could someone who has never studied design understand it in a few minutes, holding it in their hands?</p>
-        <p>The word limit mattered. With 750 words at most, the form had to explain as much as the writing did.</p>
+        <p>Look inward: how does my design mind actually work? Then make it understandable to someone who has never studied design, in something they can hold.</p>
+        <p>With 750 words at most, the form had to explain as much as the writing did.</p>
       </div>
     </div>
     <div class="brief rise">
@@ -341,11 +383,11 @@
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">02</span>
-      <h2>Finding the metaphor</h2>
+      <h2>The elevator never comes</h2>
       <div class="txt">
         <p>I started with diving. I'm afraid of deep water, and design often feels the same: I don't begin certain, I step into what feels uncomfortable and learn by going in. The first title was <em>The Deep End of My Design Mind</em>, a rabbit hole you fall into.</p>
-        <p>But falling is passive, and my process isn't. Turned on its side, the tunnel became a shaft, and the shaft became an elevator. <em>Elevate</em> means to lift something higher, which is what I want design to do.</p>
-        <p>Then the twist: the elevator never arrives. There is no shortcut to a good idea. You take the emergency stairs, one floor at a time.</p>
+        <p>But falling is passive, and my process isn't. Turned upright, the tunnel became a shaft, and the shaft became an elevator. <em>Elevate</em> means to lift something higher, which is what I want design to do.</p>
+        <p>Then the twist: the elevator never arrives. There's no shortcut to a good idea. You take the emergency stairs, one floor at a time.</p>
       </div>
     </div>
     <div class="meta-steps rise">
@@ -355,8 +397,8 @@
     </div>
     <div class="shots">
       <div class="pair">
-        <figure class="rise"><div class="fig free"><img src="zine/sketch-flow.webp" alt="Pencil sketch of three stacked frames, each with a diagonal arrow climbing up and back down" width="1200" height="1600" loading="lazy"></div><figcaption>The first sketch of the reading path: climb up, turn, come back down.</figcaption></figure>
-        <figure class="rise"><div class="fig free"><img src="zine/ref-directory.webp" alt="A building directory sign listing floors from parking to the pool" width="482" height="792" loading="lazy"></div><figcaption>A building directory, the reference for the floor-by-floor signage on the cover.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="zine/sketch-flow.webp" alt="Pencil sketch of three stacked frames, each with a diagonal arrow climbing up and back down" width="1200" height="1600" loading="lazy"></div><figcaption>First sketch of the reading path: climb up, turn, come back down.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="zine/ref-directory.webp" alt="A building directory sign listing floors from parking to the pool" width="482" height="792" loading="lazy"></div><figcaption>A building directory, the reference for the floor directories on the cover.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -364,16 +406,16 @@
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">03</span>
-      <h2>Anatomy of the zine</h2>
+      <h2>Anatomy of the book</h2>
       <div class="txt">
-        <p>The book reads like a building. The middle is the elevator shaft: empty on purpose, because that's the ride that never comes. The story lives on the outside walls, the stairwells.</p>
-        <p>One side is <b>On My Way Up</b>, design in the making: how I learn. The other is <b>On My Way Down</b>, design in action: how I bring what I learned back to the world. Both end on the same ground floor, seen differently.</p>
+        <p>The book reads like a building. The middle is the elevator shaft: you look into it through the pink doors, and it stays empty, because that's the ride that never comes.</p>
+        <p>The story lives on the outside. The left wall is <b>On My Way Up</b>, design in the making: how I learn. The right wall is <b>On My Way Down</b>, design in action: how I bring what I learned back to the world. Both end on the same ground floor, seen differently.</p>
       </div>
     </div>
 
-    <div class="bldg rise" aria-label="Section view of the zine as a building">
+    <div class="bldg rise" aria-label="Section view of the book as a building">
       <div class="wing up">
-        <header><small>Left wall · outside</small><b>On My Way Up</b><span>Design in the Making</span></header>
+        <header><small>Outside wall · Up</small><b>On My Way Up</b><span>Design in the Making</span></header>
         <div class="fl"><span class="n">5F</span><div><b>ELEVATION</b><i>Discovering a new perspective.</i></div></div>
         <div class="fl"><span class="n">4F</span><div><b>EXPERIMENT</b><i>Learning through making and remaking.</i></div></div>
         <div class="fl"><span class="n">3F</span><div><b>DISCOMFORT</b><i>Embracing the unfamiliar.</i></div></div>
@@ -386,7 +428,7 @@
         <div class="door"><em>Cover</em><span></span><span></span></div>
       </div>
       <div class="wing down">
-        <header><small>Right wall · outside</small><b>On My Way Down</b><span>Design in Action</span></header>
+        <header><small>Outside wall · Down</small><b>On My Way Down</b><span>Design in Action</span></header>
         <div class="fl"><span class="n">5F</span><div><b>REFRAME</b><i>Seeing the familiar in a new way.</i></div></div>
         <div class="fl"><span class="n">4F</span><div><b>APPLY</b><i>Turning ideas into action.</i></div></div>
         <div class="fl"><span class="n">3F</span><div><b>ADAPT</b><i>Finding what works by embracing change.</i></div></div>
@@ -394,24 +436,20 @@
         <div class="fl"><span class="n">1F</span><div><b>RETURN</b><i>Same world. Different perspective.</i></div></div>
       </div>
     </div>
-    <div class="bldg-foot"><span>Read bottom to top</span><span>Open the door, wait</span><span>Read top to bottom</span></div>
+    <div class="bldg-foot"><span>Read bottom to top</span><span>Open the doors, wait</span><span>Read top to bottom</span></div>
 
     <div class="phys rise">
-      <svg viewBox="0 0 520 330" role="img" aria-label="Top-down plan of the tunnel book: stacked frames in the middle, accordion walls folding out on both sides, the pink door cover at the front">
-        <!-- frames, back to front -->
-        <g stroke="var(--zt)" stroke-width="5" stroke-linecap="round">
+      <svg viewBox="0 0 520 330" role="img" aria-label="Top-down plan of the tunnel book: six stacked frames in the middle, accordion walls folding out on both sides, the pink door cover at the front">
+        <g stroke="#d8343f" stroke-width="5" stroke-linecap="round">
           <line x1="180" y1="50" x2="340" y2="50"/><line x1="180" y1="92" x2="340" y2="92"/><line x1="180" y1="134" x2="340" y2="134"/>
           <line x1="180" y1="176" x2="340" y2="176"/><line x1="180" y1="218" x2="340" y2="218"/>
         </g>
         <line x1="170" y1="262" x2="350" y2="262" stroke="var(--zp)" stroke-width="8" stroke-linecap="round"/>
         <line x1="260" y1="256" x2="260" y2="268" stroke="var(--zy)" stroke-width="2"/>
-        <!-- accordion walls -->
-        <polyline points="180,262 148,240 180,218 148,197 180,176 148,155 180,134 148,113 180,92 148,71 180,50" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
-        <polyline points="340,262 372,240 340,218 372,197 340,176 372,155 340,134 372,113 340,92 372,71 340,50" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
-        <!-- floor numbers -->
+        <polyline points="180,262 148,240 180,218 148,197 180,176 148,155 180,134 148,113 180,92 148,71 180,50" fill="none" stroke="var(--zt)" stroke-width="2.2" stroke-linejoin="round"/>
+        <polyline points="340,262 372,240 340,218 372,197 340,176 372,155 340,134 372,113 340,92 372,71 340,50" fill="none" stroke="var(--zpd)" stroke-width="2.2" stroke-linejoin="round"/>
         <g text-anchor="end"><text x="140" y="244">1F</text><text x="140" y="201">2F</text><text x="140" y="159">3F</text><text x="140" y="117">4F</text><text x="140" y="75">5F</text></g>
         <g><text x="380" y="244">1F</text><text x="380" y="201">2F</text><text x="380" y="159">3F</text><text x="380" y="117">4F</text><text x="380" y="75">5F</text></g>
-        <!-- arrows -->
         <path d="M112 250 V70" stroke="var(--zt)" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
         <path d="M408 70 V250" stroke="var(--zpd)" stroke-width="1.4" fill="none" marker-end="url(#ah2)"/>
         <defs>
@@ -422,23 +460,76 @@
         <text x="260" y="154" text-anchor="middle" class="lbl">Shaft</text>
         <text x="260" y="168" text-anchor="middle">empty, by design</text>
         <text x="260" y="30" text-anchor="middle">Frames, stacked front to back</text>
-        <text x="260" y="292" text-anchor="middle" class="lbl">Cover: pink elevator door</text>
+        <text x="260" y="292" text-anchor="middle" class="lbl">Cover: pink elevator doors</text>
         <text x="260" y="310" text-anchor="middle">You look in from here</text>
       </svg>
       <ul class="spec">
-        <li><span>View</span><span>From above: the book stands open like a tunnel</span></li>
-        <li><span>Floor module</span><span>18 × 14 cm, folded in the middle</span></li>
-        <li><span>Per wall</span><span>5 modules, one per floor</span></li>
-        <li><span>Glue flaps</span><span>1.5 cm, joining each module to a frame</span></li>
-        <li><span>Frames</span><span>Cut board wrapped in teal cloth</span></li>
-        <li><span>Story</span><span>On the outside of the walls, not inside</span></li>
+        <li><span>Six frame tiers</span><span>Aligned openings that make the depth of the shaft</span></li>
+        <li><span>Five accordion bays</span><span>One floor between each pair of frames, folded across its middle</span></li>
+        <li><span>Two double-sided walls</span><span>Elevator decoration faces in; the staircases face out</span></li>
+        <li><span>Floor module</span><span>18 × 14 cm, with 1.5 cm glue flaps</span></li>
+        <li><span>Cover</span><span>Pink doors, with a directory flap on each side</span></li>
       </ul>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="rise"><div class="fig free"><img src="zine/book-tunnel.webp" alt="Looking through the red frames into the decorated elevator shaft" width="455" height="810" loading="lazy"></div><figcaption>Inside: the frames line up into the elevator shaft.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="zine/book-up.webp" alt="The book stretched open, showing the illustrated floors on the outside wall" width="455" height="810" loading="lazy"></div><figcaption>Outside: each floor folds across its middle as the book opens and closes.</figcaption></figure>
+      </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
       <span class="no">04</span>
+      <h2>Take the stairs</h2>
+      <div class="txt">
+        <p>All ten floors, in the order you read them in the book: up one wall, then down the other. The directory beside each side is printed on the cover flaps.</p>
+      </div>
+    </div>
+    <div class="viewer rise" id="viewer">
+      <div class="v-tabs"><button type="button" data-side="up" aria-pressed="true">↑ On My Way Up</button><button type="button" data-side="down" aria-pressed="false">↓ On My Way Down</button></div>
+      <div class="v-stage">
+        <div class="v-img" id="v-img"><img alt=""></div>
+        <div class="v-dir"><img id="v-dir" src="zine/dir-up.webp" alt="Floor directory for this side"></div>
+      </div>
+      <div class="v-bar">
+        <button type="button" id="v-prev" aria-label="Previous floor">←</button>
+        <button type="button" id="v-next" aria-label="Next floor">→</button>
+        <div class="t" id="v-t" aria-live="polite"></div>
+        <div class="v-dots" id="v-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">05</span>
+      <h2>Visual language</h2>
+      <div class="txt">
+        <p>Each choice had to read at a glance, without a word of explanation.</p>
+      </div>
+    </div>
+    <ul class="lang">
+      <li class="rise"><b>Two walls, one palette, flipped</b><span>Going up: <i class="sw" style="background:#8ed3d3"></i>teal wall, <i class="sw" style="background:#f6b8d4"></i>pink stairs. Going down: pink wall, teal stairs. The same building, seen from the other side.</span></li>
+      <li class="rise"><b>The traveler</b><span>A bellhop with a bun and a backpack, a smiley charm swinging from it. She walks every floor, so the reader always has someone to follow.</span></li>
+      <li class="rise"><b>The window</b><span>Every floor has one window with one line of text. The sky inside changes from floor to floor, so the climb also feels like time passing.</span></li>
+      <li class="rise"><b>Floor plates</b><span>Each stage is a numbered sign, like the plates beside a real elevator: teal frames on the way up, red on the way down.</span></li>
+      <li class="rise"><b>The directory</b><span>Borrowed from building signage. Before you climb, the cover tells you every floor you'll pass, so a non-designer knows the whole route up front.</span></li>
+    </ul>
+    <div class="day rise" aria-hidden="true">
+      <div style="background:linear-gradient(#0e0e22,#2a2a78)"><small>1F</small><b>Night</b></div>
+      <div style="background:linear-gradient(#d675a8,#f6b04a)"><small>2F</small><b>Dawn</b></div>
+      <div style="background:linear-gradient(#3fbcef,#f7c15a)"><small>3F</small><b>Morning</b></div>
+      <div style="background:radial-gradient(circle at 80% 26%,#ffe74a 0 11%,transparent 12%),#43c1f1"><small>4F</small><b>Noon</b></div>
+      <div style="background:#47c4f2"><small>5F</small><b>Open sky</b></div>
+    </div>
+    <p class="day-cap rise">The windows on the way up. Coming down, they run in reverse, back to night on 1F.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">06</span>
       <h2>Why this shape</h2>
       <div class="txt">
         <p>For a non-expert reader, I didn't want to explain my process in a list. I wanted them to walk it. Every choice in the form says something about how I design.</p>
@@ -448,7 +539,7 @@
       <li class="rise"><b>A tunnel, because design is depth</b><p>A tunnel book pulls your eye inward, layer by layer, the way I go deeper into a problem before I answer it. <em>It began as the rabbit hole of the diving idea.</em></p></li>
       <li class="rise"><b>An empty elevator, because there's no shortcut</b><p>The shaft in the middle is the obvious way up, and it never arrives. Good ideas don't come delivered; you have to climb to them.</p></li>
       <li class="rise"><b>Stairs, because it's step by step</b><p>Each floor is one fold of the accordion. You can't skip a floor, the same way I can't skip noticing, questioning or remaking.</p></li>
-      <li class="rise"><b>Outside, not inside</b><p>The story is on the outer walls so you have to turn the book in your hands to read it. Moving around the object is moving through the process.</p></li>
+      <li class="rise"><b>Outside, not inside</b><p>The story is on the outer walls, so you turn the book in your hands to read it. Moving around the object is moving through the process.</p></li>
       <li class="rise"><b>Up, then down</b><p>Going up is learning. Coming down is applying it, for real people and real problems. Design only matters once it comes back to the ground floor.</p></li>
       <li class="rise"><b>Back where you started</b><p>The last floor is the same 1F you entered from. The building hasn't changed; the person walking out has. <em>Same world, different perspective.</em></p></li>
     </ol>
@@ -456,11 +547,11 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <span class="no">05</span>
+      <span class="no">07</span>
       <h2>Making it</h2>
       <div class="txt">
-        <p>I planned the floors by hand first, then drafted one module in Illustrator and tested it in plain paper before cutting the real thing.</p>
-        <p>The paper prototype answered the hard question: whether the folded walls could hold the frames apart and still collapse flat. Then came the scoring, cutting and wrapping, and the printed walls with the pink facade, teal stairs and yellow awning.</p>
+        <p>I planned the floors by hand, drafted one module in Illustrator and tested the structure in plain paper before cutting the real thing.</p>
+        <p>The paper prototype answered the hard question: whether the folded walls could hold the frames apart and still collapse flat. Then came scoring, cutting and gluing, and test prints of the walls.</p>
       </div>
     </div>
     <div class="shots">
@@ -474,9 +565,9 @@
         <figure class="rise"><div class="fig sq"><img src="zine/template.webp" alt="Illustrator artboard with the folded module template next to a paper test" width="1200" height="1600" loading="lazy"></div><figcaption>Template in Illustrator.</figcaption></figure>
         <figure class="rise"><div class="fig sq"><img src="zine/module.webp" alt="Paper floor module with a center fold and glue flaps" width="1200" height="1600" loading="lazy"></div><figcaption>One floor module with its flaps.</figcaption></figure>
         <figure class="rise"><div class="fig sq"><img src="zine/board-scored.webp" alt="Steel ruler on a scored board" width="1600" height="1200" loading="lazy"></div><figcaption>Scoring the board.</figcaption></figure>
-        <figure class="rise"><div class="fig sq"><img src="zine/frames-cut.webp" alt="A pile of teal cloth-covered frames on a cutting mat" width="1600" height="1200" loading="lazy"></div><figcaption>Frames, cut and wrapped.</figcaption></figure>
+        <figure class="rise"><div class="fig sq"><img src="zine/frames-cut.webp" alt="A pile of cut teal frames on a cutting mat" width="1600" height="1200" loading="lazy"></div><figcaption>Cutting frames.</figcaption></figure>
         <figure class="rise"><div class="fig sq"><img src="zine/frame-test.webp" alt="Hand holding a teal frame over the white folded insert" width="1200" height="1600" loading="lazy"></div><figcaption>Fitting a frame to the walls.</figcaption></figure>
-        <figure class="rise"><div class="fig sq"><img src="zine/stair-print.webp" alt="Printed pink and teal wall with a yellow scalloped awning" width="1200" height="1600" loading="lazy"></div><figcaption>Test print of the facade.</figcaption></figure>
+        <figure class="rise"><div class="fig sq"><img src="zine/stair-print.webp" alt="Printed pink and teal wall with a yellow scalloped awning" width="1200" height="1600" loading="lazy"></div><figcaption>Test print of the elevator wall.</figcaption></figure>
       </div>
     </div>
     <blockquote class="pull rise">The elevator never came. That's the point. I took the stairs, and the view at the top was worth every floor.</blockquote>
@@ -488,6 +579,33 @@
     <a class="nx" href="art-of-being-bothered.html"><small>Next →</small><b>The Art of Being Bothered</b></a>
   </nav>
 </main>
+<script>
+(() => {
+  const F={up:[['1F','CURIOSITY','Questioning what I take for granted.'],['2F','OBSERVATION','Noticing what others might overlook.'],['3F','DISCOMFORT','Embracing the unfamiliar and unknown.'],['4F','EXPERIMENT','Learning through making and remaking.'],['5F','ELEVATION','Discovering a new perspective.']],
+           down:[['5F','REFRAME','Seeing the familiar in a new way.'],['4F','APPLY','Making ideas work in the real world.'],['3F','ADAPT','Finding better ways through trial and error.'],['2F','CONNECT','Bridging different perspectives.'],['1F','RETURN','Same world. Different perspective.']]};
+  const img=document.querySelector('#v-img img'), dir=document.getElementById('v-dir'), t=document.getElementById('v-t'), dots=document.getElementById('v-dots');
+  const tabs=[...document.querySelectorAll('.v-tabs button')];
+  let side='up', i=0;
+  Object.keys(F).forEach(s=>F[s].forEach(f=>{const p=new Image(); p.src=`zine/${s}-${f[0][0]}.webp`;}));
+  function draw(){
+    const f=F[side][i];
+    img.style.opacity=0;
+    setTimeout(()=>{img.src=`zine/${side}-${f[0][0]}.webp`; img.alt=`${f[0]} ${f[1]}: ${f[2]}`; img.style.opacity=1;},150);
+    dir.src=`zine/dir-${side}.webp`;
+    t.innerHTML=`<b>${f[0]} · ${f[1]}</b> <span>${f[2]}</span>`;
+    dots.innerHTML=F[side].map((_,k)=>`<i class="${k===i?'on':''}" data-k="${k}"></i>`).join('');
+    tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===side));
+  }
+  function step(d){ i+=d; if(i>4){ if(side==='up'){side='down';i=0;} else i=4; } if(i<0){ if(side==='down'){side='up';i=4;} else i=0; } draw(); }
+  document.getElementById('v-next').onclick=()=>step(1);
+  document.getElementById('v-prev').onclick=()=>step(-1);
+  dots.onclick=e=>{ if(e.target.dataset.k){ i=+e.target.dataset.k; draw(); } };
+  tabs.forEach(b=>b.onclick=()=>{ side=b.dataset.side; i=0; draw(); });
+  document.getElementById('v-img').onclick=()=>{ const lb=document.getElementById('lb'); lb.querySelector('img').src=img.src; lb.classList.add('on'); };
+  draw();
+})();
+</script>
+
 
 <footer class="contact" id="contact">
   <h2><em>Day or night,</em> let’s connect the dots.</h2>
