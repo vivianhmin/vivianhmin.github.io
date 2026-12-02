@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevating My Design · Vivian Min</title>
+<meta name="description" content="A handmade tunnel zine about how my design mind works: an elevator that never comes, and the stairs I take instead.">
+<meta property="og:title" content="Elevating My Design · Vivian Min">
+<meta property="og:description" content="Same world. Different perspective.">
+<meta property="og:image" content="https://vivianmin.me/work/zine/stair-print.webp">
+<link rel="icon" href="../new/assets/favicon.png?v=face" type="image/png">
+<link rel="apple-touch-icon" href="../new/assets/apple-touch-icon.png">
+<script>
+  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter Tight';src:url(../new/assets/fonts/inter-tight.woff) format('woff');font-weight:100 900;font-display:swap}
+
+  :root{
+    --bg:#ffffff; --ink:#141414; --muted:#8c8a86; --line:#e4e2de; --soft:#f3f2ef;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    --side:31vw; --pad:32px;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- fixed frame (same as home) ---------- */
+  .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
+  .id a,.id span{display:block;color:var(--muted);text-decoration:none}
+  .id a{color:var(--ink);font-size:19px;font-weight:400;letter-spacing:-.005em;line-height:1.2;margin-bottom:1px}
+  .id a:hover{text-decoration:underline;text-underline-offset:3px}
+  .id .disc{font-style:italic}
+  .id{max-width:calc(var(--side) - 2 * var(--pad))}
+  .outcome{margin-top:clamp(18px,2.6vh,28px);max-width:44em;font-size:17px;line-height:1.45;display:flex;gap:14px;align-items:baseline}
+  .outcome b{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:none}
+  .meta{position:absolute;left:var(--pad);top:calc(100vh - var(--pad));top:calc(100svh - var(--pad));transform:translateY(-100%);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
+    max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
+  .meta dt{color:var(--muted)}
+  .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+  .theme:hover{background:var(--soft)}
+  .theme svg{width:22px;height:22px}
+  .theme .sun{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  :root[data-theme="dark"] .theme .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme .sun{display:block}
+    :root:not([data-theme="light"]) .theme .moon{display:none}
+  }
+
+  main{margin-left:var(--side);padding-right:96px}
+
+  /* ---------- header ---------- */
+  .head{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(40px,7vh,72px)}
+  .crumb{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .crumb a{text-decoration:none}
+  .crumb a:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,min(4.6vw,8vh),76px);line-height:1.02;letter-spacing:-.035em;
+    font-variation-settings:'opsz' 72;margin-bottom:clamp(16px,2.4vh,28px)}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.5vw,4vh),40px);line-height:1.16;letter-spacing:-.022em;
+    font-variation-settings:'opsz' 60;max-width:25em}
+
+  /* ---------- figures ---------- */
+  .fig{background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;transition:background .45s ease}
+  .fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fig:hover img{transform:scale(1.012)}
+  figure{margin:0}
+  figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stack{display:grid;gap:14px}
+  .shots{margin-top:56px;display:grid;gap:14px}
+
+  /* ---------- numbered sections: no. | title | text ---------- */
+  .sec{padding-top:clamp(120px,20vh,200px)}
+  .sec-h{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
+  .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
+    font-variation-settings:'opsz' 60}
+  .sec-h .txt p{font-size:17px;line-height:1.5}
+  .sec-h .txt p + p{margin-top:12px}
+  .sec-h .txt ul{list-style:none;margin-top:14px;font-size:16px;line-height:1.5}
+  .sec-h .txt li{position:relative;padding-left:15px}
+  .sec-h .txt li + li{margin-top:6px}
+  .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+  blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
+    border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;max-width:26em;margin-left:calc(56px + 24px)}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
+
+  /* stat rows */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+
+  /* constraints list */
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .list .d{color:var(--muted)}
+
+  /* outcome */
+  .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .big div{background:var(--soft);padding:28px 26px 30px;border-radius:4px;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:18px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* prev / next */
+  .pn{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(120px,20vh,200px);padding:22px 0 0;border-top:1px solid var(--line);font-size:15px}
+  .pn a,.pn span{text-decoration:none;display:grid;gap:2px}
+  .pn small{color:var(--muted);font-size:13px}
+  .pn .nx{text-align:right;color:var(--muted)}
+  .pn a:hover b{text-decoration:underline;text-underline-offset:3px}
+  .pn b{font-weight:400}
+
+  /* contact band */
+  .contact{margin-top:18vh;background:#000;color:#f1efeb;padding:36px var(--pad) 20px;min-height:26vh;min-height:26svh;display:flex;flex-direction:column}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;font-variation-settings:'opsz' 60}
+  .contact ul{list-style:none;margin-top:18px;font-size:15px;display:grid;gap:8px}
+  .contact a{color:#f1efeb;text-underline-offset:3px}
+  .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0;display:flex;justify-content:space-between}
+  .contact .foot a{color:#b9b6b0;text-decoration:none}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.92);display:grid;place-items:center;padding:4vh 4vw;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:3px}
+
+  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .id{position:absolute;max-width:calc(100% - 90px)}
+    .meta{position:static;transform:none;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
+    .theme{top:14px;right:12px}
+    main{margin-left:0;padding:0 var(--pad)}
+    .head{min-height:0;padding-top:190px}
+    h1{font-size:clamp(36px,10vw,52px)}
+    .lede{font-size:clamp(20px,5.4vw,26px);line-height:1.2}
+    .sec{padding-top:110px}
+    .sec-h{grid-template-columns:minmax(0,1fr);gap:10px}
+    .sec-h .no{padding-top:0}
+    blockquote,.list{margin-left:0}
+    .pair,.stats,.big{grid-template-columns:minmax(0,1fr)}
+    .list li{grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+    .list .d{grid-column:2}
+    .contact{margin-top:120px;padding:32px var(--pad) 20px}
+  }
+
+  .fig.free img{aspect-ratio:auto}
+  .sec-h .txt ul + p{margin-top:14px}
+  .video{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .swatch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:56px}
+  .swatch div{aspect-ratio:1/1.25;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12px;line-height:1.3}
+  .swatch small{display:block;opacity:.75;font-variant-numeric:tabular-nums}
+  .shift{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:calc(56px + 24px)}
+  .shift li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .shift .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .shift .ar{color:var(--muted)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px;margin-left:calc(56px + 24px)}
+  .flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+  .flow i{font-style:normal;color:var(--muted);align-self:center}
+  .end{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin-top:56px;margin-left:calc(56px + 24px);max-width:22em}
+  .end span{display:block}
+  .end small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:.06em;margin-top:18px}
+  @media (max-width:900px){ .swatch{grid-template-columns:repeat(4,minmax(0,1fr))} .shift,.flow,.end{margin-left:0} .shift li{grid-template-columns:minmax(0,1fr)} .shift .ar{display:none} .grid4{grid-template-columns:minmax(0,1fr)} }
+  .fig.free img{aspect-ratio:auto}
+  .visit{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
+  .visit:hover{background:var(--ink);color:var(--bg)}
+  .hero-action{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .pull{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.025em;border-left:1px solid var(--ink);padding-left:22px;margin-top:56px;margin-left:80px;max-width:24em}
+  .souvenirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:56px}
+  .souvenir{background:var(--soft);border:1px solid var(--line);padding:0 0 13px;text-align:left;min-width:0;cursor:pointer;color:inherit;font:inherit;border-radius:3px;overflow:hidden;transition:border-color .3s,transform .3s}
+  .souvenir:hover,.souvenir:focus-visible{border-color:var(--ink);transform:translateY(-3px)}
+  .souvenir img{aspect-ratio:1;object-fit:cover;width:100%}
+  .souvenir small{display:block;color:var(--muted);font-size:12px;line-height:1.3;margin:12px 12px 4px}
+  .souvenir strong{display:block;font-size:14px;font-weight:500;line-height:1.35;margin:0 12px;min-height:2.6em}
+  .souvenir[data-selected="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .week-detail{margin-top:14px;border-top:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px}
+  .week-detail strong{font-weight:500}
+  .week-detail .week-info{color:var(--muted)}
+  .game-visual{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.65fr);gap:14px;align-items:stretch}
+  .game-visual .fig{height:100%}.game-visual .fig img{height:100%;object-fit:cover}
+  .link-line{margin-top:28px;border-top:1px solid var(--line);padding-top:19px;display:flex;align-items:center;justify-content:space-between;gap:22px;font-size:16px}
+  .link-line strong{font-weight:500}
+  .link-line .sub{font-size:15px;color:var(--muted);margin-top:3px}
+  .final-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:14px;align-items:start}
+  .outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .outcomes div{border-top:1px solid var(--line);padding-top:16px}
+  .outcomes b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,62px);letter-spacing:-.03em;line-height:1.05}
+  .outcomes span{display:block;font-size:15px;color:var(--muted);margin-top:10px}
+  @media (max-width:1100px){ .souvenirs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:900px){ .pull{margin-left:0} .game-visual,.final-photo,.outcomes{grid-template-columns:minmax(0,1fr)} .week-detail{flex-direction:column;gap:4px} .souvenir strong{font-size:13px} }
+  .credit .sep{margin:0 .6em;opacity:.6}
+  @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
+  .game-frame{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#fbd3e4;border:1px solid var(--line)}
+  .game-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  @media (max-width:900px){ .game-frame{aspect-ratio:3/4} }
+  .fridge-fig{margin:36px 0 0;display:flex;flex-direction:column;align-items:flex-start}
+  .fridge-fig img{display:block;width:min(100%,260px);height:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.12))}
+  .fridge-fig figcaption{margin-top:12px}
+  @media (max-width:900px){ .fridge-fig{margin:24px 0 8px;align-items:center} .fridge-fig img{width:min(60vw,240px)} }
+
+  /* ---------- zine page ---------- */
+  :root{--zp:#ef8fb1;--zpd:#d9567f;--zt:#16857f;--zy:#f2c230}
+  .brief{margin-top:56px;margin-left:80px;border:1px solid var(--line);border-radius:4px;padding:28px 30px;background:var(--soft);max-width:44em;transition:background .45s ease}
+  .brief small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .brief p{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.7vw,26px);line-height:1.3;letter-spacing:-.015em}
+  .brief ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .brief li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg)}
+  .brief .due{margin-top:16px;font-size:14px;color:var(--muted)}
+  /* metaphor steps */
+  .meta-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px;margin-left:80px}
+  .meta-steps div{border-top:1px solid var(--line);padding-top:16px}
+  .meta-steps small{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .meta-steps b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 8px}
+  .meta-steps s{color:var(--muted);text-decoration-color:var(--muted)}
+  .meta-steps p{font-size:15px;line-height:1.45;color:var(--muted)}
+  /* anatomy: building section */
+  .bldg{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.42fr) minmax(0,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .wing{display:flex;flex-direction:column}
+  .wing header{padding:18px 20px 16px;border-bottom:1px solid var(--line)}
+  .wing header small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .wing header b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;margin-top:4px}
+  .wing header span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .fl{flex:1;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:16px 44px 16px 20px;border-bottom:1px solid var(--line);min-height:84px;position:relative;transition:background .3s}
+  .fl:last-child{border-bottom:0}
+  .fl .n{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted)}
+  .fl b{display:block;font-weight:500;font-size:14px;letter-spacing:.1em}
+  .fl i{display:block;font-style:normal;font-size:15px;color:var(--muted);line-height:1.35;margin-top:2px}
+  .up .fl b{color:var(--zt)} .down .fl b{color:var(--zpd)}
+  .fl:hover{background:var(--soft)}
+  .up .fl::after,.down .fl::after{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--muted)}
+  .up .fl::after{content:"↑"} .down .fl::after{content:"↓"}
+  .shaft{background:#1b1b1a;color:#f1efeb;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 12px 0;text-align:center;position:relative;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .shaft .panel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;color:#bdbab4}
+  .shaft .panel b{display:block;color:var(--zy);font-weight:500;font-size:12px}
+  .shaft .cable{flex:1;width:1px;background:repeating-linear-gradient(#6b6964 0 6px,transparent 6px 11px);margin:14px 0}
+  .shaft .door{width:min(100%,150px);aspect-ratio:3/4;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--zy);padding:2px 2px 0;position:relative}
+  .shaft .door span{background:var(--zp)}
+  .shaft .door em{position:absolute;left:0;right:0;top:-26px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bdbab4}
+  .bldg-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.42fr) minmax(0,1fr);font-size:13px;color:var(--muted);margin-top:10px}
+  .bldg-foot span:nth-child(2){text-align:center}
+  .bldg-foot span:last-child{text-align:right}
+  /* physical anatomy */
+  .phys{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:56px;align-items:center}
+  .phys svg{width:100%;height:auto;display:block}
+  .phys svg text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+  .phys svg .lbl{fill:var(--ink);font-size:13px}
+  .spec{list-style:none;border-top:1px solid var(--line)}
+  .spec li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .spec li span:first-child{color:var(--muted)}
+  /* why */
+  .why{list-style:none;margin-top:56px;margin-left:80px;border-top:1px solid var(--line)}
+  .why li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .why b{font-family:var(--serif);font-weight:300;font-size:clamp(22px,1.9vw,28px);letter-spacing:-.02em;line-height:1.15}
+  .why p{font-size:16px;line-height:1.5}
+  .why p em{font-style:normal;color:var(--muted)}
+  .proto{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;align-items:start}
+  .proto video{width:100%;display:block;border-radius:4px;background:#000;aspect-ratio:9/16;object-fit:cover}
+  .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .fig.sq img{aspect-ratio:3/4;object-fit:cover}
+  .end-exit{margin-top:56px;margin-left:80px;display:inline-flex;align-items:center;gap:14px;background:#1f9d55;color:#fff;border-radius:3px;padding:14px 20px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+  .end-exit svg{width:26px;height:26px}
+  @media (max-width:900px){
+    .brief,.meta-steps,.why,.end-exit{margin-left:0}
+    .meta-steps,.trio{grid-template-columns:minmax(0,1fr)}
+    .bldg,.bldg-foot{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}
+    .fl{grid-template-columns:minmax(0,1fr);padding:12px 12px;gap:2px;min-height:96px}
+    .fl i{font-size:13px}
+    .up .fl::after,.down .fl::after{display:none}
+    .wing header{padding:14px 12px;min-height:150px}
+    .shaft .panel{font-size:9px}
+    .shaft .door em{display:none}
+    .phys,.proto,.why li{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<div class="id">
+  <a href="../" aria-label="Vivian H. Min, home">Vivian H. Min</a>
+  <span>Elevating My Design</span>
+  <span class="disc">Zine · Paper engineering</span>
+</div>
+
+<button class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+
+<main>
+  <header class="head">
+    <p class="crumb rise"><a href="../#work">← Work</a></p>
+    <h1 class="rise">Elevating My Design</h1>
+    <p class="lede rise">A handmade zine about how my design mind works. You open a pink elevator door and wait. The elevator never comes, so you take the stairs: up through how I learn, and back down through how I apply it.</p>
+    <p class="outcome rise"><b>Outcome</b><span>A tunnel book built like a building: an empty elevator shaft in the middle, and two accordion stairwells on the outside that carry the story, five floors up and five floors down.</span></p>
+    <dl class="meta" id="meta">
+      <div><dt>Role</dt><dd>Designer, illustrator &amp; maker</dd></div>
+      <div><dt>Year</dt><dd>Fall 2026 · Design Minds, CMU</dd></div>
+      <div><dt>Deliverables</dt><dd>A handmade tunnel zine, under 750 words</dd></div>
+      <div><dt>Tools</dt><dd>Illustrator, ChatGPT, paper, board &amp; cloth</dd></div>
+    </dl>
+  </header>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">01</span>
+      <h2>The brief</h2>
+      <div class="txt">
+        <p>The assignment asked us to look inward: how does my design mind actually work, and how could someone who has never studied design understand it in a few minutes, holding it in their hands?</p>
+        <p>The word limit mattered. With 750 words at most, the form had to explain as much as the writing did.</p>
+      </div>
+    </div>
+    <div class="brief rise">
+      <small>Assignment</small>
+      <p>Design and produce a zine to present our unique perspective on design: reflect on how our design mind works, sketch a compelling way to share it, and make it.</p>
+      <ul><li>Accessible to a non-expert reader</li><li>Visually engaging</li><li>No more than 750 words</li></ul>
+      <p class="due">Due December 7, 2026</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">02</span>
+      <h2>Finding the metaphor</h2>
+      <div class="txt">
+        <p>I started with diving. I'm afraid of deep water, and design often feels the same: I don't begin certain, I step into what feels uncomfortable and learn by going in. The first title was <em>The Deep End of My Design Mind</em>, a rabbit hole you fall into.</p>
+        <p>But falling is passive, and my process isn't. Turned on its side, the tunnel became a shaft, and the shaft became an elevator. <em>Elevate</em> means to lift something higher, which is what I want design to do.</p>
+        <p>Then the twist: the elevator never arrives. There is no shortcut to a good idea. You take the emergency stairs, one floor at a time.</p>
+      </div>
+    </div>
+    <div class="meta-steps rise">
+      <div><small>First idea</small><b><s>Diving in</s></b><p>The deep end. Fear, then curiosity. A hole you fall into.</p></div>
+      <div><small>Turn</small><b><s>The elevator</s></b><p>Design as elevation. But an elevator carries you; you don't climb.</p></div>
+      <div><small>Final</small><b>The stairs</b><p>The elevator never comes, so you walk. Every floor is a step in how I think.</p></div>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="rise"><div class="fig free"><img src="zine/sketch-flow.webp" alt="Pencil sketch of three stacked frames, each with a diagonal arrow climbing up and back down" width="1200" height="1600" loading="lazy"></div><figcaption>The first sketch of the reading path: climb up, turn, come back down.</figcaption></figure>
+        <figure class="rise"><div class="fig free"><img src="zine/ref-directory.webp" alt="A building directory sign listing floors from parking to the pool" width="482" height="792" loading="lazy"></div><figcaption>A building directory, the reference for the floor-by-floor signage on the cover.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">03</span>
+      <h2>Anatomy of the zine</h2>
+      <div class="txt">
+        <p>The book reads like a building. The middle is the elevator shaft: empty on purpose, because that's the ride that never comes. The story lives on the outside walls, the stairwells.</p>
+        <p>One side is <b>On My Way Up</b>, design in the making: how I learn. The other is <b>On My Way Down</b>, design in action: how I bring what I learned back to the world. Both end on the same ground floor, seen differently.</p>
+      </div>
+    </div>
+
+    <div class="bldg rise" aria-label="Section view of the zine as a building">
+      <div class="wing up">
+        <header><small>Left wall · outside</small><b>On My Way Up</b><span>Design in the Making</span></header>
+        <div class="fl"><span class="n">5F</span><div><b>ELEVATION</b><i>Discovering a new perspective.</i></div></div>
+        <div class="fl"><span class="n">4F</span><div><b>EXPERIMENT</b><i>Learning through making and remaking.</i></div></div>
+        <div class="fl"><span class="n">3F</span><div><b>DISCOMFORT</b><i>Embracing the unfamiliar.</i></div></div>
+        <div class="fl"><span class="n">2F</span><div><b>OBSERVATION</b><i>Noticing what others might overlook.</i></div></div>
+        <div class="fl"><span class="n">1F</span><div><b>CURIOSITY</b><i>Questioning what I take for granted.</i></div></div>
+      </div>
+      <div class="shaft" aria-label="Center: the elevator shaft">
+        <div class="panel"><b>Out of service</b>Elevator shaft</div>
+        <div class="cable"></div>
+        <div class="door"><em>Cover</em><span></span><span></span></div>
+      </div>
+      <div class="wing down">
+        <header><small>Right wall · outside</small><b>On My Way Down</b><span>Design in Action</span></header>
+        <div class="fl"><span class="n">5F</span><div><b>REFRAME</b><i>Seeing the familiar in a new way.</i></div></div>
+        <div class="fl"><span class="n">4F</span><div><b>APPLY</b><i>Turning ideas into action.</i></div></div>
+        <div class="fl"><span class="n">3F</span><div><b>ADAPT</b><i>Finding what works by embracing change.</i></div></div>
+        <div class="fl"><span class="n">2F</span><div><b>CONNECT</b><i>Bridging perspectives.</i></div></div>
+        <div class="fl"><span class="n">1F</span><div><b>RETURN</b><i>Same world. Different perspective.</i></div></div>
+      </div>
+    </div>
+    <div class="bldg-foot"><span>Read bottom to top</span><span>Open the door, wait</span><span>Read top to bottom</span></div>
+
+    <div class="phys rise">
+      <svg viewBox="0 0 520 330" role="img" aria-label="Top-down plan of the tunnel book: stacked frames in the middle, accordion walls folding out on both sides, the pink door cover at the front">
+        <!-- frames, back to front -->
+        <g stroke="var(--zt)" stroke-width="5" stroke-linecap="round">
+          <line x1="180" y1="50" x2="340" y2="50"/><line x1="180" y1="92" x2="340" y2="92"/><line x1="180" y1="134" x2="340" y2="134"/>
+          <line x1="180" y1="176" x2="340" y2="176"/><line x1="180" y1="218" x2="340" y2="218"/>
+        </g>
+        <line x1="170" y1="262" x2="350" y2="262" stroke="var(--zp)" stroke-width="8" stroke-linecap="round"/>
+        <line x1="260" y1="256" x2="260" y2="268" stroke="var(--zy)" stroke-width="2"/>
+        <!-- accordion walls -->
+        <polyline points="180,262 148,240 180,218 148,197 180,176 148,155 180,134 148,113 180,92 148,71 180,50" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+        <polyline points="340,262 372,240 340,218 372,197 340,176 372,155 340,134 372,113 340,92 372,71 340,50" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- floor numbers -->
+        <g text-anchor="end"><text x="140" y="244">1F</text><text x="140" y="201">2F</text><text x="140" y="159">3F</text><text x="140" y="117">4F</text><text x="140" y="75">5F</text></g>
+        <g><text x="380" y="244">1F</text><text x="380" y="201">2F</text><text x="380" y="159">3F</text><text x="380" y="117">4F</text><text x="380" y="75">5F</text></g>
+        <!-- arrows -->
+        <path d="M112 250 V70" stroke="var(--zt)" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
+        <path d="M408 70 V250" stroke="var(--zpd)" stroke-width="1.4" fill="none" marker-end="url(#ah2)"/>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--zt)"/></marker>
+          <marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--zpd)"/></marker>
+        </defs>
+        <text class="lbl" x="100" y="164" text-anchor="end">Up</text><text class="lbl" x="420" y="164">Down</text>
+        <text x="260" y="154" text-anchor="middle" class="lbl">Shaft</text>
+        <text x="260" y="168" text-anchor="middle">empty, by design</text>
+        <text x="260" y="30" text-anchor="middle">Frames, stacked front to back</text>
+        <text x="260" y="292" text-anchor="middle" class="lbl">Cover: pink elevator door</text>
+        <text x="260" y="310" text-anchor="middle">You look in from here</text>
+      </svg>
+      <ul class="spec">
+        <li><span>View</span><span>From above: the book stands open like a tunnel</span></li>
+        <li><span>Floor module</span><span>18 × 14 cm, folded in the middle</span></li>
+        <li><span>Per wall</span><span>5 modules, one per floor</span></li>
+        <li><span>Glue flaps</span><span>1.5 cm, joining each module to a frame</span></li>
+        <li><span>Frames</span><span>Cut board wrapped in teal cloth</span></li>
+        <li><span>Story</span><span>On the outside of the walls, not inside</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">04</span>
+      <h2>Why this shape</h2>
+      <div class="txt">
+        <p>For a non-expert reader, I didn't want to explain my process in a list. I wanted them to walk it. Every choice in the form says something about how I design.</p>
+      </div>
+    </div>
+    <ol class="why">
+      <li class="rise"><b>A tunnel, because design is depth</b><p>A tunnel book pulls your eye inward, layer by layer, the way I go deeper into a problem before I answer it. <em>It began as the rabbit hole of the diving idea.</em></p></li>
+      <li class="rise"><b>An empty elevator, because there's no shortcut</b><p>The shaft in the middle is the obvious way up, and it never arrives. Good ideas don't come delivered; you have to climb to them.</p></li>
+      <li class="rise"><b>Stairs, because it's step by step</b><p>Each floor is one fold of the accordion. You can't skip a floor, the same way I can't skip noticing, questioning or remaking.</p></li>
+      <li class="rise"><b>Outside, not inside</b><p>The story is on the outer walls so you have to turn the book in your hands to read it. Moving around the object is moving through the process.</p></li>
+      <li class="rise"><b>Up, then down</b><p>Going up is learning. Coming down is applying it, for real people and real problems. Design only matters once it comes back to the ground floor.</p></li>
+      <li class="rise"><b>Back where you started</b><p>The last floor is the same 1F you entered from. The building hasn't changed; the person walking out has. <em>Same world, different perspective.</em></p></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <span class="no">05</span>
+      <h2>Making it</h2>
+      <div class="txt">
+        <p>I planned the floors by hand first, then drafted one module in Illustrator and tested it in plain paper before cutting the real thing.</p>
+        <p>The paper prototype answered the hard question: whether the folded walls could hold the frames apart and still collapse flat. Then came the scoring, cutting and wrapping, and the printed walls with the pink facade, teal stairs and yellow awning.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="proto">
+        <figure class="rise"><video src="zine/prototype.mp4" poster="zine/prototype-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Paper prototype of the tunnel structure being opened and folded"></video><figcaption>Paper prototype: the frame opens, the folded walls stand up.</figcaption></figure>
+        <div class="stack">
+          <figure class="rise"><div class="fig free"><img src="zine/sketch-plan.webp" alt="Handwritten plan for the zine with module sizes and floor notes in Korean" width="1200" height="1600" loading="lazy"></div><figcaption>The plan on paper: module size, five floors per side, what each wall says.</figcaption></figure>
+        </div>
+      </div>
+      <div class="trio">
+        <figure class="rise"><div class="fig sq"><img src="zine/template.webp" alt="Illustrator artboard with the folded module template next to a paper test" width="1200" height="1600" loading="lazy"></div><figcaption>Template in Illustrator.</figcaption></figure>
+        <figure class="rise"><div class="fig sq"><img src="zine/module.webp" alt="Paper floor module with a center fold and glue flaps" width="1200" height="1600" loading="lazy"></div><figcaption>One floor module with its flaps.</figcaption></figure>
+        <figure class="rise"><div class="fig sq"><img src="zine/board-scored.webp" alt="Steel ruler on a scored board" width="1600" height="1200" loading="lazy"></div><figcaption>Scoring the board.</figcaption></figure>
+        <figure class="rise"><div class="fig sq"><img src="zine/frames-cut.webp" alt="A pile of teal cloth-covered frames on a cutting mat" width="1600" height="1200" loading="lazy"></div><figcaption>Frames, cut and wrapped.</figcaption></figure>
+        <figure class="rise"><div class="fig sq"><img src="zine/frame-test.webp" alt="Hand holding a teal frame over the white folded insert" width="1200" height="1600" loading="lazy"></div><figcaption>Fitting a frame to the walls.</figcaption></figure>
+        <figure class="rise"><div class="fig sq"><img src="zine/stair-print.webp" alt="Printed pink and teal wall with a yellow scalloped awning" width="1200" height="1600" loading="lazy"></div><figcaption>Test print of the facade.</figcaption></figure>
+      </div>
+    </div>
+    <blockquote class="pull rise">The elevator never came. That's the point. I took the stairs, and the view at the top was worth every floor.</blockquote>
+    <div class="end-exit rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="M8 21l3-6 3 2v4M11 15l1-5 4 3h3M12 10l-4 1-2 3"/></svg>The final exit · Same world. Different perspective.</div>
+  </section>
+
+  <nav class="pn" aria-label="More work">
+    <a href="15-weeks-of-design.html"><small>← Previous</small><b>15 Weeks of Design</b></a>
+    <a class="nx" href="art-of-being-bothered.html"><small>Next →</small><b>The Art of Being Bothered</b></a>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <h2><em>Day or night,</em> let’s connect the dots.</h2>
+  <ul>
+    <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
+    <li><a href="https://drive.google.com/file/d/1OpVvs-CxbRE_oBXWz5KfArzOxoE45thK/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <p class="foot"><span>Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></span><a href="#top" id="top-link">↑ Top</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  const btn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* keep the fixed project details above the black footer */
+  const meta = document.getElementById('meta'), foot = document.getElementById('contact');
+  function lift(){
+    return;
+    const over = innerHeight - foot.getBoundingClientRect().top;
+    
+  }
+  addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); lift();
+
+  document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
+
+  /* click an image to see it larger */
+  const lb = document.getElementById('lb'), big = lb.querySelector('img');
+  document.querySelectorAll('.fig img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; lb.classList.add('on');
+  }));
+  const close = () => lb.classList.remove('on');
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+
+
+
+  /* project details fade out as soon as scrolling starts, so they never run into the name */
+  (function(){
+    const m = document.getElementById('meta'); if (!m) return;
+    m.style.transition = 'opacity .2s linear';
+    const fade = () => {
+      if (getComputedStyle(m).position === 'static') { m.style.opacity = ''; m.style.visibility = ''; return; }
+      const o = Math.max(0, 1 - scrollY / (innerHeight * .3));
+      m.style.opacity = o; m.style.visibility = o === 0 ? 'hidden' : '';
+    };
+    addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
+  })();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
