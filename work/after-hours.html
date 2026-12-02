@@ -200,7 +200,9 @@
   /* black 35mm canister + black film; only the lettering carries the continent colour */
   .roll.asia{--acc:#f2c94c;--tin:#f6b21b}.roll.us{--acc:#7fb2ff;--tin:#3f86e8}.roll.eu{--acc:#5fd39b;--tin:#33b06a}.roll.me{--acc:#f0a46a;--tin:#ee7f3a}
   .can{position:relative;z-index:2;flex:none;height:calc(var(--h) * 1.62);aspect-ratio:192/376;margin-right:calc(var(--h) * -.06);
-    filter:drop-shadow(0 14px 16px rgba(0,0,0,.3)) drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+}
+  .can::after{content:"";position:absolute;left:6%;right:4%;bottom:-2.5%;height:5%;border-radius:50%;z-index:-1;
+    background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,.12) 55%,transparent);filter:blur(2px)}
   .can img,.can svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .can .cty{fill:#1a140d;font-family:var(--sans);font-weight:800;letter-spacing:.01em;mix-blend-mode:multiply;opacity:.94}
   .lane{position:relative;flex:1;min-width:0;height:var(--h);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;
@@ -318,10 +320,9 @@
   const PHOTOS = GROUPS.flatMap(g => g.rolls.flatMap(r => r.photos));
   /* a real 35mm canister photo (one per continent colour); only the country name is printed on it, turned 90° */
   const canSVG = r => {
-    const room = 262, words = r.name.toUpperCase().split(' ');
+    // one size for every country; long names are only narrowed, never made smaller
+    const room = 262, fs = 40, words = r.name.toUpperCase().split(' ');
     const lines = words.length > 1 && r.name.length > 9 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : [words.join(' ')];
-    const longest = Math.max(...lines.map(l => l.length));
-    const fs = Math.min(lines.length > 1 ? 54 : 70, Math.max(lines.length > 1 ? 40 : 44, room / (longest * .7)));
     const lh = fs * .96, x0 = 95, yc = 202, top = -(lines.length - 1) * lh / 2;
     const txt = lines.map((l, i) => {
       const fit = l.length * fs * .7 > room ? ` textLength="${room}" lengthAdjust="spacingAndGlyphs"` : '';
