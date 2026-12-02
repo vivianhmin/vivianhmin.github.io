@@ -202,6 +202,17 @@
   .clip .trk{position:absolute;left:3.95%;width:92.1%;top:27.6%;height:.55cqw;margin-top:-.27cqw;background:rgba(255,255,255,.38);border-radius:1cqw}
   .clip .trk .fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,48%);background:#fff;border-radius:1cqw;transition:width .35s ease}
   .clip .trk .knob{position:absolute;top:50%;left:var(--p,48%);width:2cqw;height:2cqw;margin:-1cqw 0 0 -1cqw;border-radius:50%;background:#fff;transition:left .35s ease}
+  .clip .toast{position:absolute;left:50%;top:11%;transform:translate(-50%,-6px);padding:1.6cqw 3.2cqw;border-radius:9cqw;background:rgba(20,20,20,.86);color:#fff;
+    font:500 3.3cqw/1 var(--sans);white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s}
+  .clip .toast.on{opacity:1;transform:translate(-50%,0)}
+  .clip .tap.hold{opacity:1;transform:scale(1);animation:none;transition:left .9s cubic-bezier(.45,0,.3,1)}
+  .clip .prev{position:absolute;top:16.3%;width:30%;margin-left:-15%;left:clamp(17%,calc(3.95% + var(--p,48%) * .921),83%);display:flex;flex-direction:column;align-items:center;gap:1.6cqw;
+    opacity:0;transition:opacity .2s}
+  .clip .prev.on{opacity:1}
+  .clip .prev img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:1;border-radius:1.2cqw;box-shadow:0 0 0 .5cqw rgba(255,255,255,.85)}
+  .clip .prev b{font:500 2.9cqw/1 var(--sans);color:#fff;background:rgba(0,0,0,.7);padding:1.1cqw 1.8cqw;border-radius:1.2cqw;font-variant-numeric:tabular-nums}
+  .clip.dragging .trk .fill,.clip.dragging .trk .knob,.clip.dragging .prev{transition:none}
+  .phones figcaption .concept{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:500;color:var(--muted);vertical-align:2px}
   .clip .tm{position:absolute;right:60.5%;top:28.75%;font:400 4.5cqw/1 var(--sans);color:#fff;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 
   .phones figcaption{margin:0;text-align:left;justify-self:stretch}
@@ -398,20 +409,13 @@
       <h2>Small changes, in the places people already look</h2>
       <div class="txt">
         <p>Both fixes lived inside the existing player instead of adding new screens. Quality became a third row in the settings menu people already used, defaulting to <i>Automatic</i> so nothing changed unless a viewer chose to. Captions now scale with the player, so a phone gets the same proportions as a laptop.</p>
-        <p>Try the Figma prototypes below. Switch between <b>Before</b> and <b>After</b>, and tap the highlighted controls.</p>
+        <p>Below, each fix plays on a phone, one after another.</p>
       </div>
     </div>
-    <div class="proto rise" id="proto">
-      <div class="stage"><div class="screen" id="screen"></div></div>
-      <div class="info">
-        <div class="tabs" role="tablist" aria-label="Prototype">
-          <button role="tab" aria-selected="true" data-tab="quality">Quality</button>
-          <button role="tab" aria-selected="false" data-tab="captions">Captions</button>
-          <button role="tab" aria-selected="false" data-tab="seek">Smart Seek</button>
-        </div>
-        <div class="seg" role="group" aria-label="Version"><button aria-pressed="false" data-v="before">Before</button><button aria-pressed="true" data-v="after">After</button></div>
-        <div id="copy"></div>
-      </div>
+    <div class="phones fixes">
+      <figure class="rise"><div class="clip" data-clip="qa" role="img" aria-label="Settings now has a Quality row; choosing Low switches the video to 360p"><img class="on" src="player-customization/fig/q-after.webp" alt=""><img src="player-customization/fig/q-after-settings.webp" alt=""><img src="player-customization/fig/q-after-quality.webp" alt=""><span class="toast"></span><i class="tap"></i></div><figcaption><b>Quality, where people already look</b>A third row in the settings menu: High, Medium, Low or Automatic. Automatic stays the default.</figcaption></figure>
+      <figure class="rise"><div class="clip" data-clip="ca" role="img" aria-label="Turning captions on shows subtitles sized to the phone, leaving the slides visible"><img class="on" src="player-customization/fig/c-off.webp" alt=""><img src="player-customization/fig/c-after.webp" alt=""><i class="tap"></i></div><figcaption><b>Captions that scale with the player</b>Caption size follows the player, so on a phone the slides stay readable.</figcaption></figure>
+      <figure class="rise"><div class="clip" data-clip="seek" role="img" aria-label="Dragging along the progress bar shows a thumbnail preview of each moment"><img class="on" src="player-customization/fig/s-clean.webp" alt=""><i class="trk"><i class="fill"></i><i class="knob"></i></i><span class="tm">12:00</span><span class="prev"><img src="player-customization/fig/th-b.webp" alt=""><b>12:00</b></span><i class="tap"></i></div><figcaption><b>Smart Seek previews <span class="concept">Concept</span></b>A thumbnail follows your finger along the bar. Logged for the roadmap rather than promised.</figcaption></figure>
     </div>
   </section>
 
@@ -537,86 +541,24 @@
   const bars = document.getElementById('bars');
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { bars.classList.add('in'); o.disconnect(); } }), { threshold: .4 }).observe(bars);
 
-  /* Figma prototype: screens + hotspots (coordinates in the 405 × 864 frame) */
-  const F = 'player-customization/fig/';
-  const P = {
-    quality: {
-      before: { start: 'q-before', screens: {
-        'q-before': [{ x: 346, y: 247, w: 26, h: 26, to: 'q-before-settings', label: 'Open settings' }],
-        'q-before-settings': [{ x: 346, y: 247, w: 26, h: 26, to: 'q-before', label: 'Close settings' }] } },
-      after: { start: 'q-after', screens: {
-        'q-after': [{ x: 346, y: 247, w: 26, h: 26, to: 'q-after-settings', label: 'Open settings' }],
-        'q-after-settings': [{ x: 160, y: 211, w: 210, h: 25, to: 'q-after-quality', label: 'Quality' }, { x: 346, y: 247, w: 26, h: 26, to: 'q-after', label: 'Close settings' }],
-        'q-after-quality': [{ x: 160, y: 120, w: 210, h: 24, to: 'q-after-settings', label: 'Back' },
-          { x: 160, y: 144, w: 210, h: 23, to: 'q-after', toast: 'Quality: High · 1080p', label: 'High' },
-          { x: 160, y: 167, w: 210, h: 23, to: 'q-after', toast: 'Quality: Medium · 720p', label: 'Medium' },
-          { x: 160, y: 190, w: 210, h: 23, to: 'q-after', toast: 'Quality: Low · 360p', label: 'Low' },
-          { x: 160, y: 213, w: 210, h: 23, to: 'q-after', toast: 'Quality: Automatic', label: 'Automatic' }] } },
-      copy: {
-        before: ['Issue 1', 'No way to change quality', 'Video always streamed at one quality. On a phone, that meant buffering and higher data use, and less watching.', 'Tap the settings icon: only Captions and Speed.'],
-        after: ['Shipped', 'A Quality option where people already look', 'A third row in the existing settings menu: High, Medium, Low or Automatic. Automatic stays the default, so nothing changes unless a viewer wants it to.', 'Tap settings → Quality, then pick a level.'] } },
-    captions: {
-      before: { start: 'c-before', screens: { 'c-before': [{ x: 297, y: 263, w: 26, h: 26, to: 'c-off', label: 'Captions off' }], 'c-off': [{ x: 297, y: 263, w: 26, h: 26, to: 'c-before', label: 'Captions on' }] } },
-      after: { start: 'c-after', screens: { 'c-after': [{ x: 297, y: 263, w: 26, h: 26, to: 'c-off', label: 'Captions off' }], 'c-off': [{ x: 297, y: 263, w: 26, h: 26, to: 'c-after', label: 'Captions on' }] } },
-      copy: {
-        before: ['Issue 2', 'Captions that bury the content', 'Subtitles kept their desktop size on a small screen, covering the slides people were trying to read.', 'Tap CC to see what the captions were hiding.'],
-        after: ['Shipped', 'Captions that scale with the player', 'Caption size now follows the size of the player, so a phone gets the same proportions as a laptop and the content stays visible.', 'Switch between Before and After to compare.'] } },
-    seek: {
-      before: { start: 's-before', screens: { 's-before': [] } },
-      after: { start: 's-after', screens: { 's-after': [] } },
-      copy: {
-        before: ['Issue 3', 'Searching blind', 'Scrubbing a 25-minute lecture showed only a time, so finding one moment meant trial and error.', 'This one wasn’t interactive; the frame shows scrubbing to 12:00.'],
-        after: ['Deferred · Concept', 'Smart Seek previews', 'A thumbnail follows your finger along the bar. It didn’t fit this release’s capacity, so it was logged as a roadmap candidate rather than promised.', 'Concept frame from the Figma file.'] } }
-  };
-  const screen = document.getElementById('screen'), copy = document.getElementById('copy'), proto = document.getElementById('proto');
-  const imgs = {}; let tab = 'quality', ver = 'after', cur = null, toastT;
-  const toast = document.createElement('div'); toast.className = 'toast'; screen.appendChild(toast);
-  function img(name){
-    if (!imgs[name]) { const i = document.createElement('img'); i.src = F + name + '.webp'; i.alt = ''; i.decoding = 'async'; screen.appendChild(i); imgs[name] = i; }
-    return imgs[name];
-  }
-  Object.values(P).forEach(t => ['before', 'after'].forEach(v => Object.keys(t[v].screens).forEach(img)));
-  function show(name, msg){
-    cur = name; Object.entries(imgs).forEach(([n, i]) => i.classList.toggle('on', n === name));
-    imgs[name].alt = name; screen.querySelectorAll('.hot').forEach(h => h.remove());
-    (P[tab][ver].screens[name] || []).forEach(h => {
-      const b = document.createElement('button'); b.className = 'hot'; b.setAttribute('aria-label', h.label);
-      b.style.cssText = `left:${h.x / 405 * 100}%;top:${h.y / 864 * 100}%;width:${h.w / 405 * 100}%;height:${h.h / 864 * 100}%`;
-      b.addEventListener('click', () => { proto.classList.add('hinted'); show(h.to, h.toast); });
-      screen.appendChild(b);
-    });
-    if (msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 1600); }
-  }
-  function render(){
-    const c = P[tab].copy[ver];
-    copy.innerHTML = `<span class="tag">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><p class="try">${c[3]}</p>`;
-    proto.classList.remove('hinted'); toast.classList.remove('on'); show(P[tab][ver].start);
-    proto.querySelector('.seg').children[0].textContent = 'Before';
-    proto.querySelector('.seg').children[1].textContent = tab === 'seek' ? 'Concept' : 'After';
-  }
-  proto.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-    tab = b.dataset.tab; proto.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); render();
-  }));
-  proto.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-    ver = b.dataset.v; proto.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
-  }));
-  render();
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
 })();
 </script>
 <script>
-/* problems as clips: each plays once, then the next one; loops while the row is on screen */
+/* problems and fixes as clips: in each row, one plays, then the next; loops while the row is on screen */
 (() => {
-  const clips = [...document.querySelectorAll('.clip')]; if (!clips.length) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const W = 405, H = 864, wait = ms => new Promise(r => setTimeout(r, ms));
-  const tap = async (c, x, y) => { const t = c.querySelector('.tap'); t.style.left = x / W * 100 + '%'; t.style.top = y / H * 100 + '%';
+  const pos = (el, x, y) => { el.style.left = x / W * 100 + '%'; el.style.top = y / H * 100 + '%'; };
+  const tap = async (c, x, y) => { const t = c.querySelector('.tap'); t.classList.remove('hold'); pos(t, x, y);
     t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); await wait(260); };
-  const show = (c, i) => c.querySelectorAll('img').forEach((im, k) => im.classList.toggle('on', k === i));
-  const fmt = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-  const setT = (c, sec) => { c.querySelector('.trk').style.setProperty('--p', (sec / 1500 * 100) + '%'); c.querySelector('.tm').textContent = fmt(sec); };
+  const show = (c, i) => c.querySelectorAll(':scope > img').forEach((im, k) => im.classList.toggle('on', k === i));
+  const fmt = sec => `${Math.floor(sec / 60)}:${String(Math.round(sec) % 60).padStart(2, '0')}`;
+  const setT = (c, sec) => { c.style.setProperty('--p', (sec / 1500 * 100) + '%'); c.querySelector('.tm').textContent = fmt(sec); };
+  const tx = sec => 16 + 373 * sec / 1500;
+  const toast = async (c, msg) => { const t = c.querySelector('.toast'); t.textContent = msg; t.classList.add('on'); await wait(1600); t.classList.remove('on'); };
   const play = {
     async q(c) { const sp = c.querySelector('.spin');
       show(c, 0); sp.classList.add('on'); await wait(1700);
@@ -629,15 +571,42 @@
       await tap(c, 300, 188); show(c, 2); await wait(2600); show(c, 0); },
     async s(c) {
       setT(c, 720); await wait(700);
-      for (const sec of [330, 1180, 550, 920, 760]) {
-        await tap(c, 16 + 373 * sec / 1500, 238.5); setT(c, sec); await wait(900); }
-      await wait(500); setT(c, 720); }
+      for (const sec of [330, 1180, 550, 920, 760]) { await tap(c, tx(sec), 238.5); setT(c, sec); await wait(900); }
+      await wait(500); setT(c, 720); },
+    async qa(c) {
+      show(c, 0); await wait(1100);
+      await tap(c, 359, 260); show(c, 1); await wait(1000);
+      await tap(c, 265, 223); show(c, 2); await wait(1000);
+      await tap(c, 265, 201); show(c, 0); await toast(c, 'Quality: Low · 360p'); await wait(300); },
+    async ca(c) {
+      show(c, 0); await wait(1200);
+      await tap(c, 310, 276); show(c, 1); await wait(2600);
+      await tap(c, 310, 276); show(c, 0); await wait(600); },
+    async seek(c) {
+      const t = c.querySelector('.tap'), pv = c.querySelector('.prev'), im = pv.querySelector('img'), lab = pv.querySelector('b');
+      const thumb = sec => 'player-customization/fig/' + (sec < 450 ? 'th-a' : sec < 1000 ? 'th-b' : 'th-c') + '.webp';
+      setT(c, 120); await wait(900);
+      c.classList.add('dragging'); pos(t, tx(120), 238.5); t.classList.add('hold'); pv.classList.add('on');
+      const path = [[120, 0], [1300, 1600], [900, 900], [1060, 700]];
+      let from = 120;
+      for (const [to, ms] of path.slice(1)) {
+        const t0 = performance.now();
+        await new Promise(res => { (function step(now){ const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, sec = from + (to - from) * e;
+          c.style.setProperty('--p', (sec / 1500 * 100) + '%'); t.style.transition = 'none'; pos(t, tx(sec), 238.5);
+          const src = thumb(sec); if (!im.src.endsWith(src)) im.src = src; lab.textContent = fmt(sec);
+          k < 1 ? requestAnimationFrame(step) : res(); })(performance.now()); });
+        from = to; await wait(250);
+      }
+      await wait(500); t.classList.remove('hold'); pv.classList.remove('on'); c.classList.remove('dragging'); setT(c, 1060); await wait(1500); }
   };
-  let on = false, running = false;
-  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !running) loop(); }, { threshold: .35 }).observe(clips[0].closest('.phones'));
-  async function loop(){ running = true;
-    while (on) { for (const c of clips) { if (!on) break; c.closest('figure').classList.add('playing'); await play[c.dataset.clip](c); c.closest('figure').classList.remove('playing'); await wait(400); } }
-    running = false; }
+  document.querySelectorAll('.phones').forEach(row => {
+    const clips = [...row.querySelectorAll('.clip')]; if (!clips.length) return;
+    let on = false, running = false;
+    new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !running) loop(); }, { threshold: .35 }).observe(row);
+    async function loop(){ running = true;
+      while (on) { for (const c of clips) { if (!on) break; await play[c.dataset.clip](c); await wait(400); } }
+      running = false; }
+  });
 })();
 </script>
 </body>
