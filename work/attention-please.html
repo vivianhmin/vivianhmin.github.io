@@ -170,11 +170,11 @@
   .scrub img{width:min(100%,210px);aspect-ratio:150/234;object-fit:contain;image-rendering:auto}
   .scrub input{width:100%;accent-color:var(--ink)}
   .scrub figcaption{margin:0;display:flex;justify-content:space-between;width:100%}
-  .heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
-  .heads div{border-top:1px solid var(--line);padding-top:16px}
-  .heads b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,38px);line-height:1.05;letter-spacing:-.02em}
-  .heads span{display:block;color:var(--muted);font-size:15px;margin-top:10px}
-  @media (max-width:900px){ .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .scrub,.heads{grid-template-columns:minmax(0,1fr)} }
+  .heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:clamp(24px,3vw,44px);row-gap:0;margin-top:56px}
+  .heads div{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-rows:subgrid;grid-row:span 2;align-content:start}
+  .heads b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,32px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+  .heads span{display:block;color:var(--muted);font-size:15px;line-height:1.4;margin-top:8px;text-wrap:balance}
+  @media (max-width:900px){ .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .scrub,.heads{grid-template-columns:minmax(0,1fr)} .heads{row-gap:28px} .heads div{grid-row:auto;display:block} }
   .credit .sep{margin:0 .6em;opacity:.6}
   @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
 </style>
@@ -279,9 +279,9 @@
       </div>
     </div>
     <div class="heads rise">
-      <div><b>What Shames Silences</b><span>Technology · online violence against women</span></div>
-      <div><b>What Shoots Shatters</b><span>Gun violence · children</span></div>
-      <div><b>What Leaks Lingers</b><span>Corporate accountability · oil spills</span></div>
+      <div><b>What Shames Silences</b><span>Online violence against women</span></div>
+      <div><b>What Shoots Shatters</b><span>Gun violence against children</span></div>
+      <div><b>What Leaks Lingers</b><span>Oil spills and corporate accountability</span></div>
     </div>
     <div class="scrub rise">
       <figure><img src="attention-please-shames.gif" alt="Every saved version of What Shames Silences, from black-and-white silhouette to final color" width="210" height="330" loading="lazy"><figcaption><span>What Shames Silences</span><span>22 versions</span></figcaption></figure>
