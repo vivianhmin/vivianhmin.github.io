@@ -410,13 +410,12 @@
   .xp-world.drag{transition:none}
   .xp-world *{transform-style:preserve-3d}
   .xp-g{position:absolute;left:0;top:0;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
-  .xp-fr,.xp-p,.xp-flap,.xp-floor{position:absolute;transition:transform .5s ease}
+  .xp-fr,.xp-p,.xp-flap,.xp-floor{position:absolute}
   .xp-fr{border:calc(var(--u)*.05) solid #c47466;box-shadow:inset 0 0 0 calc(var(--u)*.055) #24534d,0 0 0 1px #a85d50}
   .xp-p{background-repeat:no-repeat;backface-visibility:hidden}
   .xp-p.b{background-color:#e3aabb;backface-visibility:hidden}
-  .xp-p.t::after,.xp-p.bt::after{content:"";position:absolute;inset:0;pointer-events:none}
-  .xp-p.t::after{background:linear-gradient(rgba(255,255,255,.12),rgba(0,0,0,.06))}
-  .xp-p.bt::after{background:linear-gradient(rgba(0,0,0,.1),rgba(255,255,255,.05))}
+  .xp-world .xp-p{transform-style:flat;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .xp-p.bt:not(.b){filter:brightness(.93)}
   .xp-floor{background:url(zine/elevator-wall.webp) center/cover #e0a6b8}
   .xp-floor svg{position:absolute;top:8%;height:84%;width:41%}
   .xp-flap{background:#0f5257 center/contain no-repeat;border:2px solid #e9b9c3}
@@ -715,8 +714,8 @@
       Object.assign(f.style,{width:fw+'px',height:D+'px',left:(j? W/2+2 : -W/2-fw-2)+'px',top:-D/2+'px'}); f.dataset.flap=j; gFr.appendChild(f); });
     const mk=(g,list)=>list.forEach((n,k)=>['t','bt'].forEach(h=>{ ['f','b'].forEach(face=>{
       const p=document.createElement('div'); p.className='xp-p '+h+(face==='b'?' b':'');
-      Object.assign(p.style,{width:W+'px',height:H/2+'px',left:-W/2+'px',top:(h==='t'?0:-H/2)+'px',backgroundImage:`url(zine/${n}.webp?v=3)`,backgroundSize:`${W}px ${H}px`,backgroundPosition:h==='t'?'top':'bottom',transformOrigin:h==='t'?'50% 0':'50% 100%'});
-      if(face==='b'){ const off=(4-k)*H+(h==='t'?0:H/2); Object.assign(p.style,{backgroundImage:'url(zine/elevator-wall-v.webp)',backgroundSize:`${W}px ${5*H}px`,backgroundPosition:`0 ${-off}px`}); }
+      const OV=1.5; Object.assign(p.style,{width:W+'px',height:(H/2+OV)+'px',left:-W/2+'px',top:(h==='t'?0:-H/2-OV)+'px',backgroundImage:`url(zine/${n}.webp?v=3)`,backgroundSize:`${W}px ${H}px`,backgroundPosition:h==='t'?'top':'bottom',transformOrigin:h==='t'?'50% 0':'50% 100%'});
+      if(face==='b'){ const off=(4-k)*H+(h==='t'?0:H/2-OV); Object.assign(p.style,{backgroundImage:'url(zine/elevator-wall-v.webp)',backgroundSize:`${W}px ${5*H}px`,backgroundPosition:`0 ${-off}px`}); }
       p.dataset.k=k; p.dataset.face=face; g.appendChild(p); }); }));
     mk(gUp,UP); mk(gDown,DOWN);
     layout();
