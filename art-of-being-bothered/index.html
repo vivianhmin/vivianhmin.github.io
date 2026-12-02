@@ -469,8 +469,13 @@ body.focused #artControls{display:flex}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<style>/* when shown inside the portfolio page, a round cursor marks the walkable area */
-html.embedded,html.embedded *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='11' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='15' cy='15' r='11' fill='none' stroke='%231b1b1b' stroke-width='1.8'/%3E%3C/svg%3E") 15 15,pointer!important}</style>
+<style>/* when shown inside the portfolio page: a magnifying-glass cursor, and overlays scaled to fit the frame (no scrolling) */
+html.embedded,html.embedded *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='13' cy='13' r='8.5' stroke='%23fff' stroke-width='5'/%3E%3Cline x1='19.5' y1='19.5' x2='27' y2='27' stroke='%23fff' stroke-width='6.5'/%3E%3Ccircle cx='13' cy='13' r='8.5' stroke='%231b1b1b' stroke-width='2'/%3E%3Cline x1='19.5' y1='19.5' x2='27' y2='27' stroke='%231b1b1b' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") 13 13,zoom-in!important}
+html.embedded #shop .shopgrid{min-height:0;grid-template-columns:1.35fr 1fr!important}
+html.embedded .bstage{transform:none!important}
+html.embedded #shop .prod{padding:70px 40px 40px}
+html.embedded .sheet.fit{overflow:hidden}
+</style>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add('embedded')}catch(e){document.documentElement.classList.add('embedded')}</script>
 </head>
 <body>
@@ -1091,6 +1096,25 @@ const h=fromHash(); if(h>=0){ phi=phiStop(stops[h]); }
 Object.assign(cam,walkPose(phi)); render(); updateActive();
 skipToDay();
 window.__museum={focusArt,returnToWalk,openInfo,flip,walkTo,walkToStop,stops,days};
+})();
+</script>
+
+<script>
+/* embedded: shrink an open sheet's content so it fits the frame without scrolling */
+(function(){
+  if (!document.documentElement.classList.contains('embedded')) return;
+  function fit(){
+    document.querySelectorAll('#shop.open').forEach(sh => {
+      const inner = sh.querySelector('.inner'); if (!inner) return;
+      inner.style.zoom = 1; inner.style.minHeight = ''; const g = inner.firstElementChild; if (g) g.style.minHeight = ''; sh.classList.remove('fit');
+      const bar = sh.querySelector('.bar'), barH = bar && getComputedStyle(bar).position !== 'absolute' ? bar.offsetHeight : 0;
+      const need = inner.scrollHeight + barH, have = innerHeight;
+      if (need > have + 2) { const z = Math.max(.45, (have - 4) / need); inner.style.zoom = z; sh.classList.add('fit');
+        if (g && sh.id === 'shop') { g.style.minHeight = ((have - 2) / z) + 'px'; } }
+    });
+  }
+  new MutationObserver(() => requestAnimationFrame(fit)).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', fit);
 })();
 </script>
 </body>

@@ -198,7 +198,7 @@
   .credit .sep{margin:0 .6em;opacity:.6}
   @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
   .frame-cue{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);margin:0 0 12px}
-  .frame-cue .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+  .frame-cue .mag{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;flex:none}
   .museum-frame{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#f3f2ef;border:1px solid var(--line)}
   .museum-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   @media (max-width:900px){ .museum-frame{aspect-ratio:3/4} }
@@ -231,7 +231,7 @@
     </dl>
   </header>
 
-  <p class="frame-cue rise"><span class="dot" aria-hidden="true"></span>Click inside to walk the gallery.</p>
+  <p class="frame-cue rise"><svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/></svg>Click inside to walk the gallery.</p>
   <div class="museum-frame rise">
     <iframe src="../art-of-being-bothered/" title="The Museum of Minor Miseries: walk through the virtual museum" allow="fullscreen" allowfullscreen loading="eager"></iframe>
   </div>
