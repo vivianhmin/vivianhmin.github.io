@@ -800,7 +800,7 @@ function step(dir){ if(mode==='walk'){ if(dir>0&&active===stops.length-1){ openS
 scene.addEventListener('wheel',e=>{ e.preventDefault(); if(mode!=='walk')return; const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX; setPhi(phi+d*.035); clearTimeout(snapT); snapT=setTimeout(snap,260); },{passive:false});
 let drag=null, snapT;
 function snap(){ if(mode==='walk'&&!anim) walkToStop(active) }
-// drag with a mouse, or swipe with a finger: up/left walks forward, down/right walks back
+// drag with a mouse (left walks forward), or swipe with a finger sideways only (right walks forward)
 let glide=0;
 function stopGlide(){ if(glide){ cancelAnimationFrame(glide); glide=0; } }
 scene.addEventListener('pointerdown',e=>{ stopGlide(); clearTimeout(snapT);
@@ -809,8 +809,9 @@ scene.addEventListener('pointerdown',e=>{ stopGlide(); clearTimeout(snapT);
 scene.addEventListener('pointermove',e=>{
   if(drag){ const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if(!drag.moved&&Math.hypot(dx,dy)>(drag.touch?8:5)){ drag.moved=true; scene.classList.add('dragging'); drag.axis=(drag.touch&&Math.abs(dy)>Math.abs(dx))?'y':'x'; }
+    if(drag.moved&&drag.axis==='y'){ return; }
     if(drag.moved&&mode==='walk'){
-      const amt=drag.axis==='y'?-dy:-dx, k=drag.touch?(drag.axis==='y'?.09:.075):.06;
+      const amt=drag.touch?dx:-dx, k=drag.touch?.075:.06;
       const now=performance.now(), dt=Math.max(1,now-drag.lt), v=(amt*k-drag.last)/dt;
       drag.lv=drag.lv*.6+v*.4; drag.last=amt*k; drag.lt=now;
       setPhi(drag.p+amt*k); } }
