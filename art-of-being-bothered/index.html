@@ -98,9 +98,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--red);outli
 #world .art .dep{position:absolute;inset:0;background:#d4d4d4;border:1px solid rgba(0,0,0,.08)}
 #world .art .wshadow{position:absolute;inset:4% 2% -4% 6%;transform:translateZ(-19px);background:rgba(0,0,0,.42);filter:blur(10px);transition:all .45s}
 #world .art.lit .wshadow{inset:6% 0 -8% 10%;background:rgba(0,0,0,.5);filter:blur(14px)}
+@media (pointer:coarse){#world .art .wshadow,#world .art.lit .wshadow{filter:none;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,.18) 70%,rgba(0,0,0,0))}}
 #world .art .face{position:absolute;inset:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-#world .art .front{padding:3%;filter:brightness(.74) saturate(.9);transition:filter .45s ease,box-shadow .45s}
-#world .art.lit .front{filter:none;box-shadow:0 18px 34px -14px rgba(0,0,0,.65),0 0 40px rgba(255,225,170,.25)}
+#world .art .front{padding:3%;transition:box-shadow .45s}
+#world .art .front::after{content:"";position:absolute;inset:0;background:#000;opacity:.26;transition:opacity .45s ease;pointer-events:none}
+#world .art.lit .front::after{opacity:0}
+#world .art.lit .front{box-shadow:0 18px 34px -14px rgba(0,0,0,.65),0 0 40px rgba(255,225,170,.25)}
 #world .art .front img{width:100%;height:100%;display:block}
 #world .art .lbl{transform:translateZ(20px);position:absolute;left:0;font-size:9px;line-height:1.4;white-space:nowrap;color:#efe9de;opacity:.7;transition:opacity .4s}
 #world .art.r3 .lbl{color:#2a2825}
@@ -713,7 +716,7 @@ place(mk('walltext r3 epi',`<h2>${esc(DATA.epilogue.h)}</h2><p class="lead">${es
 
 { const sl=(n,step,cls)=>Array.from({length:n},(_,k)=>`<i class="${cls}" style="transform:translateZ(${-(k+1)*step}px)"></i>`).join('');
   place(mk('exitdoor',`<div class="exitsign">${sl(4,1.75,'sdep')}<span>EXIT</span></div><div class="door">${sl(4,1,'fdep')}<div class="dpanel"><span>Thank you<br>for visiting</span><b>Exit through the shop →</b></div></div>`),EXIT_A,RO-6,{y:FLOOR_Y-215,w:190,h:430}); }
-const frontHTML=d=>d.art?`<img src="${d.art}" alt="Illustration for day ${d.day}" loading="lazy" draggable="false">`:`<div class="ph"><div class="n">${pad(d.day)}</div><div class="t">ILLUSTRATION IN PROGRESS</div></div>`;
+const frontHTML=d=>d.art?`<img src="${d.art}" alt="Illustration for day ${d.day}" decoding="async" draggable="false">`:`<div class="ph"><div class="n">${pad(d.day)}</div><div class="t">ILLUSTRATION IN PROGRESS</div></div>`;
 const DEPTH=[1,2,3,4].map(k=>`<i class="dep" style="transform:translateZ(${-k*2.2}px);filter:brightness(${1-k*.05})"></i>`).join('');
 const arts=days.map((d,i)=>{
   const e=mk('art '+ROOMCLS(d.act),`<div class="halo"></div><div class="flip" style="height:${ART_H}px"><i class="wshadow"></i>${DEPTH}<div class="face front">${frontHTML(d)}</div></div>
@@ -797,14 +800,33 @@ function step(dir){ if(mode==='walk'){ if(dir>0&&active===stops.length-1){ openS
 scene.addEventListener('wheel',e=>{ e.preventDefault(); if(mode!=='walk')return; const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX; setPhi(phi+d*.035); clearTimeout(snapT); snapT=setTimeout(snap,260); },{passive:false});
 let drag=null, snapT;
 function snap(){ if(mode==='walk'&&!anim) walkToStop(active) }
-scene.addEventListener('pointerdown',e=>{ drag={x:e.clientX,p:phi,moved:false}; scene.setPointerCapture(e.pointerId); });
+// drag with a mouse, or swipe with a finger: up/left walks forward, down/right walks back
+let glide=0;
+function stopGlide(){ if(glide){ cancelAnimationFrame(glide); glide=0; } }
+scene.addEventListener('pointerdown',e=>{ stopGlide(); clearTimeout(snapT);
+  drag={x:e.clientX,y:e.clientY,p:phi,moved:false,touch:e.pointerType!=='mouse',axis:null,lt:performance.now(),lv:0,last:0};
+  try{ scene.setPointerCapture(e.pointerId); }catch(_){} });
 scene.addEventListener('pointermove',e=>{
-  if(drag){ const dx=e.clientX-drag.x; if(Math.abs(dx)>5){drag.moved=true;scene.classList.add('dragging')} if(drag.moved&&mode==='walk') setPhi(drag.p-dx*.06); }
-  hoverAt(e);
+  if(drag){ const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)>(drag.touch?8:5)){ drag.moved=true; scene.classList.add('dragging'); drag.axis=(drag.touch&&Math.abs(dy)>Math.abs(dx))?'y':'x'; }
+    if(drag.moved&&mode==='walk'){
+      const amt=drag.axis==='y'?-dy:-dx, k=drag.touch?(drag.axis==='y'?.09:.075):.06;
+      const now=performance.now(), dt=Math.max(1,now-drag.lt), v=(amt*k-drag.last)/dt;
+      drag.lv=drag.lv*.6+v*.4; drag.last=amt*k; drag.lt=now;
+      setPhi(drag.p+amt*k); } }
+  if(e.pointerType==='mouse') hoverAt(e);
 });
+function endDrag(){ scene.classList.remove('dragging'); const d=drag; drag=null; return d; }
+scene.addEventListener('pointercancel',()=>{ const d=endDrag(); if(d&&d.moved&&mode==='walk') snap(); });
 scene.addEventListener('pointerup',e=>{
-  scene.classList.remove('dragging'); const d=drag; drag=null; if(!d)return;
-  if(d.moved){ if(mode==='walk') snap(); return; }
+  const d=endDrag(); if(!d)return;
+  if(d.moved){ if(mode!=='walk') return;
+    let v=d.touch?Math.max(-.25,Math.min(.25,d.lv)):0;       // degrees per ms, capped
+    if(Math.abs(v)<.01){ snap(); return; }
+    let t0=performance.now();
+    const step=now=>{ const dt=now-t0; t0=now; setPhi(phi+v*dt); v*=Math.pow(.9,dt/16);
+      if(Math.abs(v)>.004) glide=requestAnimationFrame(step); else { glide=0; snap(); } };
+    glide=requestAnimationFrame(step); return; }
   if(document.elementsFromPoint(e.clientX,e.clientY).some(n=>n.closest&&n.closest('.exitdoor'))){ openSheet('shop'); return; }
   const hit=artAt(e.clientX,e.clientY);
   if(hit<0){ return; }
