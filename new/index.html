@@ -370,6 +370,9 @@
   .id span:nth-child(2){font-size:15px;font-weight:450}
   .id span:nth-child(3),.id .here{font-size:13px;font-weight:450;margin-top:2px}
   .exp > .hint{margin:-12px 0 18px;font-size:15px;color:color-mix(in srgb,var(--ink) 62%,transparent)}
+  .ext a em,.m-ah em{font-style:italic}
+  .ext a .arr,.m-ah .arr{display:inline-block;font-style:normal;transition:transform .25s ease}
+  .ext a:hover .arr,.m-ah:hover .arr{transform:translateX(4px)}
   @media (max-width:900px){ .about-body{grid-template-columns:minmax(0,1fr)} .about-photo{max-width:280px;height:auto;width:100%} .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
 </style>
 </head>
@@ -396,11 +399,11 @@
     <li><a href="#work" data-for="work">Work</a></li>
     <li><a href="#about" data-for="about">About</a></li>
     <li><a href="#contact" data-for="contact">Contact</a></li>
-    <li class="ext"><a href="../work/after-hours.html">After Hours</a></li>
+    <li class="ext"><a href="../work/after-hours.html"><em>After Hours</em> <span class="arr" aria-hidden="true">→</span></a></li>
   </ol>
 </nav>
 
-<a class="m-ah" href="../work/after-hours.html">After Hours</a>
+<a class="m-ah" href="../work/after-hours.html"><em>After Hours</em> <span class="arr" aria-hidden="true">→</span></a>
 <button class="theme" id="theme" aria-label="Switch to dark mode">
   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
   <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
