@@ -281,6 +281,9 @@
   .rolls .roll:first-child{margin-top:calc(var(--h) * .35)}
   @media (max-width:900px){ .roll{--tilt:-2.4deg} .rolls .roll:nth-of-type(even){--tilt:2.4deg} .roll-body{margin:0 -40px 0 0} }
   @media (prefers-reduced-motion: no-preference){ .roll-body{transition:transform .6s ease} .roll:hover .roll-body{transform:rotate(calc(var(--tilt) * .6))} }
+  .id a{font-weight:500}
+  .id span{font-size:15px;font-weight:450;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+  .id span + span,.id .disc{font-size:13px;font-style:normal;margin-top:2px}
 </style>
 </head>
 <body>
