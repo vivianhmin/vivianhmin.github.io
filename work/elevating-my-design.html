@@ -411,7 +411,7 @@
   .xp-world.drag{transition:none}
   .xp-world *{transform-style:preserve-3d}
   .xp-g{position:absolute;left:0;top:0;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
-  .xp-fr,.xp-p,.xp-flap,.xp-floor{position:absolute}
+  .xp-fr,.xp-p,.xp-floor{position:absolute}
   .xp-fr{border:calc(var(--u)*.05) solid #c47466;box-shadow:inset 0 0 0 calc(var(--u)*.055) #24534d,0 0 0 1px #a85d50}
   .xp-p{background-repeat:no-repeat;backface-visibility:hidden}
   .xp-p.b{background-color:#e3aabb;backface-visibility:hidden}
@@ -419,7 +419,6 @@
   .xp-p.bt:not(.b){filter:brightness(.93)}
   .xp-floor{background:#e888b0}
   .xp-floor svg{position:absolute;top:8%;height:84%;width:41%}
-  .xp-flap{background:#0f5257;border:2px solid #e9b9c3;overflow:hidden}
   .xp-hint{text-align:center;color:var(--muted);font-size:16px;margin-top:6px}
   .xp-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
   .views{display:flex;gap:4px;flex-wrap:wrap}
@@ -747,12 +746,6 @@
     const fl=document.createElement('div'); fl.className='xp-floor'; Object.assign(fl.style,{width:W*.88+'px',height:D*.84+'px',left:-W*.44+'px',top:-D*.42+'px'});
     fl.innerHTML=`<svg viewBox="0 0 200 520" preserveAspectRatio="none" style="left:9%;position:absolute;top:8%;height:84%;width:41%"><rect width="200" height="520" fill="#8fbcb8"/><rect width="200" height="520" fill="none" stroke="#f2dc8c" stroke-width="14"/></svg><svg viewBox="0 0 200 520" preserveAspectRatio="none" style="right:9%;position:absolute;top:8%;height:84%;width:41%"><rect width="200" height="520" fill="#8fbcb8"/><rect width="200" height="520" fill="none" stroke="#f2dc8c" stroke-width="14"/></svg>`;
     gFr.appendChild(fl);
-    const fw=D*241/810*1.05;
-    const fl2=W*.98, fw2=fl2*241/810*1.06;
-    ['down','up'].forEach((s,j)=>{ const f=document.createElement('div'); f.className='xp-flap';
-      Object.assign(f.style,{width:fl2+'px',height:fw2+'px',left:-fl2/2+'px',top:(j? D/2+3 : -D/2-fw2-3)+'px'});
-      f.innerHTML=`<i style="position:absolute;left:50%;top:50%;width:${fw2}px;height:${fl2}px;background:url(zine/dir-${s}.webp?v=3) center/contain no-repeat;transform:translate(-50%,-50%) rotate(${j?90:-90}deg)"></i>`;
-      f.dataset.flap=j; gFr.appendChild(f); });
     const mk=(g,list)=>list.forEach((n,k)=>['t','bt'].forEach(h=>{ ['f','b'].forEach(face=>{
       const p=document.createElement('div'); p.className='xp-p '+h+(face==='b'?' b':'');
       const OV=1.5; Object.assign(p.style,{width:W+'px',height:(H/2+OV)+'px',left:-W/2+'px',top:(h==='t'?0:-H/2-OV)+'px',backgroundImage:`url(zine/${n}.webp?v=3)`,backgroundSize:`${W}px ${H}px`,backgroundPosition:h==='t'?'top':'bottom',transformOrigin:h==='t'?'50% 0':'50% 100%'});
@@ -765,7 +758,6 @@
     const v=+fold.value, h=H*v, th=Math.acos(Math.min(v,.999))*180/Math.PI, y0=2.5*h;
     gFr.querySelectorAll('.xp-fr').forEach(f=>{ const k=+f.dataset.k; f.style.transform=`translate3d(0,${y0-k*h}px,0) rotateX(90deg)`; });
     gFr.querySelector('.xp-floor').style.transform=`translate3d(0,${y0-1}px,0) rotateX(90deg)`;
-    gFr.querySelectorAll('.xp-flap').forEach(f=>{ f.style.transform=`translate3d(0,${y0}px,0) rotateX(90deg)`; });
     [gUp,gDown].forEach(g=>g.querySelectorAll('.xp-p').forEach(p=>{
       const k=+p.dataset.k, top=p.classList.contains('t'), back=p.dataset.face==='b';
       const y= top ? y0-(k+1)*h : y0-k*h;
