@@ -268,6 +268,19 @@
   .princ li,.lessons li,.why li,.lang li,.spec li{grid-template-columns:minmax(0,1fr);gap:6px}
   .contact h2{font-family:var(--type);font-weight:400;letter-spacing:0;font-size:clamp(22px,2.2vw,32px)}
   .contact ul{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px;font-size:17px}
+
+  /* ---------- film strips only, no canisters: each roll runs on a slight diagonal, alternating direction ---------- */
+  html,body{overflow-x:clip}
+  .rolls{overflow:visible}
+  .roll{--tilt:-3.2deg;margin:0 0 calc(var(--h) * .55)}
+  .rolls .roll:nth-of-type(even){--tilt:3.2deg}
+  .roll-body{display:block;transform:rotate(var(--tilt));margin:0 -14vw 0 -10vw;transform-origin:50% 50%}
+  .roll-body .lane{-webkit-mask:none;mask:none}
+  .roll-name{position:absolute;z-index:2;left:10vw;bottom:calc(100% + 10px);font:600 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+  .rolls .roll:nth-of-type(even) .roll-name{left:auto;right:calc(14vw + 48px)}
+  .strip{padding:0 clamp(80px,10vw,160px)}
+  @media (max-width:900px){ .roll{--tilt:-2.4deg} .rolls .roll:nth-of-type(even){--tilt:2.4deg} .roll-body{margin:0 -40px} .roll-name{left:48px} .rolls .roll:nth-of-type(even) .roll-name{right:48px} }
+  @media (prefers-reduced-motion: no-preference){ .roll-body{transition:transform .6s ease} .roll:hover .roll-body{transform:rotate(calc(var(--tilt) * .6))} }
 </style>
 </head>
 <body>
@@ -293,7 +306,7 @@
   </section>
 
   <section class="rolls" aria-labelledby="ro-h">
-    <p class="rolls-cap rise"><b id="ro-h">Film</b><span>One roll per country. Scroll over each strip to unroll it, and click a frame to open it.</span></p>
+    <p class="rolls-cap rise"><b id="ro-h">Film</b><span>One roll per country. Scroll over a strip to move along it, and click a frame to open it.</span></p>
     <div id="rolls"></div>
   </section>
 </main>
@@ -366,7 +379,7 @@
   const rollHTML = r => `
       <div class="roll ${r.kind} rise" aria-label="${r.name}" role="group">
         <div class="roll-body">
-          <div class="can" aria-hidden="true">${canSVG(r)}</div>
+          <span class="roll-name">${r.name}</span>
           <div class="lane" tabindex="0" aria-label="${r.name} photographs, scroll sideways"><div class="strip">${
             r.photos.length ? r.photos.map((n, i) => `<button class="frame" type="button" data-n="${n}" aria-label="Open photo from ${r.name}"><span class="edge t">${String(i + 1).padStart(2, '0')}  ▸</span><span class="pic"><img src="after-hours/p${n}-t.webp" alt="" loading="lazy" draggable="false"></span><span class="edge">${r.name}  ${String(i + 1).padStart(2, '0')}A</span></button>`).join('')
             : Array.from({ length: 3 }, () => '<span class="frame empty">soon</span>').join('')
