@@ -284,6 +284,18 @@
   .id a{font-weight:500}
   .id span{font-size:15px;font-weight:450;color:color-mix(in srgb,var(--ink) 74%,transparent)}
   .id span + span,.id .disc{font-size:13px;font-style:normal;margin-top:2px}
+
+  /* ---------- morning mode (sun button) ---------- */
+  .theme .sun{display:block!important} .theme .moon{display:none!important}
+  html.ah-day .theme .sun{display:none!important} html.ah-day .theme .moon{display:block!important}
+  html.ah-day{background:#dfeaf6}
+  html.ah-day body{background:linear-gradient(180deg,#5f8bcb 0%,#9cc0ea 45%,#dfeaf6 100%) no-repeat;--bg:#dfeaf6;--ink:#141414;--muted:#3d4256;--line:rgba(20,20,20,.18);--soft:rgba(255,255,255,.4);color:#141414;color-scheme:light}
+  html.ah-day .stars{display:none}
+  html.ah-day .id,html.ah-day .id a,html.ah-day .theme,html.ah-day .theme svg{color:#141414}
+  html.ah-day .id span{color:color-mix(in srgb,#141414 74%,transparent)}
+  html.ah-day .fridge,html.ah-day .rolls,html.ah-day .rolls-cap{--ink:#141414;--muted:#3d4256;color:#141414}
+  html.ah-day .fridge img{filter:drop-shadow(0 18px 28px rgba(0,0,0,.18))}
+  body{transition:background .6s ease}
 </style>
 </head>
 <body>
@@ -331,13 +343,9 @@
   const root = document.documentElement;
 
   const btn = document.getElementById('theme');
-  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
-  btn.addEventListener('click', () => {
-    root.dataset.theme = isDark() ? 'light' : 'dark';
-    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
-    label();
-  });
+  // this page starts at night; the sun button turns it into morning, the moon brings the night back
+  const label = () => btn.setAttribute('aria-label', root.classList.contains('ah-day') ? 'Switch to night' : 'Switch to morning');
+  btn.addEventListener('click', () => { root.classList.toggle('ah-day'); label(); });
   label();
 
   /* keep the fixed project details above the black footer */
