@@ -302,6 +302,15 @@
   html.ah-scrolled .id{opacity:0;pointer-events:none}
   .roll-body{margin:0 calc(-1 * var(--dxr,0px) - 4vw) 0 calc(-1 * var(--dxl,0px) - 4vw)!important}
   .strip{padding-left:calc(4vw + 6px)!important}
+
+  /* morning: the same flat illustrated clouds as the home page */
+  .ah-clouds{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s ease}
+  html.ah-day .ah-clouds{opacity:1}
+  .ah-clouds .cloud{position:absolute;animation:float var(--d,26s) ease-in-out var(--s,0s) infinite alternate;will-change:transform}
+  .ah-clouds .cloud svg{display:block;width:100%;height:auto;overflow:visible}
+  .ah-clouds .c-lit{fill:#efede8}
+  @keyframes float{0%{transform:translate(-40px,0)}50%{transform:translate(0,-5px)}100%{transform:translate(40px,0)}}
+  @media (prefers-reduced-motion: reduce){ .ah-clouds .cloud{animation:none} }
 </style>
 </head>
 <body>
@@ -462,6 +471,34 @@
     const measure = () => { const b = rolls.getBoundingClientRect(); r.style.setProperty('--dxl', b.left + 'px'); r.style.setProperty('--dxr', (document.documentElement.clientWidth - b.right) + 'px'); };
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { measure(); onScroll(); });
     measure(); onScroll();
+  })();
+
+  /* morning clouds, drawn the same way as on the home page */
+  (() => {
+  function cloud(seed){
+    let x = seed * 9301 + 49297; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+    const flip = rnd() < .45, baseY = 70, baseH = 40;
+    const bigR = 34 + rnd() * 8, bigX = 100, bigY = baseY + 10 - bigR * .5;
+    const smR = 18 + rnd() * 7, smX = bigX - bigR * .95 - smR * .25 + rnd() * 4, smY = baseY + 2 - smR * .3;
+    let right = bigX + bigR * (1.3 + rnd() * .35), extra = '';
+    if (rnd() < .45) { const r3 = 11 + rnd() * 6, cx3 = bigX + bigR * .85 + r3 * .2;
+      extra = `<circle cx="${cx3.toFixed(1)}" cy="${(baseY + 3).toFixed(1)}" r="${r3.toFixed(1)}"/>`; right = Math.max(right, cx3 + r3 + 10); }
+    const left = smX - smR - 14 - rnd() * 14;
+    const shapes = `<rect x="${left.toFixed(1)}" y="${baseY}" width="${(right - left).toFixed(1)}" height="${baseH}" rx="${baseH / 2}"/>` +
+      `<circle cx="${bigX}" cy="${bigY.toFixed(1)}" r="${bigR.toFixed(1)}"/>` +
+      `<circle cx="${smX.toFixed(1)}" cy="${smY.toFixed(1)}" r="${smR.toFixed(1)}"/>` + extra;
+    const top = bigY - bigR - 1, w = right - left + 2, h = baseY + baseH - top + 1, x0 = left - 1;
+    const g = flip ? `<g class="c-lit" transform="translate(${(2 * x0 + w).toFixed(1)} 0) scale(-1 1)">` : `<g class="c-lit">`;
+    return `<svg viewBox="${x0.toFixed(1)} ${top.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" aria-hidden="true">${g}${shapes}</g></svg>`;
+  }
+    const box = document.createElement('div'); box.className = 'ah-clouds'; box.setAttribute('aria-hidden', 'true');
+    const small = innerWidth < 900;
+    [[22, 9, 170], [58, 4, 150], [88, 24, 175], [4, 46, 130], [60, 80, 150], [86, 62, 130], [16, 86, 150]].forEach(([l, t, w], i) => {
+      const c = document.createElement('span'); c.className = 'cloud'; c.innerHTML = cloud(i * 7 + 3);
+      const d = 22 + Math.random() * 12; c.style.cssText = `left:${l}%;top:${t}%;width:${small ? w * .55 : w}px;--d:${d.toFixed(1)}s;--s:${(-Math.random() * d * 2).toFixed(1)}s`;
+      box.appendChild(c);
+    });
+    document.body.prepend(box);
   })();
 </script>
 </body>
