@@ -362,7 +362,8 @@
   .exp{padding-top:clamp(80px,11vh,128px)}
   .about-body{grid-template-columns:minmax(0,1fr) auto}
   .about-photo{width:auto;height:var(--ph,auto)}
-  .lede-1{display:block;font-style:italic;white-space:nowrap}
+  .lede-1{display:block;width:max-content;font-style:italic;white-space:nowrap;font-weight:300;line-height:1.15;margin-bottom:.55em}
+  .intro .lede{font-size:clamp(17px,min(1.55vw,2.6vh),24px);line-height:1.45;letter-spacing:-.005em}
   @media (max-width:900px){ .about-body{grid-template-columns:minmax(0,1fr)} .about-photo{max-width:280px;height:auto;width:100%} .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
 </style>
 </head>
@@ -744,7 +745,7 @@
       if ('letterSpacing' in cx) cx.letterSpacing = cs.letterSpacing;
       return Math.max(...Object.values(GREET).map(t => cx.measureText(t).width)) + px * .12; };
     const fitL1 = () => { const l1 = lede.querySelector('.lede-1'); l1.style.fontSize = ''; const W = lede.clientWidth;
-      if (l1.scrollWidth > W) l1.style.fontSize = (parseFloat(getComputedStyle(l1).fontSize) * W / l1.scrollWidth * .98) + 'px'; };
+      l1.style.fontSize = (parseFloat(getComputedStyle(l1).fontSize) * W / l1.scrollWidth * .99) + 'px'; };
     const place = () => {
       face.style.width = face.style.top = face.style.left = ''; lede.style.maxWidth = ''; fitL1();
       if (innerWidth <= 900) { window.__pruneClouds && window.__pruneClouds(); return; }
@@ -757,7 +758,7 @@
       if (hw > textW) hello.style.fontSize = (parseFloat(getComputedStyle(hello).fontSize) * textW / hw) + 'px';
       lede.style.maxWidth = textW + 'px';
       const l1 = lede.querySelector('.lede-1'); l1.style.fontSize = '';
-      if (l1.scrollWidth > textW) l1.style.fontSize = (parseFloat(getComputedStyle(l1).fontSize) * textW / l1.scrollWidth * .98) + 'px';
+      l1.style.fontSize = (parseFloat(getComputedStyle(l1).fontSize) * textW / l1.scrollWidth * .99) + 'px';   // the intro line spans the text column
       const left = ledeLeft + textW + 32;
       const w = Math.min(colW - left, (ib.height - 24) * 460 / 540, 680);
       if (w >= 200) {
