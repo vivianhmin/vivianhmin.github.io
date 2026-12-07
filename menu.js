@@ -4,7 +4,7 @@
   const FLOORS = [
     { n: 4, label: 'Visitor Services', items: [
       { t: 'About Me', href: 'about.html' },
-      { t: 'Résumé', href: 'https://drive.google.com/file/d/1c6DMm8Z1MP-MToHDBZrGJSLy36__Mzmx/view?usp=drive_link', ext: true } ] },
+      { t: 'Résumé', href: 'https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing', ext: true } ] },
     { n: 3, label: 'Professional', items: [
       { t: 'Player Redesign', href: 'player-redesign.html' },
       { t: 'FAQ Chatbot', href: 'faq-chatbot.html' },

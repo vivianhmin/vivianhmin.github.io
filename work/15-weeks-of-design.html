@@ -218,6 +218,22 @@
   .fridge-fig img{display:block;width:min(100%,260px);height:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.12))}
   .fridge-fig figcaption{margin-top:12px}
   @media (max-width:900px){ .fridge-fig{margin:24px 0 8px;align-items:center} .fridge-fig img{width:min(60vw,240px)} }
+
+  /* ---------- type + layout refresh: typewriter display, Plex Sans text, stacked sections ---------- */
+  @font-face{font-family:'Plex Sans';src:url(../new/assets/fonts/plex-sans.woff2) format('woff2');font-weight:100 700;font-display:swap}
+  @font-face{font-family:'Cutive';src:url(../new/assets/fonts/cutive.ttf) format('truetype');font-display:swap}
+  :root{--sans:'Plex Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--serif:var(--sans);
+    --type:'American Typewriter','Cutive','Courier New',monospace;--side:clamp(240px,20vw,300px)}
+  main{padding-right:clamp(24px,6vw,88px)}
+  h1{font-family:var(--type);font-weight:400;letter-spacing:0;font-variation-settings:normal}
+  .lede{font-weight:400;letter-spacing:-.012em;line-height:1.24}
+  .sec-h{grid-template-columns:minmax(0,1fr);gap:18px;max-width:46rem}
+  .sec-h h2{font-weight:500;letter-spacing:-.02em;line-height:1.1}
+  .sec-h .txt p,.sec-h .txt ul{max-width:42rem}
+  .pull{font-weight:400;letter-spacing:-.012em}
+  .princ li,.lessons li,.why li,.lang li,.spec li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .contact h2{font-family:var(--type);font-weight:400;letter-spacing:0}
+  .contact ul{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px;font-size:17px}
 </style>
 </head>
 <body>
@@ -372,7 +388,7 @@
   </section>
 
   <nav class="pn" aria-label="More work">
-    <a href="art-of-being-bothered.html"><small>Previous</small><b>The Art of Being Bothered</b></a>
+    <a href="end-child-marriage.html"><small>Previous</small><b>End Child Marriage</b></a>
     <a class="nx" href="elevating-my-design.html"><small>Next</small><b>Elevating My Design</b></a>
   </nav>
 </main>
@@ -380,9 +396,9 @@
 <footer class="contact" id="contact">
   <h2>Day or night, let’s connect the dots.</h2>
   <ul>
-    <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
     <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://medium.com/@minhwapyung" target="_blank" rel="noopener">Medium</a></li>
   </ul>
   <p class="foot"><span>Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></span><a href="#top" id="top-link">↑ Top</a></p>
 </footer>

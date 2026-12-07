@@ -417,9 +417,9 @@
   .xp-p.b{background-color:#e3aabb;backface-visibility:hidden}
   .xp-world .xp-p{transform-style:flat;-webkit-backface-visibility:hidden;backface-visibility:hidden}
   .xp-p.bt:not(.b){filter:brightness(.93)}
-  .xp-floor{background:url(zine/elevator-wall.webp) center/cover #e0a6b8}
+  .xp-floor{background:#e888b0}
   .xp-floor svg{position:absolute;top:8%;height:84%;width:41%}
-  .xp-flap{background:#0f5257 center/contain no-repeat;border:2px solid #e9b9c3}
+  .xp-flap{background:#0f5257;border:2px solid #e9b9c3;overflow:hidden}
   .xp-hint{text-align:center;color:var(--muted);font-size:16px;margin-top:6px}
   .xp-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
   .views{display:flex;gap:4px;flex-wrap:wrap}
@@ -429,6 +429,22 @@
   .fold{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--muted)}
   .fold input{accent-color:var(--ink);width:clamp(120px,18vw,240px)}
   @media (max-width:700px){ .views button,.seg button{font-size:14px;padding:6px 10px} }
+
+  /* ---------- type + layout refresh: typewriter display, Plex Sans text, stacked sections ---------- */
+  @font-face{font-family:'Plex Sans';src:url(../new/assets/fonts/plex-sans.woff2) format('woff2');font-weight:100 700;font-display:swap}
+  @font-face{font-family:'Cutive';src:url(../new/assets/fonts/cutive.ttf) format('truetype');font-display:swap}
+  :root{--sans:'Plex Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--serif:var(--sans);
+    --type:'American Typewriter','Cutive','Courier New',monospace;--side:clamp(240px,20vw,300px)}
+  main{padding-right:clamp(24px,6vw,88px)}
+  h1{font-family:var(--type);font-weight:400;letter-spacing:0;font-variation-settings:normal}
+  .lede{font-weight:400;letter-spacing:-.012em;line-height:1.24}
+  .sec-h{grid-template-columns:minmax(0,1fr);gap:18px;max-width:46rem}
+  .sec-h h2{font-weight:500;letter-spacing:-.02em;line-height:1.1}
+  .sec-h .txt p,.sec-h .txt ul{max-width:42rem}
+  .pull{font-weight:400;letter-spacing:-.012em}
+  .princ li,.lessons li,.why li,.lang li,.spec li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .contact h2{font-family:var(--type);font-weight:400;letter-spacing:0}
+  .contact ul{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px;font-size:17px}
 </style>
 </head>
 <body>
@@ -697,8 +713,11 @@
     fl.innerHTML=`<svg viewBox="0 0 200 520" preserveAspectRatio="none" style="left:9%;position:absolute;top:8%;height:84%;width:41%"><rect width="200" height="520" fill="#8fbcb8"/><rect width="200" height="520" fill="none" stroke="#f2dc8c" stroke-width="14"/></svg><svg viewBox="0 0 200 520" preserveAspectRatio="none" style="right:9%;position:absolute;top:8%;height:84%;width:41%"><rect width="200" height="520" fill="#8fbcb8"/><rect width="200" height="520" fill="none" stroke="#f2dc8c" stroke-width="14"/></svg>`;
     gFr.appendChild(fl);
     const fw=D*241/810*1.05;
-    ['down','up'].forEach((s,j)=>{ const f=document.createElement('div'); f.className='xp-flap'; f.style.backgroundImage=`url(zine/dir-${s}.webp?v=3)`;
-      Object.assign(f.style,{width:fw+'px',height:D+'px',left:(j? W/2+2 : -W/2-fw-2)+'px',top:-D/2+'px'}); f.dataset.flap=j; gFr.appendChild(f); });
+    const fl2=W*.98, fw2=fl2*241/810*1.06;
+    ['down','up'].forEach((s,j)=>{ const f=document.createElement('div'); f.className='xp-flap';
+      Object.assign(f.style,{width:fl2+'px',height:fw2+'px',left:-fl2/2+'px',top:(j? D/2+3 : -D/2-fw2-3)+'px'});
+      f.innerHTML=`<i style="position:absolute;left:50%;top:50%;width:${fw2}px;height:${fl2}px;background:url(zine/dir-${s}.webp?v=3) center/contain no-repeat;transform:translate(-50%,-50%) rotate(${j?90:-90}deg)"></i>`;
+      f.dataset.flap=j; gFr.appendChild(f); });
     const mk=(g,list)=>list.forEach((n,k)=>['t','bt'].forEach(h=>{ ['f','b'].forEach(face=>{
       const p=document.createElement('div'); p.className='xp-p '+h+(face==='b'?' b':'');
       const OV=1.5; Object.assign(p.style,{width:W+'px',height:(H/2+OV)+'px',left:-W/2+'px',top:(h==='t'?0:-H/2-OV)+'px',backgroundImage:`url(zine/${n}.webp?v=3)`,backgroundSize:`${W}px ${H}px`,backgroundPosition:h==='t'?'top':'bottom',transformOrigin:h==='t'?'50% 0':'50% 100%'});
@@ -715,7 +734,7 @@
     [gUp,gDown].forEach(g=>g.querySelectorAll('.xp-p').forEach(p=>{
       const k=+p.dataset.k, top=p.classList.contains('t'), back=p.dataset.face==='b';
       const y= top ? y0-(k+1)*h : y0-k*h;
-      p.style.transform=`translate3d(0,${y}px,${D/2}px) rotateX(${top?-th:th}deg)${back?' rotateY(180deg)':''}`;
+      p.style.transform=`translate3d(0,${y}px,${D/2}px) rotateX(${top?-th:th}deg)${back?(g===gDown?' rotateY(180deg) scaleX(-1)':' rotateY(180deg)'):''}`;
     }));
     const apart=mode==='apart', off=W*1.22;
     gUp.style.transform= apart?`translate3d(${off}px,0,${-D/2}px)`:'none';
@@ -742,9 +761,9 @@
 <footer class="contact" id="contact">
   <h2>Day or night, let’s connect the dots.</h2>
   <ul>
-    <li><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></li>
     <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
     <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://medium.com/@minhwapyung" target="_blank" rel="noopener">Medium</a></li>
   </ul>
   <p class="foot"><span>Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></span><a href="#top" id="top-link">↑ Top</a></p>
 </footer>
