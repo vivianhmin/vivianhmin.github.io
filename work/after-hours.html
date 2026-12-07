@@ -314,6 +314,12 @@
   .sentence{font-family:var(--type);font-weight:300;letter-spacing:0}
   .sentence b{font-weight:700}
   .sentence small{font-family:var(--sans)}
+
+  /* footer: no black band; same page colours, aligned with the main text column */
+  .contact{background:transparent!important;color:var(--ink)!important;padding:40px var(--pad) 28px calc(var(--side) + 0px)!important;margin-top:14vh!important;min-height:0!important;border-top:1px solid var(--line)}
+  .contact a{color:var(--ink)!important}
+  .contact .foot,.contact .foot a{color:var(--muted)!important}
+  @media (max-width:900px){ .contact{padding-left:var(--pad)!important} }
 </style>
 </head>
 <body>

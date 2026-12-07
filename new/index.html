@@ -374,6 +374,12 @@
   .ext a .arr,.m-ah .arr{display:inline-block;font-style:normal;transition:transform .25s ease}
   .ext a:hover .arr,.m-ah:hover .arr{transform:translateX(4px)}
   @media (max-width:900px){ .about-body{grid-template-columns:minmax(0,1fr)} .about-photo{max-width:280px;height:auto;width:100%} .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
+
+  /* footer: no black band; same page colours, aligned with the main text column */
+  .contact{background:transparent!important;color:var(--ink)!important;padding:40px var(--pad) 28px calc(var(--side) + 0px)!important;margin-top:14vh!important;min-height:0!important;border-top:1px solid var(--line)}
+  .contact a{color:var(--ink)!important}
+  .contact .foot,.contact .foot a{color:var(--muted)!important}
+  @media (max-width:900px){ .contact{padding-left:var(--pad)!important} }
 </style>
 </head>
 <body>
