@@ -341,8 +341,7 @@
     --type:'American Typewriter','Cutive','Courier New',monospace;--side:clamp(240px,20vw,300px)}
   main{padding-right:clamp(24px,6vw,88px)}
   .hello{font-family:var(--type);font-weight:400;letter-spacing:0}
-  .lede{font-family:var(--sans);font-weight:400;letter-spacing:-.018em;line-height:1.2}
-  .lede b{font-weight:600}
+  .lede{font-family:var(--sans);font-weight:300;letter-spacing:-.018em;line-height:1.2}
   .split{display:block}
   .split > .label,.exp > .label{font-family:var(--type);font-weight:400;font-size:clamp(28px,2.6vw,40px);color:var(--ink);letter-spacing:0;margin-bottom:28px}
   .about .say{max-width:38em}
@@ -354,7 +353,16 @@
   .contact .c-grid{display:block;padding-top:28px}
   .contact h2{font-family:var(--type);font-weight:400;letter-spacing:0;font-size:clamp(28px,3.4vw,52px)}
   .contact .c-links{margin-top:26px;font-size:17px;gap:28px}
-  @media (max-width:900px){ .about-body{grid-template-columns:minmax(0,1fr)} .about-photo{max-width:280px} .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
+  .lede b{font-weight:500}
+  .id span:first-child{font-weight:500}
+  .id span:nth-child(n+2){font-weight:450}
+  .nav{font-size:15px;font-weight:500}
+  .nav a{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+  .about{padding-top:clamp(96px,14vh,160px)}
+  .exp{padding-top:clamp(80px,11vh,128px)}
+  .about-body{grid-template-columns:minmax(0,1fr) auto}
+  .about-photo{width:auto;height:var(--ph,auto)}
+  @media (max-width:900px){ .about-body{grid-template-columns:minmax(0,1fr)} .about-photo{max-width:280px;height:auto;width:100%} .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
 </style>
 </head>
 <body>
@@ -739,23 +747,32 @@
       if (innerWidth <= 900) { window.__pruneClouds && window.__pruneClouds(); return; }
       const ib = intro.getBoundingClientRect(), lb = lede.getBoundingClientRect();
       const gap = 28, ledeLeft = lb.left - ib.left, ledeTop = lb.top - ib.top;
-      // the face sits right of the greeting and above the intro text, as big as the room allows
-      const left = ledeLeft + helloWidth() + gap;
-      const byHeight = (ledeTop - gap - 64) * 460 / 540, byWidth = lede.parentNode.clientWidth - left;
-      let w = Math.min(innerWidth * .27, byHeight, byWidth);
-      if (w >= 170) {
+      // text on the left (about a third of the screen), the face big on the right, filling the hero's height
+      const colW = lede.parentNode.clientWidth;
+      const textW = Math.round(colW * .5);
+      hello.style.fontSize = ''; const hw = helloWidth();
+      if (hw > textW) hello.style.fontSize = (parseFloat(getComputedStyle(hello).fontSize) * textW / hw) + 'px';
+      lede.style.maxWidth = textW + 'px';
+      const left = ledeLeft + textW + 32;
+      const w = Math.min(colW - left, (ib.height - 24) * 460 / 540, 680);
+      if (w >= 200) {
         const h = w * 540 / 460;
-        face.style.width = w + 'px'; face.style.left = left + 'px'; face.style.top = (ledeTop - gap - h) + 'px';
-        lede.style.maxWidth = (left + w - ledeLeft) + 'px';                  // the text spans exactly to the face's right edge
-      } else {                                                               // narrow window: above the greeting instead
-        const hb = hello.getBoundingClientRect(); w = Math.max(140, Math.min(innerWidth * .24, (hb.top - ib.top - gap - 64) * 460 / 540));
-        face.style.width = w + 'px'; face.style.left = `calc(66% - ${w / 2}px)`; face.style.top = (hb.top - ib.top - gap - w * 540 / 460) + 'px';
+        face.style.width = w + 'px'; face.style.left = (left + (colW - left - w) / 2) + 'px'; face.style.top = Math.max(0, (ib.height - h) / 2 - 10) + 'px';
+      } else {
+        lede.style.maxWidth = '';
+        const hb = hello.getBoundingClientRect(), w2 = Math.max(140, Math.min(innerWidth * .24, (hb.top - ib.top - gap - 64) * 460 / 540));
+        face.style.width = w2 + 'px'; face.style.left = `calc(66% - ${w2 / 2}px)`; face.style.top = (hb.top - ib.top - gap - w2 * 540 / 460) + 'px';
       }
       window.__pruneClouds && window.__pruneClouds();
     };
     place(); addEventListener('resize', place); addEventListener('load', place); setTimeout(place, 400); setTimeout(place, 1500);
     if (document.fonts) document.fonts.ready.then(place);
   })();
+
+  /* about photo: same height as the paragraphs beside it, 3:4 */
+  (function(){ const body=document.querySelector('.about-body'); if(!body) return; const txt=body.firstElementChild, fig=body.querySelector('.about-photo');
+    const fit=()=>{ if(innerWidth<=900){ fig.style.removeProperty('--ph'); return; } fig.style.setProperty('--ph', txt.offsetHeight+'px'); };
+    fit(); addEventListener('resize',fit); addEventListener('load',fit); if(document.fonts) document.fonts.ready.then(fit); })();
 
   /* eyes follow the cursor (or finger) */
   const svg = document.querySelector('#face .eyesvg'), eyes = [...svg.querySelectorAll('.eye')];
