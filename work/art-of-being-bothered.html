@@ -227,6 +227,10 @@
     margin-top:clamp(32px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.4;max-width:62rem}
   .head .meta dt{margin-bottom:4px}
   @media (max-width:900px){ .head .meta{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px} }
+  .crumb .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted)}
+  .crumb .back .arr{display:inline-block;transition:transform .25s ease}
+  .crumb .back:hover{color:var(--ink)}
+  .crumb .back:hover .arr{transform:translateX(-4px)}
 </style>
 </head>
 <body>
@@ -244,7 +248,7 @@
 
 <main>
   <header class="head">
-    <p class="crumb rise"><a href="../#work">Work</a></p>
+    <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
     <h1 class="rise">The Art of Being Bothered</h1>
     <p class="lede rise">For 100 days, I drew one thing that bothered me and asked how I would design it differently. The 100 illustrations became a book and a virtual museum, the Museum of Minor Miseries, with a ticket, brochure and postcards.</p>
     <dl class="meta" id="meta">
@@ -479,6 +483,12 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
 })();
+</script>
+<script>
+/* back to Work: return to where you were on the home page if you came from it */
+document.querySelector('.crumb .back')?.addEventListener('click', e => {
+  try { const r = document.referrer && new URL(document.referrer); if (r && r.origin === location.origin && /\/(index\.html)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
+});
 </script>
 </body>
 </html>
