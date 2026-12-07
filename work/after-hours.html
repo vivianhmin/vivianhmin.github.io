@@ -296,6 +296,12 @@
   html.ah-day .fridge,html.ah-day .rolls,html.ah-day .rolls-cap{--ink:#141414;--muted:#3d4256;color:#141414}
   html.ah-day .fridge img{filter:drop-shadow(0 18px 28px rgba(0,0,0,.18))}
   body{transition:background .6s ease}
+
+  /* titles leave once you are halfway down the fridge; film strips run the full width of the window */
+  .id{transition:opacity .45s ease,color .6s ease}
+  html.ah-scrolled .id{opacity:0;pointer-events:none}
+  .roll-body{margin:0 calc(-1 * var(--dxr,0px) - 4vw) 0 calc(-1 * var(--dxl,0px) - 4vw)!important}
+  .strip{padding-left:calc(4vw + 6px)!important}
 </style>
 </head>
 <body>
@@ -448,6 +454,15 @@
     sky.appendChild(st); }
   document.body.prepend(sky);
 })();
+
+  /* hide the titles past the middle of the fridge; measure how far the film must reach to touch both window edges */
+  (() => {
+    const r = document.documentElement, fr = document.querySelector('.fridge'), rolls = document.getElementById('rolls');
+    const onScroll = () => { const b = fr.getBoundingClientRect(); r.classList.toggle('ah-scrolled', b.top + b.height / 2 < innerHeight * .35); };
+    const measure = () => { const b = rolls.getBoundingClientRect(); r.style.setProperty('--dxl', b.left + 'px'); r.style.setProperty('--dxr', (document.documentElement.clientWidth - b.right) + 'px'); };
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { measure(); onScroll(); });
+    measure(); onScroll();
+  })();
 </script>
 </body>
 </html>
