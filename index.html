@@ -346,12 +346,15 @@
   .split{display:block}
   .split > .label,.exp > .label{font-family:var(--type);font-weight:400;font-size:clamp(28px,2.6vw,40px);color:var(--ink);letter-spacing:0;margin-bottom:28px}
   .about .say{max-width:38em}
+  .about-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,280px);gap:clamp(24px,4vw,56px);align-items:start}
+  .about-photo{margin:0;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+  .about-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .exp-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,280px);gap:clamp(24px,4vw,56px);align-items:start}
   .exp-body .exp-photos{margin-top:0;width:100%}
   .contact .c-grid{display:block;padding-top:28px}
   .contact h2{font-family:var(--type);font-weight:400;letter-spacing:0;font-size:clamp(28px,3.4vw,52px)}
   .contact .c-links{margin-top:26px;font-size:17px;gap:28px}
-  @media (max-width:900px){ .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
+  @media (max-width:900px){ .about-body{grid-template-columns:minmax(0,1fr)} .about-photo{max-width:280px} .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
 </style>
 </head>
 <body>
@@ -436,10 +439,13 @@
   <!-- 03 About -->
   <section class="about split" id="about">
     <h2 class="label sfade">About</h2>
+    <div class="about-body">
     <div>
       <p class="say sfade">I'm a product designer pursuing a Master of Arts in Design at Carnegie Mellon University. Before design school, I spent <em>nearly a decade</em> in hotels, travel platforms and enterprise software. At Panopto, I helped turn mobile playback complaints into product changes. At Expedia, I helped make partner support easier to reach.</p>
       <p class="say sfade">Those jobs taught me to watch the gap between what a product is meant to do and how people use it. I approach design as curation: bringing the right perspectives together before deciding what to make.</p>
       <p class="say sfade">In <em>another life</em>, I'd run a museum dedicated to beautifully ordinary things <span aria-hidden="true">🏛️✨</span>, or be a wedding photographer <span aria-hidden="true">💍📸</span></p>
+    </div>
+    <figure class="about-photo sfade"><img src="new/assets/about-me.webp" alt="Silhouette of Vivian at sunset by the water" width="900" height="1200" loading="lazy"></figure>
     </div>
   </section>
 
