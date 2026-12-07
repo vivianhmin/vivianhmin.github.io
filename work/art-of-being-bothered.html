@@ -221,6 +221,12 @@
   .id a{font-weight:500}
   .id span{font-size:15px;font-weight:450;color:color-mix(in srgb,var(--ink) 74%,transparent)}
   .id span + span,.id .disc{font-size:13px;font-style:normal;margin-top:2px}
+
+  /* project details sit under the summary as one row, not in the left gutter */
+  .head .meta{position:static;transform:none;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;
+    margin-top:clamp(32px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.4;max-width:62rem}
+  .head .meta dt{margin-bottom:4px}
+  @media (max-width:900px){ .head .meta{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px} }
 </style>
 </head>
 <body>
