@@ -553,7 +553,7 @@
     const el = document.getElementById('here');
     const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
     const name = el.parentNode.firstElementChild, role = el.previousElementSibling;
-    // all three lines share one width, measured on the ink of the letters (not their boxes), so edges line up exactly
+    // the two lines under the name share one width, measured on the ink of the letters (not their boxes), so edges line up exactly
     const cx = document.createElement('canvas').getContext('2d');
     const ink = (n, px) => { const cs = getComputedStyle(n);
       cx.font = `${cs.fontStyle} ${cs.fontWeight} ${px}px ${cs.fontFamily}`;
@@ -565,8 +565,8 @@
       n.style.marginLeft = (r.l - ink(n, px).l).toFixed(2) + 'px'; };
     // the time-of-day icons span the same width: first and last icon line up with the text edges
     const sw = document.getElementById('timesw');
-    const fit = () => { size(role, name); size(el, name);
-      if (sw) sw.style.width = (ink(name, parseFloat(getComputedStyle(name).fontSize)).w + 14) + 'px'; };
+    const fit = () => { role.style.fontSize = role.style.marginLeft = ''; size(el, role);
+      if (sw) sw.style.width = (ink(role, parseFloat(getComputedStyle(role).fontSize)).w + 14) + 'px'; };
     const tick = () => { el.textContent = 'Pittsburgh, ' + fmt.format(new Date()); fit(); };
     addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
     tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
