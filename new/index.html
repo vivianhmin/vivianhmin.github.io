@@ -140,12 +140,12 @@
   .contact .c-mail{margin-top:10px;font-size:18px}
   .contact .c-form{display:grid;gap:12px}
   .contact input,.contact textarea{width:100%;font:inherit;font-size:17px;color:#f1efeb;background:#141414;border:1px solid #2e2d2b;
-    border-radius:6px;padding:14px 16px;outline:none;resize:vertical;transition:border-color .2s}
+    border-radius:0;padding:14px 16px;outline:none;resize:vertical;transition:border-color .2s}
   .contact textarea{min-height:130px}
   .contact input::placeholder,.contact textarea::placeholder{color:#7e7b76}
   .contact input:focus,.contact textarea:focus{border-color:#8a8781}
   .contact .c-row{display:flex;align-items:center;gap:18px;margin-top:4px}
-  .contact .c-send{font:inherit;font-size:16px;font-weight:600;color:#000;background:#fff;border:0;border-radius:6px;
+  .contact .c-send{font:inherit;font-size:16px;font-weight:600;color:#000;background:#fff;border:0;border-radius:0;
     padding:13px 26px;cursor:pointer;transition:background .2s,transform .2s}
   .contact .c-send:hover{background:#e6e6e6}
   .contact .c-send:disabled{opacity:.6;cursor:default}
@@ -288,7 +288,7 @@
   .credit .sep{margin:0 .6em;opacity:.6}
   @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
   /* typing cursor */
-  .hello .caret{display:inline-block;width:.055em;height:.82em;margin-left:.06em;background:currentColor;vertical-align:-.06em;border-radius:1px}
+  .hello .caret{display:inline-block;width:.055em;height:.82em;margin-left:.06em;background:currentColor;vertical-align:-.06em;border-radius:0}
   .hello .caret{animation:caret 1.05s steps(1) infinite}
   .hello:not(.typed-done) .caret{animation:none}
   @keyframes caret{50%{opacity:0}}
@@ -304,7 +304,7 @@
   .timesw button[aria-pressed="true"]::before{content:"";position:absolute;bottom:1px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
   .timesw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .timesw button::after{content:attr(data-label);position:absolute;top:calc(100% + 6px);left:50%;transform:translate(-50%,-4px);
-    background:#1d1d1f;color:#f5f5f7;font-size:13px;line-height:1;padding:7px 10px;border-radius:7px;white-space:nowrap;pointer-events:none;
+    background:#1d1d1f;color:#f5f5f7;font-size:13px;line-height:1;padding:7px 10px;border-radius:0;white-space:nowrap;pointer-events:none;
     opacity:0;transition:opacity .2s,transform .2s}
   .timesw button:hover::after,.timesw button:focus-visible::after{opacity:1;transform:translate(-50%,0)}
   @media (max-width:900px){ .timesw{position:absolute;top:calc(var(--pad) + 17px * 1.3 * 3 + 8px)} }
@@ -331,7 +331,7 @@
   .exp-photos .set.n2.cols{grid-template-rows:1fr;grid-template-columns:1fr 1fr}
   .exp-photos .set.n3{grid-template-rows:1fr 1fr;grid-template-columns:1fr 1fr}
   .exp-photos .set.n3 img:first-child{grid-column:1 / 3}
-  .exp-photos img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block;min-height:0}
+  .exp-photos img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block;min-height:0}
   @media (max-width:900px){ .exp-photos{display:none} }
 
   /* ---------- type + layout refresh: typewriter display, Plex Sans text, stacked sections ---------- */
@@ -362,6 +362,7 @@
   .exp{padding-top:clamp(80px,11vh,128px)}
   .about-body{grid-template-columns:minmax(0,1fr) auto}
   .about-photo{width:auto;height:var(--ph,auto)}
+  .exp-photos .set img,.exp-photos .set > *{border-radius:8px}
   @media (max-width:900px){ .about-body{grid-template-columns:minmax(0,1fr)} .about-photo{max-width:280px;height:auto;width:100%} .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
 </style>
 </head>
