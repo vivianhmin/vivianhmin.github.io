@@ -328,6 +328,14 @@
   .id > a,.id > span:first-child{font-family:var(--type)!important;font-weight:400!important;letter-spacing:0}
   .theme .contrast{display:block!important;width:22px;height:22px;transition:transform .4s ease}
   :root[data-theme="dark"] .theme .contrast,html.ah-day .theme .contrast{transform:rotate(180deg)}
+
+  /* morning clouds: a few, around the fridge only, scrolling away with it */
+  .ah-clouds{position:absolute!important;inset:0 0 auto 0!important;width:100%;height:min(110vh,1000px);
+    -webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  /* softer statement: semibold instead of black-weight bold, text a touch off-white */
+  .sentence b{font-weight:600}
+  .sentence{color:color-mix(in srgb,var(--ink) 88%,transparent)}
+  .sentence b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -509,7 +517,7 @@
   }
     const box = document.createElement('div'); box.className = 'ah-clouds'; box.setAttribute('aria-hidden', 'true');
     const small = innerWidth < 900;
-    [[22, 9, 170], [58, 4, 150], [88, 24, 175], [4, 46, 130], [60, 80, 150], [86, 62, 130], [16, 86, 150]].forEach(([l, t, w], i) => {
+    [[61, 6, 120], [89, 11, 170], [95, 40, 95], [63, 52, 150], [96, 70, 70]].forEach(([l, t, w], i) => {
       const c = document.createElement('span'); c.className = 'cloud'; c.innerHTML = cloud(i * 7 + 3);
       const d = 22 + Math.random() * 12; c.style.cssText = `left:${l}%;top:${t}%;width:${small ? w * .55 : w}px;--d:${d.toFixed(1)}s;--s:${(-Math.random() * d * 2).toFixed(1)}s`;
       box.appendChild(c);
