@@ -333,6 +333,25 @@
   .exp-photos .set.n3 img:first-child{grid-column:1 / 3}
   .exp-photos img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block;min-height:0}
   @media (max-width:900px){ .exp-photos{display:none} }
+
+  /* ---------- type + layout refresh: typewriter display, Plex Sans text, stacked sections ---------- */
+  @font-face{font-family:'Plex Sans';src:url(assets/fonts/plex-sans.woff2) format('woff2');font-weight:100 700;font-display:swap}
+  @font-face{font-family:'Cutive';src:url(assets/fonts/cutive.ttf) format('truetype');font-display:swap}
+  :root{--sans:'Plex Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--serif:var(--sans);
+    --type:'American Typewriter','Cutive','Courier New',monospace;--side:clamp(240px,20vw,300px)}
+  main{padding-right:clamp(24px,6vw,88px)}
+  .hello{font-family:var(--type);font-weight:400;letter-spacing:0}
+  .lede{font-family:var(--sans);font-weight:400;letter-spacing:-.018em;line-height:1.2}
+  .lede b{font-weight:600}
+  .split{display:block}
+  .split > .label,.exp > .label{font-family:var(--type);font-weight:400;font-size:clamp(28px,2.6vw,40px);color:var(--ink);letter-spacing:0;margin-bottom:28px}
+  .about .say{max-width:38em}
+  .exp-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,280px);gap:clamp(24px,4vw,56px);align-items:start}
+  .exp-body .exp-photos{margin-top:0;width:100%}
+  .contact .c-grid{display:block;padding-top:28px}
+  .contact h2{font-family:var(--type);font-weight:400;letter-spacing:0;font-size:clamp(28px,3.4vw,52px)}
+  .contact .c-links{margin-top:26px;font-size:17px;gap:28px}
+  @media (max-width:900px){ .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
 </style>
 </head>
 <body>
@@ -425,7 +444,8 @@
   </section>
 
   <section class="exp split" id="experiences">
-    <div class="exp-side"><h2 class="label sfade">Experiences</h2><div class="exp-photos" id="expPhotos" aria-hidden="true"></div></div>
+    <h2 class="label sfade">Experiences</h2>
+    <div class="exp-body">
     <div>
       <ul class="rows">
         <li class="row sfade">
@@ -467,33 +487,20 @@
       </ul>
       <p class="hint sfade" id="hint">Hover a row for details.</p>
     </div>
+    <div class="exp-photos" id="expPhotos" aria-hidden="true"></div>
+    </div>
   </section>
 </main>
 
 <!-- 04 Contact -->
 <footer class="contact" id="contact">
   <div class="c-grid">
-    <div class="c-say">
-      <h2>Day or night, let’s connect the dots.</h2>
-      <p class="c-sub">Leave a message any time, and I’ll write back.</p>
-      <p class="c-mail"><a href="mailto:vmin@andrew.cmu.edu">vmin@andrew.cmu.edu</a></p>
-    </div>
-    <form class="c-form" id="cform" novalidate>
-      <label class="sr" for="cf-email">Your email</label>
-      <input id="cf-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-      <label class="sr" for="cf-msg">Message</label>
-      <textarea id="cf-msg" name="message" rows="4" placeholder="What’s on your mind?" required></textarea>
-      <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="c-row">
-        <button type="submit" class="c-send">Send <span aria-hidden="true">→</span></button>
-        <p class="c-status" id="cstatus" role="status" aria-live="polite"></p>
-      </div>
-      <ul class="c-links">
-        <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
-        <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://medium.com/@minhwapyung" target="_blank" rel="noopener">Medium</a></li>
-      </ul>
-    </form>
+    <h2>Day or night, let’s connect the dots.</h2>
+    <ul class="c-links">
+      <li><a href="https://drive.google.com/file/d/1moMC_246R7InrUZtc7sDt2Rc-UshmR2F/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+      <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://medium.com/@minhwapyung" target="_blank" rel="noopener">Medium</a></li>
+    </ul>
   </div>
   <p class="foot">Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></p>
 </footer>
