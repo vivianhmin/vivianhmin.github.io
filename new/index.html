@@ -215,7 +215,7 @@
   .id span,.theme,.timesw{transition:color .6s ease}
   .id span + span{color:color-mix(in srgb,var(--ink) 74%,transparent)}
   .on-sky.id span:first-child,.on-sky.theme,.on-sky.timesw,.on-sky.m-ah{color:#eef1ff}
-  .on-sky.id span + span{color:rgba(238,241,255,.72)}
+  .on-sky.id span + span{color:rgba(238,241,255,.74)}
   .on-sky.theme:hover{background:rgba(255,255,255,.14)}
 
   /* night: the hero turns into a night sky and the drawing into a constellation */
@@ -364,6 +364,9 @@
   .about-photo{width:auto;height:var(--ph,auto)}
   .lede-1{display:block;width:max-content;font-style:italic;white-space:nowrap;font-weight:300;line-height:1.15;margin-bottom:.55em}
   .intro .lede{font-size:clamp(17px,min(1.55vw,2.6vh),24px);line-height:1.45;letter-spacing:-.005em}
+  .id span:first-child{font-size:19px;font-weight:500}
+  .id span:nth-child(2){font-size:15px;font-weight:450}
+  .id span:nth-child(3),.id .here{font-size:13px;font-weight:450;margin-top:2px}
   @media (max-width:900px){ .about-body{grid-template-columns:minmax(0,1fr)} .about-photo{max-width:280px;height:auto;width:100%} .exp-body{grid-template-columns:minmax(0,1fr)} .exp-body .exp-photos{display:none} }
 </style>
 </head>
@@ -566,7 +569,7 @@
       n.style.marginLeft = (r.l - ink(n, px).l).toFixed(2) + 'px'; };
     // the time-of-day icons span the same width: first and last icon line up with the text edges
     const sw = document.getElementById('timesw');
-    const fit = () => { role.style.fontSize = role.style.marginLeft = ''; size(el, role);
+    const fit = () => { role.style.fontSize = role.style.marginLeft = ''; el.style.fontSize = el.style.marginLeft = '';
       if (sw) sw.style.width = (ink(role, parseFloat(getComputedStyle(role).fontSize)).w + 14) + 'px'; };
     const tick = () => { el.textContent = 'Pittsburgh, ' + fmt.format(new Date()); fit(); };
     addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
