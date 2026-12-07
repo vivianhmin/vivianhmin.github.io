@@ -274,12 +274,12 @@
   .rolls{overflow:visible}
   .roll{--tilt:-3.2deg;margin:0 0 calc(var(--h) * .55)}
   .rolls .roll:nth-of-type(even){--tilt:3.2deg}
-  .roll-body{display:block;transform:rotate(var(--tilt));margin:0 -14vw 0 -10vw;transform-origin:50% 50%}
+  .roll-body{display:block;transform:rotate(var(--tilt));margin:0 -14vw 0 0;transform-origin:0 50%}
   .roll-body .lane{-webkit-mask:none;mask:none}
-  .roll-name{position:absolute;z-index:2;left:10vw;bottom:calc(100% + 10px);font:600 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
-  .rolls .roll:nth-of-type(even) .roll-name{left:auto;right:calc(14vw + 48px)}
-  .strip{padding:0 clamp(80px,10vw,160px)}
-  @media (max-width:900px){ .roll{--tilt:-2.4deg} .rolls .roll:nth-of-type(even){--tilt:2.4deg} .roll-body{margin:0 -40px} .roll-name{left:48px} .rolls .roll:nth-of-type(even) .roll-name{right:48px} }
+  .strip{padding:0 clamp(80px,10vw,160px) 0 0}
+  .strip .lead{flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);padding:0 calc(var(--h) * .07);font:600 calc(var(--h) * .06)/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+  .rolls .roll:first-child{margin-top:calc(var(--h) * .35)}
+  @media (max-width:900px){ .roll{--tilt:-2.4deg} .rolls .roll:nth-of-type(even){--tilt:2.4deg} .roll-body{margin:0 -40px 0 0} }
   @media (prefers-reduced-motion: no-preference){ .roll-body{transition:transform .6s ease} .roll:hover .roll-body{transform:rotate(calc(var(--tilt) * .6))} }
 </style>
 </head>
@@ -379,14 +379,13 @@
   const rollHTML = r => `
       <div class="roll ${r.kind} rise" aria-label="${r.name}" role="group">
         <div class="roll-body">
-          <span class="roll-name">${r.name}</span>
-          <div class="lane" tabindex="0" aria-label="${r.name} photographs, scroll sideways"><div class="strip">${
+          <div class="lane" tabindex="0" aria-label="${r.name} photographs, scroll sideways"><div class="strip"><span class="lead" aria-hidden="true">${r.name}</span>${
             r.photos.length ? r.photos.map((n, i) => `<button class="frame" type="button" data-n="${n}" aria-label="Open photo from ${r.name}"><span class="edge t">${String(i + 1).padStart(2, '0')}  ▸</span><span class="pic"><img src="after-hours/p${n}-t.webp" alt="" loading="lazy" draggable="false"></span><span class="edge">${r.name}  ${String(i + 1).padStart(2, '0')}A</span></button>`).join('')
             : Array.from({ length: 3 }, () => '<span class="frame empty">soon</span>').join('')
           }</div></div>
         </div>
       </div>`;
-  document.getElementById('rolls').innerHTML = GROUPS.map(g => `<h2 class="group rise">${g.name}</h2>${g.rolls.map(rollHTML).join('')}`).join('');
+  document.getElementById('rolls').innerHTML = GROUPS.map(g => g.rolls.map(rollHTML).join('')).join('');
   document.querySelectorAll('.lane').forEach(lane => {
     // wheel: unroll sideways until the end of the strip, then let the page scroll on
     lane.addEventListener('wheel', e => {
