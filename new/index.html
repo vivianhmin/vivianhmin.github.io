@@ -284,7 +284,7 @@
   .card .ph{position:relative}
   .card .ph img.alt{position:absolute;inset:0;opacity:0;transition:opacity var(--fade,.7s) ease}
   .card .ph img.alt.show{opacity:1}
-  .card .ph video.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#000;opacity:0;transition:opacity .5s ease}
+  .card .ph video.clip{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:center;background:transparent;opacity:0;transition:opacity .5s ease}
   .card .ph video.clip.show{opacity:1}
   .credit .sep{margin:0 .6em;opacity:.6}
   @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
@@ -536,9 +536,10 @@
     <h2 class="label sfade">About</h2>
     <div class="about-body">
     <div>
-      <p class="say sfade">I'm a product designer pursuing a Master of Arts in Design at Carnegie Mellon University. Before design school, I spent <em>nearly a decade</em> across hospitality, travel and enterprise tech, working closely with the people who use products every day.</p>
-      <p class="say sfade">Those jobs taught me to watch the gap between what a product is meant to do and how people use it. I approach design as curation: bringing the right perspectives together before deciding what to make.</p>
-      <p class="say sfade">In <em>another life</em>, I'd run a museum dedicated to beautifully ordinary things <span aria-hidden="true">🏛️✨</span>, or be a wedding photographer <span aria-hidden="true">💍📸</span></p>
+      <p class="say sfade">Good products make life easier. Yet not every product works the way people need it to.</p>
+      <p class="say sfade">After <em>nearly a decade</em> in hospitality, travel, and enterprise tech, I went from helping people use products to designing better ones.</p>
+      <p class="say sfade">Now, at Carnegie Mellon University, I approach design as curation: bringing perspectives together to create things that make sense for both people and businesses.</p>
+      <p class="say sfade">I have a habit of noticing things people walk past and keeping things people throw away. I like my memories tangible, whether in photographs <span aria-hidden="true">📸</span>, ticket stubs, or especially fridge magnets. My fridge is basically a museum with no admission fee <span aria-hidden="true">🏛️</span></p>
     </div>
     <figure class="about-photo sfade"><img src="assets/about-me.webp" alt="Silhouette of Vivian at sunset by the water" width="900" height="1200" loading="lazy"></figure>
     </div>
