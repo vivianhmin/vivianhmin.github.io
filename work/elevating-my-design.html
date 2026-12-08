@@ -296,6 +296,9 @@
   }
 
   /* v2 additions */
+  .hero-film{margin:clamp(40px,6vh,72px) 0 0;max-width:62rem}
+  .hero-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+  .hero-film figcaption{margin-top:10px}
   .hero-photo{margin-top:clamp(28px,4vh,48px)}
   .hero-photo .fig img{aspect-ratio:auto}
   .day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:56px;margin-left:0}
@@ -529,10 +532,7 @@
     </dl>
   </header>
 
-  <div class="hero-photo rise">
-    <figure><div class="fig free"><img src="zine/fair-poster.webp" alt="Save the date poster: Mini Fanzine Fair, Carnegie Mellon School of Design, Master of Arts in Design, Fall 2026. Monday, December 7th, 1:00 to 2:30 pm, Margaret Morrison Hall, Room 215" width="930" height="1654"></div><figcaption>The first Mini Fanzine Fair, MA Design, Fall 2026.</figcaption></figure>
-    <figure><div class="fig free"><img src="zine/fair-present.webp" alt="Vivian presenting the zine at the fair, holding the paper traveler character beside the closed elevator book" width="778" height="1022"></div><figcaption>Presenting the zine at the fair.</figcaption></figure>
-  </div>
+  <figure class="hero-film rise"><video src="zine/zine-film.mp4" poster="zine/zine-film-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Flipping through the finished zine: opening the elevator doors, stretching the accordion walls and following the stairs up and down"></video><figcaption>The finished zine, opened and walked through.</figcaption></figure>
 
   <section class="sec">
     <div class="sec-h rise">
@@ -702,6 +702,15 @@
     <div class="pair fair">
       <figure class="rise"><div class="fig free"><img src="zine/fair-open.webp" alt="A visitor stretching the zine open into its full accordion tower while Vivian watches" width="644" height="920" loading="lazy"></div><figcaption>A visitor pulling the book open to its full height.</figcaption></figure>
       <figure class="rise"><div class="fig free"><img src="zine/fair-closed.webp" alt="Vivian holding the traveler character next to the closed zine and the online flip-through on a monitor" width="780" height="1174" loading="lazy"></div><figcaption>The closed book, the traveler, and the online flip-through.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Inspiration</h2>
+      <div class="txt">
+        <p>I came across <a href="https://louiselevergneux.com/half-measure-studio/2021/2/28/forgotten-lost-and-found" target="_blank" rel="noopener"><em>Forgotten, Lost and Found</em></a> (2013) by Amandine Nabarra at school, a tunnel book built from two parallel accordions held by six frames. It inspired the structure of this zine.</p>
+      </div>
     </div>
   </section>
 
