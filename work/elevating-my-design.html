@@ -495,6 +495,13 @@
   main :is(.card h3,.big h3){font-weight:500!important}
   main :is(.row-d p,.row-d ul,.fka,.exp>.hint,.xp-top .seg button,.xp-bar button,.xp-bar label,.xp-hint,.map .tabs button,.top .seg button,.meta dt,.meta dd){font-size:var(--fs-small)!important}
   main :is(figcaption,figcaption *,.bars>small,.dem,.dem b,.st,.funnel>div>span,.lbl span,.lbl small,.wing header span,.fl .n,.fl b,.souvenir strong,.st-note,.sorry,.due,.day-cap,.phone-col .hint,.node span,.flowbox .arrows>div,.badge,p.end small,.swatch>div,section.sec>p:not([class]),section.sec>p.rise:not(.end):not(.pull)){font-size:var(--fs-cap)!important}
+  .hero-photo{margin:clamp(40px,6vh,72px) 0 0;max-width:62rem}
+  .hero-photo .fig{aspect-ratio:16/10}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .hero-photo figcaption,.fair figcaption{margin-top:10px}
+  .pair.fair{max-width:62rem;margin-top:40px;align-items:start}
+  .pair.fair .fig{aspect-ratio:3/4}
+  .pair.fair img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -513,7 +520,7 @@
   <header class="head">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
     <h1 class="rise">Elevating My Design</h1>
-    <p class="lede rise">A handmade zine that explains how my design mind works to readers who aren’t designers. You open the pink elevator doors, the elevator never comes, so you take the stairs: five floors up show how I learn, five floors down show how I apply it.</p>
+    <p class="lede rise">A handmade zine that shows someone who has never studied design how my design mind works. It’s built like a building with an elevator that never comes, so you take the stairs: five floors up for how I learn, five floors down for how I put it to use.</p>
     <dl class="meta" id="meta">
       <div><dt>Role</dt><dd>Concept, illustration, paper engineering &amp; making</dd></div>
       <div><dt>Year</dt><dd>Fall 2026, Design Minds, CMU</dd></div>
@@ -522,45 +529,7 @@
     </dl>
   </header>
 
-  <div class="stage rise" id="elev">
-    <p class="st-kicker" id="el-k">Open the pink doors.</p>
-    <div class="elev" id="elev-box">
-      <div class="flap l"><img src="zine/dir-down.webp?v=3" alt="On My Way Down floor directory"></div>
-      <div class="frame">
-        <div class="ind" id="el-ind" aria-hidden="true">—</div>
-        <div class="el-shaft">
-          <svg viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <pattern id="aw2" width="40" height="78" patternUnits="userSpaceOnUse"><path d="M0 0H40V40Q30 60 20 40Q10 60 0 40Z" fill="#f2dc8c"/><circle cx="10" cy="20" r="4" fill="#d993a8"/><circle cx="30" cy="20" r="4" fill="#d993a8"/></pattern>
-              <pattern id="aw" width="36" height="60" patternUnits="userSpaceOnUse"><path d="M0 0H36V30Q27 46 18 30Q9 46 0 30Z" fill="#f2dc8c"/><circle cx="9" cy="16" r="3.4" fill="#d993a8"/><circle cx="27" cy="16" r="3.4" fill="#d993a8"/></pattern>
-            </defs>
-            <clipPath id="cl"><polygon points="0,0 110,62 110,458 0,520"/></clipPath>
-            <clipPath id="cr"><polygon points="400,0 290,62 290,458 400,520"/></clipPath>
-            <image href="zine/elevator-wall.webp" x="0" y="0" width="110" height="520" preserveAspectRatio="xMidYMid slice" clip-path="url(#cl)"/>
-            <image href="zine/elevator-wall.webp" x="290" y="0" width="110" height="520" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr)"/>
-            <polygon points="0,0 110,62 110,458 0,520" fill="#3b2a30" opacity=".18"/>
-            <polygon points="400,0 290,62 290,458 400,520" fill="#3b2a30" opacity=".18"/>
-            <polygon points="0,0 400,0 290,62 110,62" fill="#2f4f4a"/>
-            <polygon points="0,520 400,520 290,458 110,458" fill="#2f4f4a"/>
-            <g stroke="#c47466" stroke-width="3">
-              <path d="M22 12H378M44 25H356M66 37H334M88 50H312"/>
-              <path d="M22 508H378M44 495H356M66 483H334M88 470H312"/>
-            </g>
-            <image href="zine/elevator-wall.webp" x="110" y="62" width="180" height="396" preserveAspectRatio="xMidYMid slice"/>
-            <path d="M200 62V458" stroke="#c98aa0" stroke-width="1.2" opacity=".6"/>
-          </svg>
-          <div class="el-door dl"></div><div class="el-door dr"></div>
-          <p class="sorry" id="el-sorry">Out of service</p>
-        </div>
-      </div>
-      <div class="flap r"><img src="zine/dir-up.webp?v=3" alt="On My Way Up floor directory"></div>
-    </div>
-    <div class="st-act">
-      <button type="button" class="call" id="el-call"><span class="arrow">▲</span> Call the elevator</button>
-      <a class="stairs" id="el-stairs" href="#xp" hidden>I’ll take the stairs ↓</a>
-    </div>
-    <p class="st-note" id="el-note">The story continues on the outside walls.</p>
-  </div>
+  <figure class="hero-photo rise"><div class="fig free"><img src="zine/fair-present.webp" alt="Vivian presenting the zine at the CMU School of Design Mini Fanzine Fair, holding the paper traveler character beside the closed elevator book" width="778" height="1022"></div><figcaption>Presenting the zine at the School of Design Mini Fanzine Fair.</figcaption></figure>
 
   <section class="sec">
     <div class="sec-h rise">
@@ -591,6 +560,23 @@
       <div><b><s>The elevator</s></b><p>Design as elevation. But an elevator carries you; you don't climb.</p></div>
       <div><b>The stairs</b><p>The elevator never comes, so you walk. Every floor is a step in how I think.</p></div>
     </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Why this shape</h2>
+      <div class="txt">
+        <p>For a non-expert reader, I didn't want to explain my process in a list. I wanted them to walk it. Every choice in the form says something about how I design.</p>
+      </div>
+    </div>
+    <ol class="why">
+      <li class="rise"><b>A tunnel, because design is depth</b><p>A tunnel book pulls your eye inward, layer by layer, the way I go deeper into a problem before I answer it. <em>It began as the rabbit hole of the diving idea.</em></p></li>
+      <li class="rise"><b>An empty elevator, because there's no shortcut</b><p>The shaft in the middle is the obvious way up, and it never arrives. Good ideas don't come delivered; you have to climb to them.</p></li>
+      <li class="rise"><b>Stairs, because it's step by step</b><p>Each floor is one fold of the accordion. You can't skip a floor, the same way I can't skip noticing, questioning or remaking.</p></li>
+      <li class="rise"><b>Outside, not inside</b><p>The story is on the outer walls, so you turn the book in your hands to read it. Moving around the object is moving through the process.</p></li>
+      <li class="rise"><b>Up, then down</b><p>Going up is learning. Coming down is applying it, for the people and problems around me. Design only matters once it comes back to the ground floor.</p></li>
+      <li class="rise"><b>Back where you started</b><p>The last floor is the same 1F you entered from. The building hasn't changed; the person walking out has. <em>Same world, different perspective.</em></p></li>
+    </ol>
   </section>
 
   <section class="sec">
@@ -682,22 +668,6 @@
     <p class="day-cap rise">The windows on the way up. Coming down, they run in reverse, back to night on 1F.</p>
   </section>
 
-  <section class="sec">
-    <div class="sec-h rise">
-      <h2>Why this shape</h2>
-      <div class="txt">
-        <p>For a non-expert reader, I didn't want to explain my process in a list. I wanted them to walk it. Every choice in the form says something about how I design.</p>
-      </div>
-    </div>
-    <ol class="why">
-      <li class="rise"><b>A tunnel, because design is depth</b><p>A tunnel book pulls your eye inward, layer by layer, the way I go deeper into a problem before I answer it. <em>It began as the rabbit hole of the diving idea.</em></p></li>
-      <li class="rise"><b>An empty elevator, because there's no shortcut</b><p>The shaft in the middle is the obvious way up, and it never arrives. Good ideas don't come delivered; you have to climb to them.</p></li>
-      <li class="rise"><b>Stairs, because it's step by step</b><p>Each floor is one fold of the accordion. You can't skip a floor, the same way I can't skip noticing, questioning or remaking.</p></li>
-      <li class="rise"><b>Outside, not inside</b><p>The story is on the outer walls, so you turn the book in your hands to read it. Moving around the object is moving through the process.</p></li>
-      <li class="rise"><b>Up, then down</b><p>Going up is learning. Coming down is applying it, for the people and problems around me. Design only matters once it comes back to the ground floor.</p></li>
-      <li class="rise"><b>Back where you started</b><p>The last floor is the same 1F you entered from. The building hasn't changed; the person walking out has. <em>Same world, different perspective.</em></p></li>
-    </ol>
-  </section>
 
   <section class="sec">
     <div class="sec-h rise">
@@ -726,26 +696,25 @@
     <blockquote class="pull rise">The elevator never came. That's the point. I took the stairs, and the view at the top was worth every floor.</blockquote>
   </section>
 
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>At the fair</h2>
+      <div class="txt">
+        <p>I showed the finished book at the School of Design Mini Fanzine Fair, with the online flip-through on a screen beside it, so people could hold the object and turn the structure around on screen at the same time.</p>
+      </div>
+    </div>
+    <div class="pair fair">
+      <figure class="rise"><div class="fig free"><img src="zine/fair-open.webp" alt="A visitor stretching the zine open into its full accordion tower while Vivian watches" width="644" height="920" loading="lazy"></div><figcaption>A visitor pulling the book open to its full height.</figcaption></figure>
+      <figure class="rise"><div class="fig free"><img src="zine/fair-closed.webp" alt="Vivian holding the traveler character next to the closed zine and the online flip-through on a monitor" width="780" height="1174" loading="lazy"></div><figcaption>The closed book, the traveler, and the online flip-through.</figcaption></figure>
+    </div>
+  </section>
+
   <nav class="pn" aria-label="More work">
     <a href="15-weeks-of-design.html"><small>Previous</small><b>15 Weeks of Design</b></a>
     <a class="nx" href="art-of-being-bothered.html"><small>Next</small><b>The Art of Being Bothered</b></a>
   </nav>
 </main>
 <script>
-(() => {
-  /* elevator scene */
-  const box=document.getElementById('elev-box'), call=document.getElementById('el-call'), ind=document.getElementById('el-ind'),
-        k=document.getElementById('el-k'), stairs=document.getElementById('el-stairs');
-  box.classList.add('closed');
-  const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ setTimeout(()=>box.classList.remove('closed'),300); io.disconnect(); } },{threshold:.35});
-  io.observe(box);
-  const say=t=>{ k.style.opacity=0; setTimeout(()=>{ k.textContent=t; k.style.opacity=1; },300); };
-  call.addEventListener('click',()=>{
-    call.disabled=true; say('Waiting for the elevator…'); ind.textContent='▲'; ind.classList.add('blink');
-    setTimeout(()=>{ ind.classList.remove('blink'); ind.textContent='—'; box.classList.add('open'); say('The elevator isn’t coming. There is another way up.'); },2600);
-    setTimeout(()=>{ call.hidden=true; stairs.hidden=false; },3800);
-  });
-})();
 (() => {
   const scene=document.getElementById('xp-scene'), world=document.getElementById('xp-world'), fold=document.getElementById('xp-fold');
   const UP=['up-1','up-2','up-3','up-4','up-5'], DOWN=['down-1','down-2','down-3','down-4','down-5'];

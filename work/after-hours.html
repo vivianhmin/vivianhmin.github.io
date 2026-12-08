@@ -360,6 +360,11 @@
   main :is(.card h3,.big h3){font-weight:500!important}
   main :is(.row-d p,.row-d ul,.fka,.exp>.hint,.xp-top .seg button,.xp-bar button,.xp-bar label,.xp-hint,.map .tabs button,.top .seg button,.meta dt,.meta dd){font-size:var(--fs-small)!important}
   main :is(figcaption,figcaption *,.bars>small,.dem,.dem b,.st,.funnel>div>span,.lbl span,.lbl small,.wing header span,.fl .n,.fl b,.souvenir strong,.st-note,.sorry,.due,.day-cap,.phone-col .hint,.node span,.flowbox .arrows>div,.badge,p.end small,.swatch>div,section.sec>p:not([class]),section.sec>p.rise:not(.end):not(.pull)){font-size:var(--fs-cap)!important}
+  .crumb{margin:0 0 clamp(20px,4vh,44px)}
+  .crumb .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:15px}
+  .crumb .back .arr{display:inline-block;transition:transform .25s ease}
+  .crumb .back:hover{color:var(--ink)}
+  .crumb .back:hover .arr{transform:translateX(-4px)}
 </style>
 </head>
 <body>
@@ -376,7 +381,10 @@
 
 <main>
   <section class="fridge" aria-labelledby="fr-h">
+    <div class="fr-text">
+    <p class="crumb rise"><a class="back" href="../" aria-label="Back to the home page"><span class="arr" aria-hidden="true">←</span> Work</a></p>
     <h1 id="fr-h" class="sentence rise"><small>My life in one sentence:</small>I live to travel, <b>take pictures</b> and pine over art, food and coffee, maybe <b>collecting magnets</b> and staring at dogs along the way.</h1>
+    </div>
     <figure class="rise">
       <img src="after-hours/fridge.webp" alt="My refrigerator door covered in about 250 travel magnets from around the world" width="615" height="1384">
       <figcaption><b>Magnets</b><span>About 250 so far, one from almost every trip.</span></figcaption>
@@ -548,6 +556,12 @@
     });
     document.body.prepend(box);
   })();
+</script>
+<script>
+/* back to Work: return to where you were on the home page if you came from it */
+document.querySelector('.crumb .back')?.addEventListener('click', e => {
+  try { const r = document.referrer && new URL(document.referrer); if (r && r.origin === location.origin && /\/(index\.html)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
+});
 </script>
 </body>
 </html>
