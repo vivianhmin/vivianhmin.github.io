@@ -465,6 +465,21 @@
   .sec + .sec{border-top:1px solid var(--line);margin-top:clamp(56px,8vh,96px)}
   .zfoot{margin-top:96px;font-size:14px;color:var(--muted)}
   .zfoot a{color:inherit}
+
+  /* ===== type scale: one hierarchy for the whole site =====
+     display 66 · h2 38 · h3/lede 22 · body 17 · small 15 · caption 13 (+ header/footer 19/15/13) */
+  :root{--fs-display:clamp(38px,4.6vw,66px);--fs-h2:clamp(26px,2.6vw,38px);--fs-h3:clamp(19px,1.55vw,22px);--fs-body:17px;--fs-small:15px;--fs-cap:13px;--fs-stat:clamp(40px,3.8vw,56px)}
+  .head h1,.hello{font-size:var(--fs-display)!important}
+  .head .lede,.intro .lede{font-size:var(--fs-h3)!important;font-weight:300!important;line-height:1.45!important}
+  .sec-h h2,.split>.label,.exp>.label{font-family:var(--type)!important;font-weight:400!important;font-size:var(--fs-h2)!important;letter-spacing:0!important;line-height:1.15!important}
+  main blockquote.pull{font-size:var(--fs-h2)!important;line-height:1.25!important}
+  main h3,main .heads b,main .meta-steps b,main .meta-steps b s,main .wing header b,main .xp-h,main ol.why li>b,main .brief>p:not(.req):not(.due),main .st-kicker{font-size:var(--fs-h3)!important}
+  main :is(.stat,.big>div,.funnel>div,.outcomes>div)>b,main p.end>span{font-size:var(--fs-stat)!important}
+  main .bars .col>b{font-size:var(--fs-h2)!important}
+  main :is(.card h3,.card p,.big h3,.about .say,.row-h>span,.tldr p,.bar-row>*,ul.cons li,ul.cons li>b,ol.steps li,ol.steps li>b,ul.lessons li>*,ul.princ li,ul.princ li>b,.tree .topic>b,.node>b,.txt ul li,.txt ul li>b,ul.shift li>span,ul.lang li>*,ol.why li>p,ol.why li>p em,.week-detail>*,.link-line strong,.brief p.req,.rooms p,.sec-h .txt p){font-size:var(--fs-body)!important}
+  main :is(.card h3,.big h3){font-weight:500!important}
+  main :is(.row-d p,.row-d ul,.fka,.exp>.hint,.xp-top .seg button,.xp-bar button,.xp-bar label,.xp-hint,.map .tabs button,.top .seg button,.meta dt,.meta dd){font-size:var(--fs-small)!important}
+  main :is(figcaption,figcaption *,.bars>small,.dem,.dem b,.st,.funnel>div>span,.lbl span,.lbl small,.wing header span,.fl .n,.fl b,.souvenir strong,.st-note,.sorry,.due,.day-cap,.phone-col .hint,.node span,.flowbox .arrows>div,.badge,p.end small,.swatch>div,section.sec>p:not([class]),section.sec>p.rise:not(.end):not(.pull)){font-size:var(--fs-cap)!important}
 </style>
 </head>
 <body>
