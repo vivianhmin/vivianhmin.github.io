@@ -409,7 +409,7 @@
   .row-d .in{padding:0 0 20px}
   /* bottom sky: the page fades back into the same time-of-day colours */
   body{position:relative}
-  .sky-foot{position:absolute;left:0;right:0;bottom:0;height:min(50vh,460px);z-index:0;pointer-events:none;
+  .sky-foot{position:absolute;left:0;right:0;bottom:0;height:var(--skyfoot,300px);z-index:0;pointer-events:none;
     background:linear-gradient(0deg,var(--sky1) 0%,var(--sky2) 34%,color-mix(in srgb,var(--sky2) 84%,var(--bg)) 46%,color-mix(in srgb,var(--sky2) 62%,var(--bg)) 58%,color-mix(in srgb,var(--sky2) 38%,var(--bg)) 70%,color-mix(in srgb,var(--sky2) 17%,var(--bg)) 82%,color-mix(in srgb,var(--sky2) 5%,var(--bg)) 92%,var(--bg) 100%)}
   .contact{position:relative;z-index:1}
   :root[data-time="night"] .contact{--ink:#eef1ff}
@@ -429,6 +429,20 @@
   main :is(.card h3,.big h3){font-weight:500!important}
   main :is(.row-d p,.row-d ul,.fka,.exp>.hint,.xp-top .seg button,.xp-bar button,.xp-bar label,.xp-hint,.map .tabs button,.top .seg button,.meta dt,.meta dd){font-size:var(--fs-small)!important}
   main :is(figcaption,figcaption *,.bars>small,.dem,.dem b,.st,.funnel>div>span,.lbl span,.lbl small,.wing header span,.fl .n,.fl b,.souvenir strong,.st-note,.sorry,.due,.day-cap,.phone-col .hint,.node span,.flowbox .arrows>div,.badge,p.end small,.swatch>div,section.sec>p:not([class]),section.sec>p.rise:not(.end):not(.pull)){font-size:var(--fs-cap)!important}
+
+  /* about + experiences share one grid: same text width, same photo column */
+  :root{--colw:min(40em,100%);--pw:220px}
+  .about-body,.exp-body{grid-template-columns:minmax(0,40em) var(--pw)!important;justify-content:start!important;gap:clamp(32px,4vw,64px)!important}
+  .about-photo{width:var(--pw)!important;height:auto!important;aspect-ratio:3/4}
+  .exp-body .exp-photos{width:var(--pw)!important;aspect-ratio:3/4}
+  .exp > .hint{max-width:40em}
+  /* each row: company with the title underneath, years on the right */
+  .row-h{grid-template-columns:minmax(0,1fr) auto!important;gap:3px 16px!important;align-items:center}
+  .row-h .who{grid-column:1;grid-row:1}
+  .row-h .role{grid-column:1;grid-row:2;color:var(--muted);font-size:var(--fs-small)!important}
+  .row-h .when{grid-column:2;grid-row:1 / 3}
+  .who .fka{display:inline;margin-left:.3em}
+  .rows:hover .row:not(.open) .row-h .role{color:color-mix(in srgb,var(--muted) 70%,transparent)}
 </style>
 </head>
 <body>
@@ -841,7 +855,7 @@
 
   /* about photo: same height as the paragraphs beside it, 3:4 */
   (function(){ const body=document.querySelector('.about-body'); if(!body) return; const txt=body.firstElementChild, fig=body.querySelector('.about-photo');
-    const fit=()=>{ if(innerWidth<=900){ fig.style.removeProperty('--ph'); return; } fig.style.setProperty('--ph', txt.offsetHeight+'px'); };
+    const fit=()=>{ if(innerWidth<=900){ document.documentElement.style.removeProperty('--pw'); return; } document.documentElement.style.setProperty('--pw', Math.round(txt.offsetHeight*3/4)+'px'); };
     fit(); addEventListener('resize',fit); addEventListener('load',fit); if(document.fonts) document.fonts.ready.then(fit); })();
 
   /* eyes follow the cursor (or finger) */
@@ -992,5 +1006,6 @@
     });
   })();
 </script>
+<script>(function(){const c=document.getElementById('contact');const f=()=>document.documentElement.style.setProperty('--skyfoot',(c.offsetHeight+30)+'px');f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 </body>
 </html>
