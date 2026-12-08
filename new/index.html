@@ -444,6 +444,13 @@
   .row-h .when{grid-column:2;grid-row:1 / 3}
   .who .fka{display:inline;margin-left:.3em}
   .rows:hover .row:not(.open) .row-h .role{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+
+  /* white-line (inverted) faces: plain white eyes, no dark dot */
+  :root[data-time="night"] .face .glint,:root[data-theme="dark"] .face .glint{opacity:0}
+  :root[data-time="night"] .face .pupil{fill:#eef1ff}
+  :root[data-theme="dark"] .face .pupil{fill:#eeeeec}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .face .glint{opacity:0} :root:not([data-theme="light"]) .face .pupil{fill:#eeeeec} }
+  .face .glint{transition:fill .45s ease,opacity .45s ease}
 </style>
 </head>
 <body>
