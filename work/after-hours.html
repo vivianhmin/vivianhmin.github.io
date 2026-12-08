@@ -365,6 +365,15 @@
   .crumb .back .arr{display:inline-block;transition:transform .25s ease}
   .crumb .back:hover{color:var(--ink)}
   .crumb .back:hover .arr{transform:translateX(-4px)}
+
+  /* film perforations are real holes: the page shows through them */
+  .strip::before,.strip::after{display:none!important}
+  .strip{-webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Crect x='6' y='0.5' width='10' height='10' rx='1.8' fill='%23000'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Crect x='6' y='0.5' width='10' height='10' rx='1.8' fill='%23000'/%3E%3C/svg%3E");mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Crect x='6' y='0.5' width='10' height='10' rx='1.8' fill='%23000'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Crect x='6' y='0.5' width='10' height='10' rx='1.8' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size:100% 100%,calc(var(--h) * .11) calc(var(--h) * .055),calc(var(--h) * .11) calc(var(--h) * .055);mask-size:100% 100%,calc(var(--h) * .11) calc(var(--h) * .055),calc(var(--h) * .11) calc(var(--h) * .055);
+    -webkit-mask-position:0 0,0 calc(var(--h) * .018),0 calc(100% - var(--h) * .018);mask-position:0 0,0 calc(var(--h) * .018),0 calc(100% - var(--h) * .018);
+    -webkit-mask-repeat:no-repeat,repeat-x,repeat-x;mask-repeat:no-repeat,repeat-x,repeat-x;
+    -webkit-mask-composite:xor;mask-composite:exclude}
+  .sentence{font-weight:400!important}
 </style>
 </head>
 <body>
