@@ -563,5 +563,26 @@ document.querySelector('.crumb .back')?.addEventListener('click', e => {
   try { const r = document.referrer && new URL(document.referrer); if (r && r.origin === location.origin && /\/(index\.html)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
 });
 </script>
+<script>
+/* side-by-side media share one height: columns are sized by each picture's aspect ratio */
+(function(){
+  const rows=[...document.querySelectorAll('main .pair, main .proto, main .final-photo')];
+  const media=c=>c.matches('img,video')?c:c.querySelector('img,video');
+  const ar=m=>m.tagName==='VIDEO'?(m.videoWidth?m.videoWidth/m.videoHeight:(+m.getAttribute('width')/+m.getAttribute('height'))||9/16):(m.naturalWidth?m.naturalWidth/m.naturalHeight:(+m.getAttribute('width')/+m.getAttribute('height'))||0);
+  function fit(row){
+    if(innerWidth<=700){row.style.gridTemplateColumns='';return;}
+    const kids=[...row.children].filter(c=>media(c)); if(kids.length<2||kids.length!==row.children.length)return;
+    const rs=kids.map(k=>ar(media(k))); if(rs.some(r=>!r||!isFinite(r)))return;
+    row.style.gridTemplateColumns=rs.map(r=>`minmax(0,${r.toFixed(4)}fr)`).join(' ');
+    row.style.alignItems='start';
+    kids.forEach(k=>{const m=media(k);m.style.width='100%';m.style.height='auto';m.style.aspectRatio='auto';m.style.objectFit='contain';
+      const f=m.closest('.fig');if(f){f.style.aspectRatio='auto';f.style.height='auto';}});
+  }
+  const all=()=>rows.forEach(fit);
+  rows.forEach(r=>r.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>fit(r));m.addEventListener('loadedmetadata',()=>fit(r));if(m.tagName==='IMG')m.loading='eager';}));
+  all(); addEventListener('resize',all); addEventListener('load',all);
+})();
+</script>
 </body>
+
 </html>
