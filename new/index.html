@@ -451,6 +451,17 @@
   :root[data-theme="dark"] .face .pupil{fill:#eeeeec}
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .face .glint{opacity:0} :root:not([data-theme="light"]) .face .pupil{fill:#eeeeec} }
   .face .glint{transition:fill .45s ease,opacity .45s ease}
+
+  /* phones: about and experiences stack in one column again */
+  @media (max-width:900px){
+    .about-body,.exp-body{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+    .about-photo{width:min(100%,360px)!important;height:auto!important;aspect-ratio:3/4}
+    .exp-body .exp-photos{display:none!important}
+    .row-h{grid-template-columns:minmax(0,1fr) auto!important;column-gap:16px!important}
+    .row-h .who,.row-h .role{min-width:0;overflow-wrap:normal;word-break:normal}
+    .row-h .when{white-space:nowrap;align-self:start;padding-top:2px}
+    .who .fka{display:block;margin-left:0}
+  }
 </style>
 </head>
 <body>
