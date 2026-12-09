@@ -377,6 +377,12 @@
   main :is(figcaption,figcaption *,.bars>small,.dem,.dem b,.st,.funnel>div>span,.lbl span,.lbl small,.wing header span,.fl .n,.fl b,.souvenir strong,.st-note,.sorry,.due,.day-cap,.phone-col .hint,.node span,.flowbox .arrows>div,.badge,p.end small,.swatch>div,section.sec>p:not([class]),section.sec>p.rise:not(.end):not(.pull)){font-size:var(--fs-cap)!important}
   .big b small{font-size:.32em;letter-spacing:0;font-weight:400;color:var(--muted)}
   @media (max-width:600px){ .tldr{grid-template-columns:1fr!important;gap:0!important} .tldr>div{padding:16px 0!important} }
+  /* the hero comes first, the title follows */
+  .lead-in{padding-top:clamp(96px,13vh,128px)}
+  .lead-in .crumb{margin:0 0 18px}
+  .lead-hero>*{margin-top:0!important}
+  .head{min-height:0!important;justify-content:flex-start!important;padding:clamp(44px,7vh,72px) 0 clamp(40px,7vh,72px)!important}
+  @media (max-width:900px){ .lead-in{padding-top:150px} }
 </style>
 </head>
 <body>
@@ -392,8 +398,16 @@
 </button>
 
 <main>
-  <header class="head">
+  <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
+    <div class="lead-hero">
+    <div class="hero-comp rise">
+    <img class="desk" src="player-customization/fig/desktop.webp" alt="Panopto player on a desktop browser: a lecture with captions and the settings menu open" width="1540" height="1000">
+    <img class="ph" src="player-customization/fig/q-after-quality.webp?v=3" alt="Redesigned mobile player with a new Quality menu: High, Medium, Low, Automatic" width="405" height="864">
+  </div>
+    </div>
+  </div>
+  <header class="head">
     <h1 class="rise">Panopto: Player Customization</h1>
     <p class="lede rise">Our largest enterprise customer in Asia-Pacific watched Panopto recordings on their phones, but the video player was designed for laptops, and they were ready not to renew. I led the research and delivery with the US product team, shipped two mobile fixes to every customer, and kept the $400K contract.</p>
     <dl class="meta" id="meta">
@@ -404,17 +418,8 @@
     </dl>
   </header>
 
-  <div class="hero-comp rise">
-    <img class="desk" src="player-customization/fig/desktop.webp" alt="Panopto player on a desktop browser: a lecture with captions and the settings menu open" width="1540" height="1000">
-    <img class="ph" src="player-customization/fig/q-after-quality.webp?v=3" alt="Redesigned mobile player with a new Quality menu: High, Medium, Low, Automatic" width="405" height="864">
-  </div>
+  
 
-  <div class="tldr rise">
-    <div><b>Problem</b><p>The player worked on desktop but fell short on phones, and a key customer was ready to leave over it.</p></div>
-    <div><b>My role</b><p>Sat between the customer and Product, owned the research, the case for change and the delivery plan.</p></div>
-    <div><b>What I did</b><p>Turned one escalation into evidence, prioritized 2 of 3 fixes within tight capacity, and kept everyone aligned.</p></div>
-    <div><b>Result</b><p>Both fixes shipped globally, the renewal was secured, and $400K in revenue was retained.</p></div>
-  </div>
 
   <!-- 01 -->
   <section class="sec">

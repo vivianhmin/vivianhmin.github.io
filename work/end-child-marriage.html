@@ -248,6 +248,12 @@
   main :is(.card h3,.big h3){font-weight:500!important}
   main :is(.row-d p,.row-d ul,.fka,.exp>.hint,.xp-top .seg button,.xp-bar button,.xp-bar label,.xp-hint,.map .tabs button,.top .seg button,.meta dt,.meta dd){font-size:var(--fs-small)!important}
   main :is(figcaption,figcaption *,.bars>small,.dem,.dem b,.st,.funnel>div>span,.lbl span,.lbl small,.wing header span,.fl .n,.fl b,.souvenir strong,.st-note,.sorry,.due,.day-cap,.phone-col .hint,.node span,.flowbox .arrows>div,.badge,p.end small,.swatch>div,section.sec>p:not([class]),section.sec>p.rise:not(.end):not(.pull)){font-size:var(--fs-cap)!important}
+  /* the hero comes first, the title follows */
+  .lead-in{padding-top:clamp(96px,13vh,128px)}
+  .lead-in .crumb{margin:0 0 18px}
+  .lead-hero>*{margin-top:0!important}
+  .head{min-height:0!important;justify-content:flex-start!important;padding:clamp(44px,7vh,72px) 0 clamp(40px,7vh,72px)!important}
+  @media (max-width:900px){ .lead-in{padding-top:150px} }
 </style>
 </head>
 <body>
@@ -263,8 +269,13 @@
 </button>
 
 <main>
-  <header class="head">
+  <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
+    <div class="lead-hero">
+    <div class="video rise"><iframe src="https://player.vimeo.com/video/1250962080?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="End Child Marriage, Before It Ends Childhood" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+  </div>
+  <header class="head">
     <h1 class="rise">End Child Marriage, Before It Ends Childhood</h1>
     <p class="lede rise">A one-minute animated video on child marriage for UN Sustainable Development Goal 5, Gender Equality. A birthday cake carries the story from celebration to a childhood cut short, and it ends with a clear next step. It was my first video, and it taught me to communicate by removing, not adding.</p>
     <dl class="meta" id="meta">
@@ -275,7 +286,7 @@
     </dl>
   </header>
 
-  <div class="video rise"><iframe src="https://player.vimeo.com/video/1250962080?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="End Child Marriage, Before It Ends Childhood" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  
 
   <section class="sec">
     <div class="sec-h rise">

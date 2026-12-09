@@ -505,6 +505,12 @@
   .pair.fair{max-width:62rem;margin-top:40px;align-items:start}
   .pair.fair .fig{aspect-ratio:3/4}
   .pair.fair img{width:100%;height:100%;object-fit:cover}
+  /* the hero comes first, the title follows */
+  .lead-in{padding-top:clamp(96px,13vh,128px)}
+  .lead-in .crumb{margin:0 0 18px}
+  .lead-hero>*{margin-top:0!important}
+  .head{min-height:0!important;justify-content:flex-start!important;padding:clamp(44px,7vh,72px) 0 clamp(40px,7vh,72px)!important}
+  @media (max-width:900px){ .lead-in{padding-top:150px} }
 </style>
 </head>
 <body>
@@ -520,8 +526,13 @@
 </button>
 
 <main>
-  <header class="head">
+  <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
+    <div class="lead-hero">
+    <figure class="hero-film rise"><video src="zine/zine-film.mp4" poster="zine/zine-film-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Flipping through the finished zine: opening the elevator doors, stretching the accordion walls and following the stairs up and down"></video><figcaption>The finished zine, opened and walked through.</figcaption></figure>
+    </div>
+  </div>
+  <header class="head">
     <h1 class="rise">Elevating My Design</h1>
     <p class="lede rise">A handmade zine that shows someone who has never studied design how my design mind works. It’s built like a building with an elevator that never comes, so you take the stairs: five floors up for how I learn, five floors down for how I put it to use.</p>
     <dl class="meta" id="meta">
@@ -532,7 +543,7 @@
     </dl>
   </header>
 
-  <figure class="hero-film rise"><video src="zine/zine-film.mp4" poster="zine/zine-film-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Flipping through the finished zine: opening the elevator doors, stretching the accordion walls and following the stairs up and down"></video><figcaption>The finished zine, opened and walked through.</figcaption></figure>
+  
 
   <section class="sec">
     <div class="sec-h rise">
