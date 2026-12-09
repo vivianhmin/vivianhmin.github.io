@@ -280,6 +280,10 @@
   .head{padding-bottom:0!important}
   .sec-h + *{margin-top:clamp(28px,4vh,44px)}
   @media (max-width:900px){ .sec{padding-top:72px!important} }
+  /* pictures are not clickable unless enlarging them helps */
+  .fig{cursor:default!important}
+  .fig:hover img{transform:none!important}
+  .fl:hover{background:transparent!important}
 </style>
 </head>
 <body>
@@ -562,6 +566,9 @@ document.querySelector('.crumb .back')?.addEventListener('click', e => {
   rows.forEach(r=>r.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>fit(r));m.addEventListener('loadedmetadata',()=>fit(r));if(m.tagName==='IMG')m.loading='eager';}));
   all(); addEventListener('resize',all); addEventListener('load',all);
 })();
+</script>
+<script>
+document.addEventListener('click',e=>{const im=e.target.closest('.fig img');if(!im)return;e.stopPropagation();},true);
 </script>
 </body>
 

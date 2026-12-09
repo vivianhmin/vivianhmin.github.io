@@ -297,6 +297,15 @@
   .head{padding-bottom:0!important}
   .sec-h + *{margin-top:clamp(28px,4vh,44px)}
   @media (max-width:900px){ .sec{padding-top:72px!important} }
+  /* pictures are not clickable unless enlarging them helps */
+  .fig{cursor:default!important}
+  .fig:hover img{transform:none!important}
+  .fl:hover{background:transparent!important}
+  .souvenir{cursor:default!important}
+  .souvenir:hover{border-color:var(--line)!important;transform:none!important}
+  .souvenir .obj{display:block;color:var(--muted);font-size:13px;margin:2px 12px 0}
+  .souvenir strong{min-height:0!important}
+  #week-detail{display:none!important}
 </style>
 </head>
 <body>
@@ -506,13 +515,8 @@
   const sgrid = document.getElementById('souvenir-grid'), sdetail = document.getElementById('week-detail');
   weeks.forEach(([date, course, object], i) => {
     const n = String(i + 1).padStart(2, '0'), [m, d] = date.split('/'), when = `${MONTHS[+m - 1]} ${+d}`;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'souvenir'; b.dataset.selected = i === 0;
-    b.setAttribute('aria-label', `Week ${i + 1}: ${course}, ${object}`);
-    b.innerHTML = `<img loading="lazy" src="../assets/15-weeks-of-design/week-${n}.webp" alt="${object} souvenir illustration"><small>WEEK ${n}</small><strong>${object}</strong>`;
-    b.addEventListener('click', () => {
-      sgrid.querySelectorAll('.souvenir').forEach(x => x.dataset.selected = 'false'); b.dataset.selected = 'true';
-      sdetail.innerHTML = `<strong>Week ${n}: ${course}</strong><span class="week-info">${when}, ${object}</span>`;
-    });
+    const b = document.createElement('div'); b.className = 'souvenir';
+    b.innerHTML = `<img loading="lazy" src="../assets/15-weeks-of-design/week-${n}.webp" alt="${object} souvenir illustration"><small>WEEK ${n} · ${when}</small><strong>${course}</strong><span class="obj">${object}</span>`;
     sgrid.appendChild(b);
   });
 
@@ -558,6 +562,9 @@ document.querySelector('.crumb .back')?.addEventListener('click', e => {
   rows.forEach(r=>r.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>fit(r));m.addEventListener('loadedmetadata',()=>fit(r));if(m.tagName==='IMG')m.loading='eager';}));
   all(); addEventListener('resize',all); addEventListener('load',all);
 })();
+</script>
+<script>
+document.addEventListener('click',e=>{const im=e.target.closest('.fig img');if(!im)return;e.stopPropagation();},true);
 </script>
 </body>
 

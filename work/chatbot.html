@@ -445,6 +445,10 @@
   @media (max-width:900px){ .sec{padding-top:72px!important} }
   .takeaway{margin:28px 0 0;font-size:var(--fs-body);color:var(--ink)}
   .takeaway b{font-weight:600}
+  /* pictures are not clickable unless enlarging them helps */
+  .fig{cursor:default!important}
+  .fig:hover img{transform:none!important}
+  .fl:hover{background:transparent!important}
 </style>
 </head>
 <body>
@@ -934,6 +938,9 @@ document.querySelector('.crumb .back')?.addEventListener('click', e => {
   rows.forEach(r=>r.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>fit(r));m.addEventListener('loadedmetadata',()=>fit(r));if(m.tagName==='IMG')m.loading='eager';}));
   all(); addEventListener('resize',all); addEventListener('load',all);
 })();
+</script>
+<script>
+document.addEventListener('click',e=>{const im=e.target.closest('.fig img');if(!im)return;e.stopPropagation();},true);
 </script>
 </body>
 
