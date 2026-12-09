@@ -8,7 +8,7 @@
 <link rel="icon" href="../new/assets/favicon.png?v=face" type="image/png">
 <link rel="apple-touch-icon" href="../new/assets/apple-touch-icon.png">
 <script>
-  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  document.documentElement.dataset.theme = 'light'; /* no light/dark switch on this page */
 </script>
 <style>
   @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
@@ -374,6 +374,7 @@
     -webkit-mask-repeat:no-repeat,repeat-x,repeat-x;mask-repeat:no-repeat,repeat-x,repeat-x;
     -webkit-mask-composite:xor;mask-composite:exclude}
   .sentence{font-weight:400!important}
+  .theme{display:none!important}
 </style>
 </head>
 <body>

@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="new/assets/apple-touch-icon.png">
 <script>
   // apply the saved theme before first paint
-  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  document.documentElement.dataset.theme = 'light'; /* no light/dark switch on this page */
   // time of day for the sky at the top of the page (same hours as the greeting)
   (function(){ const h = new Date().getHours();
     document.documentElement.dataset.time = h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night'; })();
@@ -462,6 +462,7 @@
     .row-h .when{white-space:nowrap;align-self:start;padding-top:2px}
     .who .fka{display:block;margin-left:0}
   }
+  .theme{display:none!important}
 </style>
 </head>
 <body>

@@ -11,7 +11,7 @@
 <link rel="icon" href="../new/assets/favicon.png?v=face" type="image/png">
 <link rel="apple-touch-icon" href="../new/assets/apple-touch-icon.png">
 <script>
-  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  document.documentElement.dataset.theme = 'light'; /* no light/dark switch on this page */
 </script>
 <style>
   @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
@@ -480,6 +480,7 @@
   main :is(.card h3,.big h3){font-weight:500!important}
   main :is(.row-d p,.row-d ul,.fka,.exp>.hint,.xp-top .seg button,.xp-bar button,.xp-bar label,.xp-hint,.map .tabs button,.top .seg button,.meta dt,.meta dd){font-size:var(--fs-small)!important}
   main :is(figcaption,figcaption *,.bars>small,.dem,.dem b,.st,.funnel>div>span,.lbl span,.lbl small,.wing header span,.fl .n,.fl b,.souvenir strong,.st-note,.sorry,.due,.day-cap,.phone-col .hint,.node span,.flowbox .arrows>div,.badge,p.end small,.swatch>div,section.sec>p:not([class]),section.sec>p.rise:not(.end):not(.pull)){font-size:var(--fs-cap)!important}
+  .theme{display:none!important}
 </style>
 </head>
 <body>
