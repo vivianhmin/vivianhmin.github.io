@@ -375,6 +375,15 @@
     -webkit-mask-composite:xor;mask-composite:exclude}
   .sentence{font-weight:400!important}
   .theme{display:none!important}
+  .fab-back{position:fixed;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,3vh,32px);z-index:60;width:44px;height:44px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;background:rgba(20,22,40,.42);border:1px solid rgba(255,255,255,.28);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+    opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .35s ease,transform .35s ease,background .25s ease}
+  .fab-back.on{opacity:1;transform:none;pointer-events:auto}
+  .fab-back:hover{background:rgba(20,22,40,.62)}
+  .fab-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  html.ah-day .fab-back{color:#111;background:rgba(255,255,255,.5);border-color:rgba(0,0,0,.12)}
+  html.ah-day .fab-back:hover{background:rgba(255,255,255,.75)}
 </style>
 </head>
 <body>
@@ -591,6 +600,15 @@ document.querySelector('.crumb .back')?.addEventListener('click', e => {
   const all=()=>rows.forEach(fit);
   rows.forEach(r=>r.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>fit(r));m.addEventListener('loadedmetadata',()=>fit(r));if(m.tagName==='IMG')m.loading='eager';}));
   all(); addEventListener('resize',all); addEventListener('load',all);
+})();
+</script>
+<a class="fab-back" id="fabBack" href="../" aria-label="Back to the home page"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<script>
+(function(){
+  const b=document.getElementById('fabBack'), top=document.querySelector('.crumb');
+  const f=()=>{ const r=top?top.getBoundingClientRect():null; b.classList.toggle('on', !r || r.bottom<0); };
+  addEventListener('scroll',f,{passive:true}); f();
+  b.addEventListener('click',e=>{ try{ const r=document.referrer&&new URL(document.referrer); if(r&&r.origin===location.origin&&/\/(index\.html)?$/.test(r.pathname)&&history.length>1){e.preventDefault();history.back();} }catch(_){} });
 })();
 </script>
 </body>
