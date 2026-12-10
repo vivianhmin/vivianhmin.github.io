@@ -163,8 +163,7 @@
   .fig.free img{aspect-ratio:auto}
   .narrow{max-width:44em}
   /* hero composition: desktop + phone */
-  .hero-comp{margin:0;background:transparent!important;border:0!important}
-  .hero-comp img{display:block;width:100%;height:auto}
+  .hero-comp{position:relative;padding:0 9% 7% 0}
   .hero-comp .desk{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.12))}
   .hero-comp .ph{position:absolute;right:0;bottom:0;width:24%;height:auto;filter:drop-shadow(0 24px 34px rgba(0,0,0,.25))}
   /* TL;DR */
@@ -418,7 +417,10 @@
   <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
     <div class="lead-hero">
-    <figure class="hero-comp rise"><img src="player-customization/fig/hero-comp.webp?v=2" alt="The Panopto player on a desktop browser playing a captioned lecture, beside the redesigned mobile player with its new Quality menu" width="1800" height="1080"></figure>
+    <div class="hero-comp rise">
+    <img class="desk" src="player-customization/fig/desktop.webp" alt="Panopto player on a desktop browser: a lecture with captions and the settings menu open" width="1540" height="1000">
+    <img class="ph" src="player-customization/fig/q-after-quality.webp?v=3" alt="Redesigned mobile player with a new Quality menu: High, Medium, Low, Automatic" width="405" height="864">
+  </div>
     </div>
   </div>
   <header class="head">
