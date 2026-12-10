@@ -582,7 +582,7 @@ document.querySelector('.crumb .back')?.addEventListener('click', e => {
 <script>
 /* side-by-side media share one height: columns are sized by each picture's aspect ratio */
 (function(){
-  const rows=[...document.querySelectorAll('main .pair, main .proto, main .final-photo, main .mrow')];
+  const rows=[...document.querySelectorAll('main .pair, main .proto, main .final-photo')];
   const media=c=>c.matches('img,video')?c:c.querySelector('img,video');
   const ar=m=>m.tagName==='VIDEO'?(m.videoWidth?m.videoWidth/m.videoHeight:(+m.getAttribute('width')/+m.getAttribute('height'))||9/16):(m.naturalWidth?m.naturalWidth/m.naturalHeight:(+m.getAttribute('width')/+m.getAttribute('height'))||0);
   function fit(row){
@@ -601,6 +601,21 @@ document.querySelector('.crumb .back')?.addEventListener('click', e => {
 </script>
 <script>
 document.addEventListener('click',e=>{const im=e.target.closest('.fig img');if(!im)return;if(im.closest('.trio'))return;e.stopPropagation();},true);
+</script>
+<script>
+/* Medium images: sit side by side only when that keeps them large; wide ones get the full width */
+(function(){
+  const rows=[...document.querySelectorAll('.mrow')];
+  function fit(r){
+    const ims=[...r.querySelectorAll('img')]; if(ims.some(i=>!i.naturalWidth)) return;
+    const ars=ims.map(i=>i.naturalWidth/i.naturalHeight), W=r.clientWidth;
+    const h=(W-12*(ims.length-1))/ars.reduce((a,b)=>a+b,0);   // shared height if side by side
+    if(innerWidth<=700 || h<Math.min(420,W*0.42)){ r.style.gridTemplateColumns='1fr'; ims.forEach(i=>{i.style.width='100%';}); }
+    else { r.style.gridTemplateColumns=ars.map(a=>`minmax(0,${a.toFixed(3)}fr)`).join(' '); }
+  }
+  rows.forEach(r=>r.querySelectorAll('img').forEach(i=>{ i.loading='eager'; i.complete?fit(r):i.addEventListener('load',()=>fit(r)); }));
+  addEventListener('resize',()=>rows.forEach(fit));
+})();
 </script>
 </body>
 
