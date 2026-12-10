@@ -267,7 +267,10 @@
   .souvenir small,.souvenir strong,.souvenir .obj{margin-left:0!important;margin-right:0!important}
   .scrub figcaption{justify-content:flex-start!important;gap:10px!important;padding-left:0!important;padding-right:0!important}
   .scrub figcaption span+span::before{content:"·";margin-right:10px;color:var(--muted)}
-  .scrub figure{justify-items:start!important}
+  .scrub{display:flex!important;justify-content:center;gap:clamp(40px,8vw,120px)!important}
+  .scrub figure{justify-items:center!important}
+  .scrub figcaption{justify-content:center!important}
+  .scrub + p{text-align:center}
 </style>
 </head>
 <body>
