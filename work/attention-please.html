@@ -261,6 +261,13 @@
   .trio .fig{cursor:zoom-in!important}
   .trio .fig:hover img{transform:scale(1.012)!important}
   .fl:hover{background:transparent!important}
+  /* no boxed cards: pictures sit on the page, text blocks get a single rule */
+  .phones figure,.scrub figure,.souvenir{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+  .cons li,.big>div,.brief{background:transparent!important;border:0!important;box-shadow:none!important;border-top:1px solid var(--line)!important;padding:18px 0 0!important}
+  .souvenir small,.souvenir strong,.souvenir .obj{margin-left:0!important;margin-right:0!important}
+  .scrub figcaption{justify-content:flex-start!important;gap:10px!important;padding-left:0!important;padding-right:0!important}
+  .scrub figcaption span+span::before{content:"·";margin-right:10px;color:var(--muted)}
+  .scrub figure{justify-items:start!important}
 </style>
 </head>
 <body>
@@ -331,12 +338,10 @@
     </div>
     <div class="shots">
       <div class="pair">
-        <figure class="fig free tall rise"><img src="../assets/posters/paper-sketches.jpg" alt="Pencil sketches of poster concepts" loading="lazy"></figure>
-        <div class="stack">
-          <figure class="fig free rise"><img src="../assets/posters/sketches.jpg" alt="Grid of early sketches" loading="lazy"></figure>
-          <figure class="fig free rise"><img src="../assets/posters/first-digital.jpg" alt="First digital versions: Monitor, Shoot, Spill" loading="lazy"></figure>
-        </div>
+        <figure class="fig free rise"><img src="../assets/posters/paper-sketches.jpg" alt="Pencil sketches of poster concepts" loading="lazy"></figure>
+        <figure class="fig free rise"><img src="../assets/posters/sketches.jpg" alt="Grid of early sketches" loading="lazy"></figure>
       </div>
+      <figure class="fig free rise" style="margin-top:14px"><img src="../assets/posters/first-digital.jpg" alt="First digital versions: Monitor, Shoot, Spill" loading="lazy"></figure>
     </div>
   </section>
 

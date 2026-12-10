@@ -306,6 +306,13 @@
   .souvenir .obj{display:block;color:var(--muted);font-size:13px;margin:2px 12px 0}
   .souvenir strong{min-height:0!important}
   #week-detail{display:none!important}
+  /* no boxed cards: pictures sit on the page, text blocks get a single rule */
+  .phones figure,.scrub figure,.souvenir{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+  .cons li,.big>div,.brief{background:transparent!important;border:0!important;box-shadow:none!important;border-top:1px solid var(--line)!important;padding:18px 0 0!important}
+  .souvenir small,.souvenir strong,.souvenir .obj{margin-left:0!important;margin-right:0!important}
+  .scrub figcaption{justify-content:flex-start!important;gap:10px!important;padding-left:0!important;padding-right:0!important}
+  .scrub figcaption span+span::before{content:"·";margin-right:10px;color:var(--muted)}
+  .scrub figure{justify-items:start!important}
 </style>
 </head>
 <body>
