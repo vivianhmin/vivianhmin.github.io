@@ -270,6 +270,14 @@
   .scrub figure{justify-items:start!important}
   .lead-hero video{display:block;width:100%;height:auto;aspect-ratio:16/9}
   .fig.narrow{max-width:44rem}
+  .prow{display:flex;gap:12px;margin-top:12px}
+  .sec-h+.prow{margin-top:clamp(28px,4vh,44px)}
+  .prow img{display:block;min-width:0;width:100%;height:auto}
+  .sec .pair{margin-top:clamp(28px,4vh,44px)}
+  .sec>.fig{margin-top:14px}
+  .txt ul{margin:.4em 0 1em;padding-left:1.1em}
+  .txt ul li{margin:.25em 0}
+  @media (max-width:700px){ .prow{flex-wrap:wrap} .prow img{flex:1 1 100%!important} }
 </style>
 </head>
 <body>
@@ -293,9 +301,9 @@
   </div>
   <header class="head">
     <h1 class="rise">Construction Junction</h1>
-    <p class="lede rise">Construction Junction is a nonprofit reuse store in Pittsburgh, but many people don’t know it’s open to everyday shoppers or that it sells far more than building materials. Our team refreshed its identity and built a small system of posters, wayfinding and merchandise so first-time visitors, especially students and renters, can find it and walk in.</p>
+    <p class="lede rise">Construction Junction is a nonprofit reuse superstore in Pittsburgh, but many people picture a yard of building slabs, not a store open to everyone. Our team of three set out to bring younger shoppers through its doors with welcoming visuals: a refreshed identity, posters, wayfinding and merchandise.</p>
     <dl class="meta" id="meta">
-      <div><dt>Role</dt><dd>Designer: user research, wayfinding, merchandise</dd></div>
+      <div><dt>Role</dt><dd>Designer, user research lead</dd></div>
       <div><dt>Timeline</dt><dd>Oct – Dec 2026, 5 weeks</dd></div>
       <div><dt>Team</dt><dd>Myself, Manvi, Jackie</dd></div>
       <div><dt>Client</dt><dd>Construction Junction, Pittsburgh</dd></div>
@@ -304,104 +312,124 @@
 
   <section class="sec">
     <div class="sec-h rise">
-      <h2>Open to everyone, known by few</h2>
+      <h2>A store people walk past</h2>
       <div class="txt">
-        <p>Since 1999, Construction Junction has kept building materials, furniture, clothing, lighting and housewares out of landfills. Walking in feels like a treasure hunt. But from the street it reads as a place for contractors, and the people who would love it most, young adults moving in and out of apartments, rarely cross the threshold.</p>
-        <p>Our goal: help a newer, younger audience see what CJ offers and give them a reason to visit.</p>
+        <p>The brief asked how better visual communication could make a local service easier to discover, understand and use. Construction Junction matched the direction we cared about most: reuse. We planned an hour on site and stayed for almost three.</p>
+        <p>Before going, we had pictured stacks of building materials. Inside we found furniture, clothing, lighting, housewares and art. The store manager told us CJ has a loyal base that is getting older, and that it wants more renters and college students. The real challenge wasn’t inside the store. It was how people saw CJ before they ever walked in.</p>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig free rise"><img src="cj/today.webp" alt="Inside Construction Junction: aisles of tools, racks of clothing, lighting and salvaged materials" loading="lazy"></figure>
+      <div class="prow rise"><img src="cj/hd/image-4-1.webp" alt="Aisles of tools and hardware" width="1400" height="972" loading="lazy" style="flex:1.4403"><img src="cj/hd/image-4-2.webp" alt="Racks of colorful clothing" width="1400" height="895" loading="lazy" style="flex:1.5642"><img src="cj/hd/image-4-3.webp" alt="Salvaged doors and frames stacked high" width="1400" height="908" loading="lazy" style="flex:1.5419"></div>
+      <div class="prow rise"><img src="cj/hd/image-4-4.webp" alt="The lighting aisle" width="1400" height="1054" loading="lazy" style="flex:1.3283"><img src="cj/hd/image-4-5.webp" alt="Shelves of reclaimed materials" width="1400" height="1258" loading="lazy" style="flex:1.1129"><img src="cj/hd/image-4-6.webp" alt="Hanging light fixtures" width="991" height="1400" loading="lazy" style="flex:0.7079"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Dividing our lenses, not our understanding</h2>
+      <div class="txt">
+        <p>We used the AEIOU framework and split it three ways. I took users: I interviewed five groups of shoppers and spoke with the cashier and the store manager, while Manvi looked at activities and environments and Jackie at interactions and objects.</p>
+        <p>Six things kept coming up:</p>
+        <ul>
+          <li>Signs and visuals were inconsistent.</li>
+          <li>Unfamiliar materials needed a story to show what they could become.</li>
+          <li>Donations, repairs and events were hard to see.</li>
+          <li>CJ had a strong DIY personality but no consistent identity.</li>
+          <li>The warehouse felt like a treasure hunt, in a good way.</li>
+          <li>Volunteering and collaboration could be communicated better.</li>
+        </ul>
+        <p>Next to Goodwill, Home Depot, IKEA and Facebook Marketplace, CJ would never win on convenience. Its strengths were price, unique finds, sustainability and community, so the work should make those visible.</p>
+      </div>
+    </div>
+      <div class="prow rise"><img src="cj/hd/image-15-1.webp" alt="The old Construction Junction sign on the building" width="1400" height="735" loading="lazy" style="flex:1.9048"><img src="cj/hd/image-15-4.webp" alt="The long walk along the fence" width="622" height="1400" loading="lazy" style="flex:0.4443"><img src="cj/hd/image-15-5.webp" alt="The duck sculpture near the entrance" width="807" height="1400" loading="lazy" style="flex:0.5764"></div>
+      <div class="prow rise"><img src="cj/hd/image-15-2.webp" alt="The fence by the street entrance" width="1400" height="1046" loading="lazy" style="flex:1.3384"><img src="cj/hd/image-15-3.webp" alt="The wide parking lot between gate and store" width="1400" height="1032" loading="lazy" style="flex:1.3566"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Finding focus through writing</h2>
+      <div class="txt">
+        <p>In group critique, our first goal covered every service and every touchpoint, and it was too broad to design for. In a writing workshop with Jonathan Chapman, I rewrote the problem until it fit in one idea: people don’t know what CJ holds, so they never cross the threshold.</p>
+        <p>Three words stayed with us after that: <i>welcoming</i>, <i>barrier</i> and <i>threshold</i>.</p>
+      </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <h2>Two hours on site</h2>
+      <h2>Meeting CJ</h2>
       <div class="txt">
-        <p>We spent an afternoon at CJ using the AEIOU framework, each of us taking a lens. I took users: I talked with five groups of shoppers, plus the cashier and the store manager.</p>
-        <p>The same things kept coming up. Signage was inconsistent, the value of reused goods wasn’t clear, and the store offered much more than shopping. CJ had a strong DIY identity but no cohesive brand, and the walk from the gate to the entrance gave visitors little help.</p>
+        <p>We tested three directions with classmates, built around community, reuse and discovery, and decided to combine their strongest parts instead of choosing one.</p>
+        <p>Then we met John Gibbons, the general store manager, and Melissa Mongelli, the executive director. CJ was already planning clearer exterior signs and outreach to students and renters, which matched our direction. They wanted to keep the identity their community recognized, so a full rebrand was off the table. Melissa pointed to nonprofit revenue and suggested stickers and magnets.</p>
+        <p>The limits were concrete: about $4,000 for interior signs, no AI-generated marketing, and no website redesign. We had planned six deliverables; spreading that thin would weaken all of them, so we cut to four: an identity, posters, wayfinding and merchandise.</p>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig free rise"><img src="cj/exterior.webp" alt="The current exterior: an old sign, a long parking lot and a duck sculpture between the gate and the store" loading="lazy"></figure>
-    </div>
+      <figure class="fig free  rise"><img src="cj/iter.webp" alt="Three early logo directions around community, reuse and discovery" loading="lazy"><figcaption>Early directions: community, reuse and discovery.</figcaption></figure>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <h2>Narrowing the goal</h2>
+      <h2>Everything under one roof</h2>
       <div class="txt">
-        <p>Our first goal tried to fix everything. After critique and a meeting with CJ’s general store manager and executive director, we narrowed it to one thing: lower the barrier to discovery for first-time visitors.</p>
-        <p>The constraints were real. CJ wanted to keep the identity its community already recognized, interior signage had a budget of about $4,000, AI-generated marketing was off the table, and the website was out of scope. So we cut six planned deliverables to four: identity, posters, wayfinding and merchandise.</p>
+        <p>Our early marks stood for values, not for what people needed to understand. The answer was already on CJ’s building: the old exterior sign listed lighting, plumbing, clothing, housewares and furniture, too small to read from a distance. We turned those categories into icons (a mug, a shirt, a chair and a lightbulb) and placed them inside a solid house.</p>
+        <p>The house also reads as an upward arrow, a nod to the reuse arrow in CJ’s original logo. The tagline, <i>Where good things come around again</i>, says the same thing in words: what one person no longer needs becomes someone else’s find, and people come back too.</p>
       </div>
     </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h rise">
-      <h2>A refresh, not a replacement</h2>
-      <div class="txt">
-        <p>We kept what worked in the original logo: the deep green and the arrow that stands for reuse. Our first concepts each chased one idea (community, reuse or discovery), and none showed that CJ sells more than building materials.</p>
-        <p>The final mark brings them together. A house holds a mug, a shirt, a chair and a lightbulb, and its roof echoes the original arrow. The tagline says what the store does: <i>Where good things come around again.</i></p>
+      <div class="pair rise">
+        <figure class="fig free"><img src="cj/oldlogo.webp" alt="The original Construction Junction logo" loading="lazy"><figcaption>Before</figcaption></figure>
+        <figure class="fig free"><img src="cj/logo.webp" alt="The refreshed logo: a house holding a mug, shirt, chair and lightbulb, with the wordmark and tagline" loading="lazy"><figcaption>After</figcaption></figure>
       </div>
-    </div>
-    <div class="shots">
-      <div class="pair">
-        <figure class="fig free rise"><img src="cj/oldlogo.webp" alt="The original Construction Junction logo, white script on green with a curved arrow" loading="lazy"><figcaption>Before</figcaption></figure>
-        <figure class="fig free rise"><img src="cj/logo.webp" alt="The refreshed logo: a house filled with a mug, shirt, chair and lightbulb beside the Construction Junction wordmark and tagline" loading="lazy"><figcaption>After</figcaption></figure>
-      </div>
-      <figure class="fig free rise" style="margin-top:14px"><img src="cj/iter.webp" alt="Logo explorations around community, reuse and discovery" loading="lazy"><figcaption>Early explorations: community, reuse and discovery.</figcaption></figure>
-      <figure class="fig free narrow rise" style="margin-top:14px"><img src="cj/palette.webp" alt="Color and type system: reuse green, lime green, blackboard, sticky yellow and chalk white, with Roboto Slab and Poppins" loading="lazy"><figcaption>Reuse green stays; lime green, sticky yellow, black and white join it. Roboto Slab for headings, Poppins for text.</figcaption></figure>
-    </div>
+      <figure class="fig free narrow rise"><img src="cj/palette.webp?v=2" alt="Color and type: reuse green, lime green, blackboard, sticky yellow, chalk white; Roboto Slab and Poppins" loading="lazy"><figcaption>The deep green stays as the base, with lime for energy. Roboto Slab keeps CJ’s character; Poppins keeps signs easy to read.</figcaption></figure>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
       <h2>Posters for people who move</h2>
       <div class="txt">
-        <p>To reach students, we started from something they already do every year: move. “Moving in?” and “Moving out?” use cutout photos of real CJ finds, and they went up on a university bulletin board.</p>
-        <p>We also designed a monthly events calendar for the screens CJ plans to run in the store.</p>
+        <p>Students move in and out every year, and both moments connect to CJ’s furniture and household goods. “Moving in?” and “Moving out?” use cutout photos of everyday objects in a style they already see on social media, and they went up on a university bulletin board.</p>
+        <p>CJ was also planning screens inside the store, so we designed a monthly calendar for events, donation reminders and seasonal messages.</p>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig free rise"><img src="cj/posters.webp" alt="Moving in and Moving out posters pinned to a bulletin board, and a general poster" loading="lazy"></figure>
-      <figure class="fig free rise" style="margin-top:14px"><img src="cj/calendar.webp" alt="December events calendar in light and dark versions" loading="lazy"></figure>
-    </div>
+      <div class="prow rise"><img src="cj/hd/image-13-1.webp" alt="Moving in and Moving out posters on a bulletin board" width="1400" height="1050" loading="lazy" style="flex:1.3333"><img src="cj/hd/image-13-2.webp" alt="A general poster: find your next favorite home item" width="1098" height="1400" loading="lazy" style="flex:0.7843"></div>
+      <figure class="fig free  rise"><img src="cj/calendar.webp" alt="December events calendar in light and dark versions" loading="lazy"></figure>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
       <h2>From the gate to the door</h2>
       <div class="txt">
-        <p>Many new visitors arrive by bus or on foot, and CJ’s lot is long. We designed the path so it could be built with paint and a few panels: a new fence sign visible from the street, a directional sign on the utility pole, and the supergraphic wall with the tagline.</p>
-        <p>On the ground, color-coded lines split parking, shopping and donating. The duck sculpture gets a coat of yellow, and the two entrances are marked by color: lime for shopping, dark green for donations.</p>
+        <p>Many new visitors would arrive by bus or on foot, and the walk from the gate to the store is long. Everything here could be built with paint, simple signs and structures CJ already had:</p>
+        <ul>
+          <li>a fence sign that reads from the street,</li>
+          <li>a directional sign on the existing utility pole,</li>
+          <li>a supergraphic wall that works as a landmark,</li>
+          <li>color-coded ground lines for parking, shopping and donating,</li>
+          <li>the duck sculpture, repainted bright yellow,</li>
+          <li>and two entrances by color: lime for shopping, dark green for donations.</li>
+        </ul>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig free rise"><img src="cj/wayfinding.webp" alt="Wayfinding: fence sign, pole sign, supergraphic wall, ground lines, yellow duck and the Shop Here and Donate Here entrances" loading="lazy"></figure>
-    </div>
+      <div class="prow rise"><img src="cj/hd/image-16-1.webp" alt="The redesigned fence sign" width="1400" height="1013" loading="lazy" style="flex:1.3820"><img src="cj/hd/image-16-2.webp" alt="Directional sign on a utility pole" width="1090" height="1400" loading="lazy" style="flex:0.7786"><img src="cj/hd/image-16-3.webp" alt="The supergraphic wall" width="1400" height="884" loading="lazy" style="flex:1.5837"></div>
+      <div class="prow rise"><img src="cj/hd/image-16-4.webp" alt="Color-coded ground lines" width="1098" height="1400" loading="lazy" style="flex:0.7843"><img src="cj/hd/image-16-5.webp" alt="The duck sculpture painted yellow" width="1069" height="1400" loading="lazy" style="flex:0.7636"><img src="cj/hd/image-16-6.webp" alt="The lime Shop Here entrance" width="1344" height="1400" loading="lazy" style="flex:0.9600"><img src="cj/hd/image-16-7.webp" alt="The dark green Donate Here entrance" width="1400" height="1209" loading="lazy" style="flex:1.1580"></div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
-      <h2>Something to take home</h2>
+      <h2>Beyond the store</h2>
       <div class="txt">
-        <p>For students who move often, we chose practical moving essentials, all under $10, to sit by the checkout: a reusable bag, packing tape, a measuring tape and a box cutter.</p>
-        <p>Laptop stickers and fridge magnets with CJ’s duck keep the brand in sight after the visit, at a low cost to produce.</p>
+        <p>Merchandise was something CJ already wanted, both for revenue and for awareness. For students who move, we picked moving essentials under $10 to sit by the checkout and tie back to the posters: a reusable moving bag, packing tape, a measuring tape and a box cutter.</p>
+        <p>Laptop stickers and fridge magnets carry the logo, the icons, the tagline and the duck. My favorite is the duck in a hard hat, a nod to where CJ started.</p>
       </div>
     </div>
-    <div class="shots">
-      <figure class="fig free rise"><img src="cj/merch.webp" alt="Moving essentials: reusable bags, packing tape, measuring tape and box cutters in CJ green and lime" loading="lazy"></figure>
-      <figure class="fig free rise" style="margin-top:14px"><img src="cj/stickers.webp" alt="Duck stickers on a laptop and duck magnets on a fridge" loading="lazy"></figure>
-    </div>
+      <div class="prow rise"><img src="cj/hd/image-18-1.webp" alt="Reusable moving bag, carried" width="1308" height="1400" loading="lazy" style="flex:0.9343"><img src="cj/hd/image-18-2.webp" alt="Reusable moving bag, packed" width="1287" height="1400" loading="lazy" style="flex:0.9193"><img src="cj/hd/image-18-3.webp" alt="Branded packing tape" width="1290" height="1400" loading="lazy" style="flex:0.9214"><img src="cj/hd/image-18-4.webp" alt="Packing tape rolls" width="1298" height="1400" loading="lazy" style="flex:0.9271"></div>
+      <div class="prow rise"><img src="cj/hd/image-18-5.webp" alt="Branded measuring tape" width="1400" height="729" loading="lazy" style="flex:1.9204"><img src="cj/hd/image-18-6.webp" alt="Branded box cutter" width="1400" height="254" loading="lazy" style="flex:5.5118"></div>
+      <div class="prow rise"><img src="cj/hd/image-19-1.webp" alt="Duck and house stickers on a laptop" width="1400" height="1051" loading="lazy" style="flex:1.3321"><img src="cj/hd/image-19-2.webp" alt="Duck magnets on a fridge" width="1280" height="1400" loading="lazy" style="flex:0.9143"></div>
   </section>
 
   <section class="sec">
     <div class="sec-h rise">
       <h2>What I took from it</h2>
       <div class="txt">
-        <p>We presented the work to John from Construction Junction. Working as a team of three taught me when to take feedback and when to hold on to an idea, and that a simpler system was easier for CJ to actually build than adding more pieces.</p>
+        <p>Each piece covers a different moment: the identity says who CJ is, the posters give a reason to visit, the wayfinding gets people through the door, and the merchandise keeps the relationship going. We presented the system on December 9, with John from CJ in the room.</p>
+        <p>Coming from a corporate job where I owned my own work, sharing ownership with two teammates was harder than I expected. I learned that doing more isn’t always better and that simplifying is often the harder skill, and that taking feedback doesn’t mean giving up an idea I believe in.</p>
       </div>
     </div>
   </section>
