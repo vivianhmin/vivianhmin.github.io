@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Junction · Vivian Min</title>
+<meta name="description" content="A refreshed identity, posters, wayfinding and merchandise to help first-time visitors discover Construction Junction, a reuse store in Pittsburgh.">
+<link rel="icon" href="../new/assets/favicon.png?v=face" type="image/png">
+<link rel="apple-touch-icon" href="../new/assets/apple-touch-icon.png">
+<script>
+  try { const t = localStorage.getItem('vm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  @font-face{font-family:'Newsreader';src:url(../new/assets/fonts/newsreader.woff) format('woff');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter Tight';src:url(../new/assets/fonts/inter-tight.woff) format('woff');font-weight:100 900;font-display:swap}
+
+  :root{
+    --bg:#ffffff; --ink:#141414; --muted:#8c8a86; --line:#e4e2de; --soft:#f3f2ef;
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    --side:31vw; --pad:32px;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#131311; --ink:#f1efeb; --muted:#8f8c87; --line:#2b2a27; --soft:#1d1c1a; color-scheme:dark; }
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;
+    -webkit-font-smoothing:antialiased;transition:background .45s ease,color .45s ease}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- fixed frame (same as home) ---------- */
+  .id{position:fixed;top:var(--pad);left:var(--pad);z-index:20;font-size:17px;line-height:1.3;text-decoration:none}
+  .id a,.id span{display:block;color:var(--muted);text-decoration:none}
+  .id a{color:var(--ink);font-size:19px;font-weight:400;letter-spacing:-.005em;line-height:1.2;margin-bottom:1px}
+  .id a:hover{text-decoration:underline;text-underline-offset:3px}
+  .id .disc{font-style:italic}
+  .id{max-width:calc(var(--side) - 2 * var(--pad))}
+  .outcome{margin-top:clamp(18px,2.6vh,28px);max-width:44em;font-size:17px;line-height:1.45;display:flex;gap:14px;align-items:baseline}
+  .outcome b{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:none}
+  .meta{position:absolute;left:var(--pad);top:calc(100vh - var(--pad));top:calc(100svh - var(--pad));transform:translateY(-100%);z-index:20;font-size:15px;line-height:1.35;display:grid;gap:14px;
+    max-width:calc(var(--side) - 2 * var(--pad));will-change:transform}
+  .meta dt{color:var(--muted)}
+  .theme{position:fixed;top:24px;right:24px;z-index:20;width:44px;height:44px;border:0;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+  .theme:hover{background:var(--soft)}
+  .theme svg{width:22px;height:22px}
+  .theme .sun{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  :root[data-theme="dark"] .theme .moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme .sun{display:block}
+    :root:not([data-theme="light"]) .theme .moon{display:none}
+  }
+
+  main{margin-left:var(--side);padding-right:96px}
+
+  /* ---------- header ---------- */
+  .head{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(40px,7vh,72px)}
+  .crumb{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .crumb a{text-decoration:none}
+  .crumb a:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,min(4.6vw,8vh),76px);line-height:1.02;letter-spacing:-.035em;
+    font-variation-settings:'opsz' 72;margin-bottom:clamp(16px,2.4vh,28px)}
+  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.5vw,4vh),40px);line-height:1.16;letter-spacing:-.022em;
+    font-variation-settings:'opsz' 60;max-width:25em}
+
+  /* ---------- figures ---------- */
+  .fig{background:var(--soft);border:1px solid var(--line);border-radius:0;overflow:hidden;cursor:zoom-in;transition:background .45s ease}
+  .fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fig:hover img{transform:scale(1.012)}
+  figure{margin:0}
+  figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stack{display:grid;gap:14px}
+  .shots{margin-top:56px;display:grid;gap:14px}
+
+  /* ---------- numbered sections: no. | title | text ---------- */
+  .sec{padding-top:clamp(120px,20vh,200px)}
+  .sec-h{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+  .sec-h .no{color:var(--muted);font-size:15px;padding-top:.9em;font-variant-numeric:tabular-nums}
+  .sec-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.9vw,46px);line-height:1.05;letter-spacing:-.03em;
+    font-variation-settings:'opsz' 60}
+  .sec-h .txt p{font-size:17px;line-height:1.5}
+  .sec-h .txt p + p{margin-top:12px}
+  .sec-h .txt ul{list-style:none;margin-top:14px;font-size:16px;line-height:1.5}
+  .sec-h .txt li{position:relative;padding-left:15px}
+  .sec-h .txt li + li{margin-top:6px}
+  .sec-h .txt li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+  blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.2;letter-spacing:-.02em;
+    margin-top:56px;max-width:26em;margin-left:0}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:12px}
+
+  /* stat rows */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;color:var(--muted);font-size:15px;margin-top:10px;line-height:1.4}
+
+  /* constraints list */
+  .list{list-style:none;margin-top:56px;border-top:1px solid var(--line);margin-left:0}
+  .list li{display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .list .n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .list .d{color:var(--muted)}
+
+  /* outcome */
+  .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .big div{background:var(--soft);padding:28px 26px 30px;border-radius:0;transition:background .45s ease}
+  .big b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.04em}
+  .big h3{font-weight:500;font-size:16px;margin-top:18px}
+  .big p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* prev / next */
+  .pn{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(120px,20vh,200px);padding:22px 0 0;border-top:1px solid var(--line);font-size:15px}
+  .pn a,.pn span{text-decoration:none;display:grid;gap:2px}
+  .pn small{color:var(--muted);font-size:13px}
+  .pn .nx{text-align:right;color:var(--muted)}
+  .pn a:hover b{text-decoration:underline;text-underline-offset:3px}
+  .pn b{font-weight:400}
+
+  /* contact band */
+  .contact{margin-top:18vh;background:#000;color:#f1efeb;padding:36px var(--pad) 20px;min-height:26vh;min-height:26svh;display:flex;flex-direction:column}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;font-variation-settings:'opsz' 60}
+  .contact ul{list-style:none;margin-top:18px;font-size:15px;display:grid;gap:8px}
+  .contact a{color:#f1efeb;text-underline-offset:3px}
+  .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0;display:flex;justify-content:space-between}
+  .contact .foot a{color:#b9b6b0;text-decoration:none}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.92);display:grid;place-items:center;padding:4vh 4vw;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:0}
+
+  .rise{}
+  .rise.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .rise{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .id{position:absolute;max-width:calc(100% - 90px)}
+    .meta{position:static;transform:none;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:28px;font-size:14px}
+    .theme{top:14px;right:12px}
+    main{margin-left:0;padding:0 var(--pad)}
+    .head{min-height:0;padding-top:190px}
+    h1{font-size:clamp(36px,10vw,52px)}
+    .lede{font-size:clamp(20px,5.4vw,26px);line-height:1.2}
+    .sec{padding-top:110px}
+    .sec-h{grid-template-columns:minmax(0,1fr);gap:10px}
+    .sec-h .no{padding-top:0}
+    blockquote,.list{margin-left:0}
+    .pair,.stats,.big{grid-template-columns:minmax(0,1fr)}
+    .list li{grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+    .list .d{grid-column:2}
+    .contact{margin-top:120px;padding:32px var(--pad) 20px}
+  }
+
+  /* poster-specific */
+  .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .trio .fig img{aspect-ratio:458/704}
+  .tall .fig img{aspect-ratio:auto}
+  .fig.free img{aspect-ratio:auto}
+  .scrub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+  .scrub figure{background:var(--soft);border:1px solid var(--line);border-radius:0;padding:28px 28px 20px;display:grid;justify-items:center;gap:16px;transition:background .45s ease}
+  .scrub img{width:min(100%,210px);aspect-ratio:150/234;object-fit:contain;image-rendering:auto}
+  .scrub input{width:100%;accent-color:var(--ink)}
+  .scrub figcaption{margin:0;display:flex;justify-content:space-between;width:100%}
+  .heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:clamp(24px,3vw,44px);row-gap:0;margin-top:56px}
+  .heads div{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-rows:subgrid;grid-row:span 2;align-content:start}
+  .heads b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,32px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+  .heads span{display:block;color:var(--muted);font-size:15px;line-height:1.4;margin-top:8px;text-wrap:balance}
+  @media (max-width:900px){ .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .scrub,.heads{grid-template-columns:minmax(0,1fr)} .heads{row-gap:28px} .heads div{grid-row:auto;display:block} }
+  .credit .sep{margin:0 .6em;opacity:.6}
+  @media (max-width:600px){ .credit{display:block;margin-top:4px} .credit .sep{display:none} }
+
+  /* ---------- type + layout refresh: typewriter display, Plex Sans text, stacked sections ---------- */
+  @font-face{font-family:'Inter';src:url(../new/assets/fonts/inter.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:'Inter';src:url(../new/assets/fonts/inter-italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+  @font-face{font-family:'Cutive';src:url(../new/assets/fonts/cutive.ttf) format('truetype');font-display:swap}
+  :root{--sans:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--serif:var(--sans);
+    --type:'American Typewriter','Cutive','Courier New',monospace;--side:clamp(240px,20vw,300px)}
+  main{padding-right:clamp(24px,6vw,88px)}
+  h1{font-family:var(--type);font-weight:400;letter-spacing:0;font-variation-settings:normal}
+  .lede{font-weight:400;letter-spacing:-.012em;line-height:1.24}
+  .sec-h{grid-template-columns:minmax(0,1fr);gap:18px;max-width:46rem}
+  .sec-h h2{font-weight:500;letter-spacing:-.02em;line-height:1.1}
+  .sec-h .txt p,.sec-h .txt ul{max-width:42rem}
+  .pull{font-weight:400;letter-spacing:-.012em}
+  .princ li,.lessons li,.why li,.lang li,.spec li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .contact h2{font-family:var(--type);font-weight:400;letter-spacing:0;font-size:clamp(22px,2.2vw,32px)}
+  .contact ul{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px;font-size:17px}
+  .id a{font-weight:500}
+  .id span{font-size:15px;font-weight:450;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+  .id span + span,.id .disc{font-size:13px;font-style:normal;margin-top:2px}
+
+  /* project details sit under the summary as one row, not in the left gutter */
+  .head .meta{position:static;transform:none;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;
+    margin-top:clamp(32px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.4;max-width:62rem}
+  .head .meta dt{margin-bottom:4px}
+  @media (max-width:900px){ .head .meta{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px} }
+  .crumb .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted)}
+  .crumb .back .arr{display:inline-block;transition:transform .25s ease}
+  .crumb .back:hover{color:var(--ink)}
+  .crumb .back:hover .arr{transform:translateX(-4px)}
+
+  /* footer: no black band; same page colours, aligned with the main text column */
+  .contact{background:transparent!important;color:var(--ink)!important;padding:40px var(--pad) 28px calc(var(--side) + 0px)!important;margin-top:14vh!important;min-height:0!important;border-top:1px solid var(--line)}
+  .contact a{color:var(--ink)!important}
+  .contact .foot,.contact .foot a{color:var(--muted)!important}
+  @media (max-width:900px){ .contact{padding-left:var(--pad)!important} }
+
+  .contact{border-top:0!important;text-align:right;padding-right:clamp(24px,6vw,88px)!important}
+  .contact h2{font-style:italic}
+  .contact ul,.contact .c-links{justify-content:flex-end}
+  .contact .foot{justify-content:flex-end;gap:24px}
+  .id > a,.id > span:first-child{font-family:var(--type)!important;font-weight:400!important;letter-spacing:0}
+  .theme .contrast{display:block!important;width:22px;height:22px;transition:transform .4s ease}
+  :root[data-theme="dark"] .theme .contrast,html.ah-day .theme .contrast{transform:rotate(180deg)}
+
+  .contact h2{font-size:clamp(18px,1.5vw,22px)!important}
+  .contact ul,.contact .c-links{font-size:15px!important;margin-top:14px!important;gap:10px 22px!important}
+  .contact .foot{font-size:13px!important;padding-top:18px!important}
+
+  /* footer mirrors the header: name size, role size, location size */
+  .contact h2{font-size:19px!important;line-height:1.3!important}
+  .contact ul,.contact .c-links{font-size:15px!important;font-weight:450}
+  .contact .foot,.contact .foot a{font-size:13px!important;font-weight:450;color:color-mix(in srgb,var(--ink) 74%,transparent)!important}
+
+  /* ===== type scale: one hierarchy for the whole site =====
+     display 66 · h2 38 · h3/lede 22 · body 17 · small 15 · caption 13 (+ header/footer 19/15/13) */
+  :root{--fs-display:clamp(38px,4.6vw,66px);--fs-h2:clamp(26px,2.6vw,38px);--fs-h3:clamp(19px,1.55vw,22px);--fs-body:17px;--fs-small:15px;--fs-cap:13px;--fs-stat:clamp(40px,3.8vw,56px)}
+  .head h1,.hello{font-size:var(--fs-display)!important}
+  .head .lede,.intro .lede{font-size:var(--fs-h3)!important;font-weight:300!important;line-height:1.45!important}
+  .sec-h h2,.split>.label,.exp>.label{font-family:var(--type)!important;font-weight:400!important;font-size:var(--fs-h2)!important;letter-spacing:0!important;line-height:1.15!important}
+  main blockquote.pull{font-size:var(--fs-h2)!important;line-height:1.25!important}
+  main h3,main .heads b,main .meta-steps b,main .meta-steps b s,main .wing header b,main .xp-h,main ol.why li>b,main .brief>p:not(.req):not(.due),main .st-kicker{font-size:var(--fs-h3)!important}
+  main :is(.stat,.big>div,.funnel>div,.outcomes>div)>b,main p.end>span{font-size:var(--fs-stat)!important}
+  main .bars .col>b{font-size:var(--fs-h2)!important}
+  main :is(.card h3,.card p,.big h3,.about .say,.row-h>span,.tldr p,.bar-row>*,ul.cons li,ul.cons li>b,ol.steps li,ol.steps li>b,ul.lessons li>*,ul.princ li,ul.princ li>b,.tree .topic>b,.node>b,.txt ul li,.txt ul li>b,ul.shift li>span,ul.lang li>*,ol.why li>p,ol.why li>p em,.week-detail>*,.link-line strong,.brief p.req,.rooms p,.sec-h .txt p){font-size:var(--fs-body)!important}
+  main :is(.card h3,.big h3){font-weight:500!important}
+  main :is(.row-d p,.row-d ul,.fka,.exp>.hint,.xp-top .seg button,.xp-bar button,.xp-bar label,.xp-hint,.map .tabs button,.top .seg button,.meta dt,.meta dd){font-size:var(--fs-small)!important}
+  main :is(figcaption,figcaption *,.bars>small,.dem,.dem b,.st,.funnel>div>span,.lbl span,.lbl small,.wing header span,.fl .n,.fl b,.souvenir strong,.st-note,.sorry,.due,.day-cap,.phone-col .hint,.node span,.flowbox .arrows>div,.badge,p.end small,.swatch>div,section.sec>p:not([class]),section.sec>p.rise:not(.end):not(.pull)){font-size:var(--fs-cap)!important}
+  /* the hero comes first, the title follows */
+  .lead-in{padding-top:clamp(96px,13vh,128px)}
+  .lead-in .crumb{margin:0 0 18px}
+  .lead-hero>*{margin-top:0!important}
+  .head{min-height:0!important;justify-content:flex-start!important;padding:clamp(44px,7vh,72px) 0 clamp(40px,7vh,72px)!important}
+  @media (max-width:900px){ .lead-in{padding-top:150px} }
+  /* tighter rhythm between sections */
+  .sec{padding-top:clamp(72px,10vh,112px)!important}
+  .head{padding-bottom:0!important}
+  .sec-h + *{margin-top:clamp(28px,4vh,44px)}
+  @media (max-width:900px){ .sec{padding-top:72px!important} }
+  /* pictures are not clickable unless enlarging them helps */
+  .fig{cursor:default!important}
+  .fig:hover img{transform:none!important}
+  .trio .fig{cursor:zoom-in!important}
+  .trio .fig:hover img{transform:scale(1.012)!important}
+  .fl:hover{background:transparent!important}
+  /* no boxed cards: pictures sit on the page, text blocks get a single rule */
+  .phones figure,.scrub figure,.souvenir{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+  .cons li,.big>div,.brief{background:transparent!important;border:0!important;box-shadow:none!important;border-top:1px solid var(--line)!important;padding:18px 0 0!important}
+  .souvenir small,.souvenir strong,.souvenir .obj{margin-left:0!important;margin-right:0!important}
+  .scrub figcaption{justify-content:flex-start!important;gap:10px!important;padding-left:0!important;padding-right:0!important}
+  .scrub figcaption span+span::before{content:"·";margin-right:10px;color:var(--muted)}
+  .scrub figure{justify-items:start!important}
+  .lead-hero video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+  .fig.narrow{max-width:44rem}
+</style>
+</head>
+<body>
+
+<div class="id">
+  <a href="../" aria-label="Vivian Min, home">Vivian Min</a>
+  <span>Construction Junction</span>
+  <span class="disc">Visual Communication</span>
+</div>
+
+<button class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg class="contrast" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8a9.2 9.2 0 0 0 0 18.4zM12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="currentColor" fill-rule="evenodd"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>
+</button>
+
+<main>
+  <div class="lead-in">
+    <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
+    <div class="lead-hero">
+    <figure class="fig free rise"><video src="cj/walk.mp4" poster="cj/walk-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A student walks past the new supergraphic wall at Construction Junction: Where Good Things (And People) Come Around Again"></video></figure>
+    </div>
+  </div>
+  <header class="head">
+    <h1 class="rise">Construction Junction</h1>
+    <p class="lede rise">Construction Junction is a nonprofit reuse store in Pittsburgh, but many people don’t know it’s open to everyday shoppers or that it sells far more than building materials. Our team refreshed its identity and built a small system of posters, wayfinding and merchandise so first-time visitors, especially students and renters, can find it and walk in.</p>
+    <dl class="meta" id="meta">
+      <div><dt>Role</dt><dd>Designer: user research, wayfinding, merchandise</dd></div>
+      <div><dt>Timeline</dt><dd>Oct – Dec 2026, 5 weeks</dd></div>
+      <div><dt>Team</dt><dd>Myself, Manvi, Jackie</dd></div>
+      <div><dt>Client</dt><dd>Construction Junction, Pittsburgh</dd></div>
+    </dl>
+  </header>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Open to everyone, known by few</h2>
+      <div class="txt">
+        <p>Since 1999, Construction Junction has kept building materials, furniture, clothing, lighting and housewares out of landfills. Walking in feels like a treasure hunt. But from the street it reads as a place for contractors, and the people who would love it most, young adults moving in and out of apartments, rarely cross the threshold.</p>
+        <p>Our goal: help a newer, younger audience see what CJ offers and give them a reason to visit.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="cj/today.webp" alt="Inside Construction Junction: aisles of tools, racks of clothing, lighting and salvaged materials" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Two hours on site</h2>
+      <div class="txt">
+        <p>We spent an afternoon at CJ using the AEIOU framework, each of us taking a lens. I took users: I talked with five groups of shoppers, plus the cashier and the store manager.</p>
+        <p>The same things kept coming up. Signage was inconsistent, the value of reused goods wasn’t clear, and the store offered much more than shopping. CJ had a strong DIY identity but no cohesive brand, and the walk from the gate to the entrance gave visitors little help.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="cj/exterior.webp" alt="The current exterior: an old sign, a long parking lot and a duck sculpture between the gate and the store" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Narrowing the goal</h2>
+      <div class="txt">
+        <p>Our first goal tried to fix everything. After critique and a meeting with CJ’s general store manager and executive director, we narrowed it to one thing: lower the barrier to discovery for first-time visitors.</p>
+        <p>The constraints were real. CJ wanted to keep the identity its community already recognized, interior signage had a budget of about $4,000, AI-generated marketing was off the table, and the website was out of scope. So we cut six planned deliverables to four: identity, posters, wayfinding and merchandise.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>A refresh, not a replacement</h2>
+      <div class="txt">
+        <p>We kept what worked in the original logo: the deep green and the arrow that stands for reuse. Our first concepts each chased one idea (community, reuse or discovery), and none showed that CJ sells more than building materials.</p>
+        <p>The final mark brings them together. A house holds a mug, a shirt, a chair and a lightbulb, and its roof echoes the original arrow. The tagline says what the store does: <i>Where good things come around again.</i></p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="fig free rise"><img src="cj/oldlogo.webp" alt="The original Construction Junction logo, white script on green with a curved arrow" loading="lazy"><figcaption>Before</figcaption></figure>
+        <figure class="fig free rise"><img src="cj/logo.webp" alt="The refreshed logo: a house filled with a mug, shirt, chair and lightbulb beside the Construction Junction wordmark and tagline" loading="lazy"><figcaption>After</figcaption></figure>
+      </div>
+      <figure class="fig free rise" style="margin-top:14px"><img src="cj/iter.webp" alt="Logo explorations around community, reuse and discovery" loading="lazy"><figcaption>Early explorations: community, reuse and discovery.</figcaption></figure>
+      <figure class="fig free narrow rise" style="margin-top:14px"><img src="cj/palette.webp" alt="Color and type system: reuse green, lime green, blackboard, sticky yellow and chalk white, with Roboto Slab and Poppins" loading="lazy"><figcaption>Reuse green stays; lime green, sticky yellow, black and white join it. Roboto Slab for headings, Poppins for text.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Posters for people who move</h2>
+      <div class="txt">
+        <p>To reach students, we started from something they already do every year: move. “Moving in?” and “Moving out?” use cutout photos of real CJ finds, and they went up on a university bulletin board.</p>
+        <p>We also designed a monthly events calendar for the screens CJ plans to run in the store.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="cj/posters.webp" alt="Moving in and Moving out posters pinned to a bulletin board, and a general poster" loading="lazy"></figure>
+      <figure class="fig free rise" style="margin-top:14px"><img src="cj/calendar.webp" alt="December events calendar in light and dark versions" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>From the gate to the door</h2>
+      <div class="txt">
+        <p>Many new visitors arrive by bus or on foot, and CJ’s lot is long. We designed the path so it could be built with paint and a few panels: a new fence sign visible from the street, a directional sign on the utility pole, and the supergraphic wall with the tagline.</p>
+        <p>On the ground, color-coded lines split parking, shopping and donating. The duck sculpture gets a coat of yellow, and the two entrances are marked by color: lime for shopping, dark green for donations.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="cj/wayfinding.webp" alt="Wayfinding: fence sign, pole sign, supergraphic wall, ground lines, yellow duck and the Shop Here and Donate Here entrances" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>Something to take home</h2>
+      <div class="txt">
+        <p>For students who move often, we chose practical moving essentials, all under $10, to sit by the checkout: a reusable bag, packing tape, a measuring tape and a box cutter.</p>
+        <p>Laptop stickers and fridge magnets with CJ’s duck keep the brand in sight after the visit, at a low cost to produce.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="fig free rise"><img src="cj/merch.webp" alt="Moving essentials: reusable bags, packing tape, measuring tape and box cutters in CJ green and lime" loading="lazy"></figure>
+      <figure class="fig free rise" style="margin-top:14px"><img src="cj/stickers.webp" alt="Duck stickers on a laptop and duck magnets on a fridge" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rise">
+      <h2>What I took from it</h2>
+      <div class="txt">
+        <p>We presented the work to John from Construction Junction. Working as a team of three taught me when to take feedback and when to hold on to an idea, and that a simpler system was easier for CJ to actually build than adding more pieces.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pn" aria-label="More work">
+    <a href="chatbot.html"><small>Previous</small><b>Expedia: Partner FAQ Chatbot</b></a>
+    <a class="nx" href="attention-please.html"><small>Next</small><b>Attention, Please!</b></a>
+  </nav>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Day or night, let’s connect the dots.</h2>
+  <ul>
+    <li><a href="https://drive.google.com/file/d/1d1QWqmrspS0N0ME9H03iOOiMeHgjVcuc/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/vivianmin" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://medium.com/@minhwapyung" target="_blank" rel="noopener">Medium</a></li>
+  </ul>
+  <p class="foot"><span>Vivian Min © 2026<span class="credit"><span class="sep" aria-hidden="true">·</span><span aria-hidden="true">⛑️</span> Designed in Figma, built with Claude</span></span><a href="#top" id="top-link">↑ Top</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  const btn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('vm-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+
+  /* keep the fixed project details above the black footer */
+  const meta = document.getElementById('meta'), foot = document.getElementById('contact');
+  function lift(){
+    return;
+    const over = innerHeight - foot.getBoundingClientRect().top;
+    
+  }
+  addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); lift();
+
+  document.getElementById('top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
+
+  /* click an image to see it larger */
+  const lb = document.getElementById('lb'), big = lb.querySelector('img');
+  document.querySelectorAll('.fig img').forEach(img => img.addEventListener('click', () => {
+    big.src = img.src; big.alt = img.alt; lb.classList.add('on');
+  }));
+  const close = () => lb.classList.remove('on');
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+
+
+
+  /* project details fade out as soon as scrolling starts, so they never run into the name */
+  (function(){
+    const m = document.getElementById('meta'); if (!m) return;
+    m.style.transition = 'opacity .2s linear';
+    const fade = () => {
+      if (getComputedStyle(m).position === 'static') { m.style.opacity = ''; m.style.visibility = ''; return; }
+      const o = Math.max(0, 1 - scrollY / (innerHeight * .3));
+      m.style.opacity = o; m.style.visibility = o === 0 ? 'hidden' : '';
+    };
+    addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
+  })();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.rise').forEach((el, i) => { if (el.closest('.head')) el.style.transitionDelay = (i * .1) + 's'; io.observe(el); });
+})();
+</script>
+<script>
+/* back to Work: return to where you were on the home page if you came from it */
+document.querySelector('.crumb .back')?.addEventListener('click', e => {
+  try { const r = document.referrer && new URL(document.referrer); if (r && r.origin === location.origin && /\/(index\.html)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
+});
+</script>
+<script>
+/* side-by-side media share one height: columns are sized by each picture's aspect ratio */
+(function(){
+  const rows=[...document.querySelectorAll('main .pair, main .proto, main .final-photo')];
+  const media=c=>c.matches('img,video')?c:c.querySelector('img,video');
+  const ar=m=>m.tagName==='VIDEO'?(m.videoWidth?m.videoWidth/m.videoHeight:(+m.getAttribute('width')/+m.getAttribute('height'))||9/16):(m.naturalWidth?m.naturalWidth/m.naturalHeight:(+m.getAttribute('width')/+m.getAttribute('height'))||0);
+  function fit(row){
+    if(innerWidth<=700){row.style.gridTemplateColumns='';return;}
+    const kids=[...row.children].filter(c=>media(c)); if(kids.length<2||kids.length!==row.children.length)return;
+    const rs=kids.map(k=>ar(media(k))); if(rs.some(r=>!r||!isFinite(r)))return;
+    row.style.gridTemplateColumns=rs.map(r=>`minmax(0,${r.toFixed(4)}fr)`).join(' ');
+    row.style.alignItems='start';
+    kids.forEach(k=>{const m=media(k);m.style.width='100%';m.style.height='auto';m.style.aspectRatio='auto';m.style.objectFit='contain';
+      const f=m.closest('.fig');if(f){f.style.aspectRatio='auto';f.style.height='auto';}});
+  }
+  const all=()=>rows.forEach(fit);
+  rows.forEach(r=>r.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>fit(r));m.addEventListener('loadedmetadata',()=>fit(r));if(m.tagName==='IMG')m.loading='eager';}));
+  all(); addEventListener('resize',all); addEventListener('load',all);
+})();
+</script>
+<script>
+document.addEventListener('click',e=>{const im=e.target.closest('.fig img');if(!im)return;if(im.closest('.trio'))return;e.stopPropagation();},true);
+</script>
+</body>
+
+</html>
