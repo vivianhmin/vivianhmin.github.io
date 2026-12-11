@@ -486,7 +486,7 @@
   <svg class="contrast" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8a9.2 9.2 0 0 0 0 18.4zM12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="currentColor" fill-rule="evenodd"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>
 </button>
 
-<nav aria-label="Sections"><ol class="cs-nav" id="csnav"><li><a href="#s-0" data-h="Signed fast, lost just as fast">Context</a></li><li><a href="#s-1" data-h="Where the questions went">Research</a></li><li><a href="#s-2" data-h="Designing for two taps">Design</a></li><li><a href="#s-3" data-h="Rolling it out without engineers">Rollout</a></li><li><a href="#s-4" data-h="Outcome">Outcome</a></li></ol></nav>
+<nav aria-label="Sections"><ol class="cs-nav" id="csnav"><li><a href="#s-0" data-h="Signed fast, lost just as fast">Context</a></li><li><a href="#s-1" data-h="Where the questions went">Research</a></li><li><a href="#s-2" data-h="Designing for two taps">Design</a></li><li><a href="#s-3" data-h="Rolling it out without engineers">Launch</a></li><li><a href="#s-4" data-h="Outcome">Outcome</a></li></ol></nav>
 <main>
   <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
@@ -964,9 +964,9 @@ document.addEventListener('click',e=>{const im=e.target.closest('.fig img');if(!
   links.forEach((a,i)=>{const h=hs.find(x=>norm(x.textContent)===norm(a.dataset.h)); if(!h){a.parentElement.remove();return}
     const t=h.closest('section')||h; if(!t.id) t.id='s-'+i; a.href='#'+t.id; t.style.scrollMarginTop='48px'; targets.push([a,t]);});
   const foot=document.querySelector('.contact,footer');
-  function f(){const y=innerHeight*.4; let cur=null; targets.forEach(([a,t])=>{if(t.getBoundingClientRect().top<=y)cur=a});
+  function f(){const y=innerHeight*.4; let cur=null; targets.forEach(([a,t])=>{if(t.getBoundingClientRect().top<=y)cur=a}); if(innerHeight+scrollY>=document.documentElement.scrollHeight-(foot?foot.offsetHeight+160:4)&&targets.length){const last=targets[targets.length-1];if(last[1].getBoundingClientRect().top<innerHeight)cur=last[0];}
     targets.forEach(([a])=>a.classList.toggle('on',a===cur||(!cur&&a===targets[0]?.[0])));
-    nav.classList.toggle('hide',!!foot&&foot.getBoundingClientRect().top<innerHeight-40);}
+    }
   addEventListener('scroll',f,{passive:true}); addEventListener('resize',f); f();
 })();
 </script>
