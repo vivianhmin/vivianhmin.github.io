@@ -375,7 +375,13 @@ kbd { display: inline-grid; place-items: center; min-width: 30px; height: 29px; 
 
 /* A new chapter: bring all fifteen souvenirs into Vivian's pastel kitchen. */
 .fridge-entry-button { margin: 18px auto 4px; min-height: 57px; padding-inline: 30px; font-size: 1.22rem; }
-.collection-fridge-button { display: flex; margin: 24px auto 0; }
+.collection-fridge-button { display: flex; width: max-content; max-width: 100%; margin: 16px 0 0; min-height: 44px; font-size: 1rem; }
+.fridge-slots { position: absolute; inset: 0; pointer-events: none; }
+.fridge-slot-target { position: absolute; padding: 0; border: 2px solid transparent; border-radius: 7px; background: transparent; color: transparent; cursor: pointer; touch-action: manipulation; }
+.fridge-slot-target:hover, .fridge-slot-target:focus-visible { border-color: #ffda44; background: #ffda4426; outline: none; }
+.fridge-slot-target[hidden], .fridge-magnet[hidden] { display: none !important; }
+.fridge-magnet.is-selected { outline: 3px solid #ffda44; outline-offset: 2px; transform: translateY(-2px); }
+.fridge-game.drop-ready .fridge-slot-target { cursor: grabbing; }
 body[data-state="fridge"] #hud,
 body[data-state="fridge"] #sky-backdrop,
 body[data-state="fridge"] #controls-bar,
