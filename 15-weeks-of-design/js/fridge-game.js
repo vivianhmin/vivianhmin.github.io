@@ -10,7 +10,14 @@ export function createFridgeGame({textures, software=false, onBack, onCorrect, o
   const world = createFridgeScene({textures, software});
   const root=$('fridge-game'), rack=$('fridge-rack'), tray=$('fridge-tray');
   const feedback=$('fridge-feedback'), finish=$('fridge-finish');
-  let active=false, placed=0, busy=false, drag=null, soundOn=true;
+  let active=false, placed=new Set(), available=new Set(), selected=null, busy=false, drag=null, soundOn=true;
+  const slotLayer=$('fridge-slots'), slotButtons=[];
+  for(let i=0;i<WEEKS.length;i++){
+    const b=document.createElement('button');b.type='button';b.className='fridge-slot-target';
+    b.setAttribute('aria-label','Week '+(i+1)+' placement slot');
+    b.addEventListener('click',()=>{if(!active||busy)return;if(selected!==null)attempt(selected,i,cards.find(c=>Number(c.dataset.magnetIndex)===selected),true);else say('Choose a souvenir first.');});
+    slotLayer.append(b);slotButtons.push(b);
+  }
   let timers=new Set(), cards=[], suppressClick=false, feedbackRevision=0;
   const later=(fn,ms)=>{const id=setTimeout(()=>{timers.delete(id);fn();},ms);timers.add(id);return id;};
   const clearTimers=()=>{for(const id of timers)clearTimeout(id);timers.clear();};
@@ -36,50 +43,83 @@ export function createFridgeGame({textures, software=false, onBack, onCorrect, o
       button.addEventListener('pointerup',pointerUp);
       button.addEventListener('pointercancel',cancelDrag);
       button.addEventListener('lostpointercapture',()=>{if(drag?.button===button)cancelDrag();});
-      button.addEventListener('click',e=>{if(e.detail===0&&!suppressClick)attempt(i,button,true);});
+      button.addEventListener('click',e=>{if(e.detail===0&&!suppressClick)selectMagnet(i,true);});
     }
     refresh();
   }
-  function refresh() {
-    root.dataset.placed=String(placed);root.dataset.complete=String(placed===15);
-    $('fridge-count').textContent=placed+' / 15';
-    $('fridge-next-week').textContent=placed<15?'Week '+(placed+1):'All fifteen!';
-    $('fridge-next-course').textContent=placed<15?WEEKS[placed].course:'Your semester is home.';
-    for(const b of cards) {
-      const done=Number(b.dataset.magnetIndex)<placed;
-      b.disabled=done;b.classList.toggle('is-placed',done);
-      b.setAttribute('aria-pressed',String(done));
-      if(done)b.setAttribute('aria-label','Placed: Week '+(Number(b.dataset.magnetIndex)+1));
+  function remainingCount() {return [...available].filter(i=>!placed.has(i)).length;}
+  function idleText() {
+    if(placed.size===15)return 'All fifteen souvenirs are home.';
+    if(!available.size)return 'Collect souvenirs on the planet to get started.';
+    if(!remainingCount())return 'All collected souvenirs are home! Return to the planet for more.';
+    return 'Choose any souvenir and find its week.';
+  }
+  function positionSlots() {
+    slotButtons.forEach((b,i)=>{
+      const r=world.getSlotScreenRect(i);
+      if(!r)return;
+      Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    });
+  }
+  function slotAt(x,y) {
+    const hits=[];
+    for(let i=0;i<WEEKS.length;i++){
+      const r=world.getSlotScreenRect(i);
+      if(r&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)hits.push([i,Math.hypot(x-r.cx,y-r.cy)]);
     }
+    hits.sort((a,b)=>a[1]-b[1]);
+    return hits.length?hits[0][0]:null;
+  }
+  function refresh() {
+    root.dataset.placed=String(placed.size);root.dataset.complete=String(placed.size===15);
+    $('fridge-count').textContent=placed.size+' / 15';
+    $('fridge-next-week').textContent=placed.size===15?'All fifteen!':remainingCount()?'Pick any magnet':'Collect more';
+    $('fridge-next-course').textContent=placed.size===15?'Your semester is home.':remainingCount()+' ready to place';
+    for(const b of cards) {
+      const i=Number(b.dataset.magnetIndex),done=placed.has(i);
+      b.hidden=!available.has(i);b.disabled=done||!available.has(i);
+      b.classList.toggle('is-placed',done);b.classList.toggle('is-selected',selected===i&&!done);
+      b.setAttribute('aria-pressed',String(selected===i&&!done));
+      b.setAttribute('aria-label',done?'Placed: Week '+(i+1):WEEKS[i].object+', '+WEEKS[i].course);
+    }
+    slotButtons.forEach((b,i)=>{b.hidden=placed.has(i);b.disabled=placed.has(i);});
   }
   function say(text,mood='idle') {feedbackRevision++;feedback.textContent=text;feedback.dataset.mood=mood;root.dataset.reaction=mood;}
   function settle() {
     if(!active)return;
     busy=false;root.dataset.busy='false';
     const revision=feedbackRevision;
-    if(placed<15)later(()=>{if(active&&!busy&&feedbackRevision===revision)say('Which souvenir belongs to Week '+(placed+1)+'?');},1500);
+    if(placed.size<15)later(()=>{if(active&&!busy&&feedbackRevision===revision)say(idleText());},1500);
   }
-  function attempt(index,button,keyboard=false) {
-    if(!active||busy||placed===15||index<placed)return;
+  function selectMagnet(index,keyboard=false) {
+    if(!active||busy||!available.has(index)||placed.has(index))return;
     ensureAudio?.();
-    if(index!==placed) {
+    selected=selected===index?null:index;
+    refresh();
+    say(selected===null?idleText():'Choose the numbered spot for '+WEEKS[index].object+'.');
+    if(keyboard&&selected!==null)slotButtons.find(b=>!b.disabled)?.focus({preventScroll:true});
+  }
+  function attempt(index,target,button,keyboard=false) {
+    if(!active||busy||!available.has(index)||placed.has(index))return;
+    ensureAudio?.();
+    if(target!==index) {
+      selected=index;refresh();
       world.setReaction('sad');onWrong?.();
-      say('Not yet! Find your Week '+(placed+1)+' souvenir.','sad');
-      button.classList.remove('is-wrong');void button.offsetWidth;button.classList.add('is-wrong');
-      later(()=>button.classList.remove('is-wrong'),700);
+      say('Not quite! Try another numbered spot.','sad');
+      if(button){button.classList.remove('is-wrong');void button.offsetWidth;button.classList.add('is-wrong');
+      later(()=>button.classList.remove('is-wrong'),700);}
       return;
     }
-    busy=true;root.dataset.busy='true';
-    const indexPlaced=placed;placed++;
-    world.setProgress(placed,indexPlaced);world.setReaction(placed===15?'complete':'happy');
-    if(placed<15)onCorrect?.();
-    say(GOOD_WORDS[indexPlaced%GOOD_WORDS.length]+' Week '+(indexPlaced+1)+' is home.','happy');
+    busy=true;root.dataset.busy='true';selected=null;placed.add(index);
+    world.setProgress(placed,index);world.setReaction(placed.size===15?'complete':'happy');
+    if(placed.size<15)onCorrect?.();
+    say(GOOD_WORDS[index%GOOD_WORDS.length]+' Week '+(index+1)+' is home.','happy');
     refresh();
     later(()=>{
       if(!active)return;
       settle();
-      if(placed===15)complete();
-      else if(keyboard)cards.find(b=>!b.disabled)?.focus({preventScroll:true});
+      if(placed.size===15)complete();
+      else if(keyboard)(cards.find(b=>!b.disabled)||$('fridge-back')).focus({preventScroll:true});
     },650);
   }
   function complete() {
@@ -113,7 +153,7 @@ export function createFridgeGame({textures, software=false, onBack, onCorrect, o
       const ghost=document.createElement('img');ghost.src=WEEKS[drag.index].image;
       ghost.alt='';ghost.className='fridge-drag-ghost';ghost.draggable=false;document.body.append(ghost);drag.ghost=ghost;
     }
-    if(drag.moving){e.preventDefault();positionGhost(e.clientX,e.clientY);root.classList.toggle('drop-ready',world.containsDrop(e.clientX,e.clientY,innerWidth,innerHeight));}
+    if(drag.moving){e.preventDefault();positionGhost(e.clientX,e.clientY);root.classList.toggle('drop-ready',slotAt(e.clientX,e.clientY)!==null);}
   }
   function positionGhost(x,y) {if(drag?.ghost){drag.ghost.style.left=x+'px';drag.ghost.style.top=y+'px';}}
   function removeDrag(d) {
@@ -123,21 +163,25 @@ export function createFridgeGame({textures, software=false, onBack, onCorrect, o
   function pointerUp(e) {
     if(!drag||e.pointerId!==drag.pointerId)return;
     const d=drag;drag=null;removeDrag(d);suppressClick=true;later(()=>suppressClick=false,50);
-    if(!d.moving||world.containsDrop(e.clientX,e.clientY,innerWidth,innerHeight))attempt(d.index,d.button);
+    if(!d.moving){selectMagnet(d.index);return;}
+    const target=slotAt(e.clientX,e.clientY);
+    if(target!==null)attempt(d.index,target,d.button);
+    else {selected=d.index;refresh();say('Drop your souvenir onto a numbered spot.');}
   }
   function cancelDrag() {const d=drag;drag=null;removeDrag(d);}
   function leave() {if(!active)return;hide();onBack?.();}
-  function show() {
-    active=true;root.hidden=false;root.classList.toggle('is-complete',placed===15);
-    tray.hidden=placed===15;finish.hidden=placed!==15;
-    clearTimers();busy=false;suppressClick=false;root.dataset.busy='false';world.setProgress(placed);world.setReaction(placed===15?'complete':'idle');
-    world.resize(innerWidth,innerHeight);refresh();
-    say(placed===15?'All fifteen souvenirs are home.':placed===0?'Start with your first week.':'Let’s continue with Week '+(placed+1)+'.');
-    if(placed===15)$('fridge-finish-back').focus({preventScroll:true});
-    else cards.find(b=>!b.disabled)?.focus({preventScroll:true});
+  function show(collected=[]) {
+    available=new Set(collected);selected=null;
+    active=true;root.hidden=false;root.classList.toggle('is-complete',placed.size===15);
+    tray.hidden=placed.size===15;finish.hidden=placed.size!==15;
+    clearTimers();busy=false;suppressClick=false;root.dataset.busy='false';world.setProgress(placed);world.setReaction(placed.size===15?'complete':'idle');
+    world.resize(innerWidth,innerHeight);positionSlots();refresh();
+    say(idleText());
+    if(placed.size===15)$('fridge-finish-back').focus({preventScroll:true});
+    else (cards.find(b=>!b.disabled)||$('fridge-back')).focus({preventScroll:true});
   }
   function hide() {active=false;cancelDrag();clearTimers();root.hidden=true;$('fridge-confetti').replaceChildren();busy=false;suppressClick=false;}
-  function reset() {hide();placed=0;world.reset();root.classList.remove('is-complete');finish.hidden=true;tray.hidden=false;buildRack();}
+  function reset() {hide();placed.clear();available.clear();selected=null;world.reset();root.classList.remove('is-complete');finish.hidden=true;tray.hidden=false;buildRack();}
   function syncSound(enabled) {
     soundOn=enabled;const b=$('fridge-music');b.setAttribute('aria-pressed',String(soundOn));
     b.setAttribute('aria-label',soundOn?'Mute music and sound':'Play music and sound');b.dataset.muted=String(!soundOn);
@@ -148,6 +192,6 @@ export function createFridgeGame({textures, software=false, onBack, onCorrect, o
   window.addEventListener('blur',cancelDrag);
   buildRack();
   return {scene:world.scene,camera:world.camera,show,hide,reset,syncSound,
-    update(dt,t){if(active)world.update(dt,t);},resize(w,h){world.resize(w,h);},
-    get active(){return active;},get placed(){return placed;}};
+    update(dt,t){if(active)world.update(dt,t);},resize(w,h){world.resize(w,h);positionSlots();},
+    get active(){return active;},get placed(){return placed.size;}};
 }

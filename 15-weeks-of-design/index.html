@@ -123,12 +123,12 @@
         <p class="eyebrow">A LITTLE SOMETHING FROM EVERY STOP</p>
         <h2 id="collection-title">Your souvenir collection</h2>
         <p class="collection-subtitle">A world of things to take with you.</p>
+        <button id="collection-fridge-btn" class="button button-primary collection-fridge-button" type="button">Go to your fridge</button>
         <div id="collection-grid" class="collection-grid"></div>
-        <button id="collection-fridge-btn" class="button button-primary collection-fridge-button" type="button" hidden>Let’s put them on your fridge</button>
       </div>
     </section>
 
-    <section id="fridge-game" class="fridge-game" hidden aria-label="Put your fifteen souvenirs on your fridge in week order">
+    <section id="fridge-game" class="fridge-game" hidden aria-label="Place collected souvenirs in their matching week slots in any order">
       <header class="fridge-header">
         <button id="fridge-back" class="button button-quiet fridge-back" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>
@@ -141,11 +141,12 @@
         </div>
       </header>
       <div class="fridge-progress" aria-label="Fridge progress"><strong id="fridge-count">0 / 15</strong><span>on your fridge</span></div>
+      <div id="fridge-slots" class="fridge-slots" role="group" aria-label="Numbered refrigerator slots"></div>
       <aside id="fridge-tray" class="fridge-tray" aria-label="Choose a souvenir">
-        <div class="fridge-next"><span class="fridge-next-label">NEXT SOUVENIR</span><h3 id="fridge-next-week">Week 1</h3><p id="fridge-next-course">First Week of Class</p></div>
-        <p class="fridge-instruction">Drag to the fridge, or tap. In week order!</p>
+        <div class="fridge-next"><span class="fridge-next-label">YOUR SOUVENIRS</span><h3 id="fridge-next-week">Pick any magnet</h3><p id="fridge-next-course">0 ready to place</p></div>
+        <p class="fridge-instruction">Drag to its week, or tap a magnet and a numbered spot.</p>
         <div id="fridge-rack" class="fridge-rack" role="group" aria-label="Your shuffled souvenirs"></div>
-        <p id="fridge-feedback" class="fridge-feedback" role="status" aria-live="polite">Start with your first week.</p>
+        <p id="fridge-feedback" class="fridge-feedback" role="status" aria-live="polite">Collect souvenirs on the planet to get started.</p>
       </aside>
       <div id="fridge-confetti" class="fridge-confetti" aria-hidden="true"></div>
       <section id="fridge-finish" class="fridge-finish" hidden aria-labelledby="fridge-finish-title">

@@ -398,7 +398,7 @@ function backFromFridge() {
   setState('explore');overview=true;resetCameraView();canvas.focus({preventScroll:true});
 }
 function openFridge() {
-  if(collected.size!==15||state==='travel'||state==='celebrate')return;
+  if(state==='travel'||state==='celebrate'||state==='fridge'||state==='intro')return;
   ensureAudio();celebrations.stop();flightAudio.stop();keys.clear();clearCameraPointers();
   ui.ending.hidden=true;ui.arrival.hidden=true;ui['collection-modal'].hidden=true;
   ui['travel-status'].hidden=true;ui['camera-flash'].classList.remove('active');confetti.visible=false;
@@ -410,8 +410,8 @@ function openFridge() {
     onWrong:()=>{celebrations.stop();tone(0,260,150,.18,'triangle',.045);tone(.15,170,100,.25,'sine',.04);},
     onComplete:()=>celebrations.complete()
   });
-  canvas.setAttribute('aria-label','A sky-blue refrigerator in a pink kitchen. Place your fifteen souvenirs in week order using the magnet buttons.');
-  setState('fridge');fridgeGame.syncSound(musicOn);fridgeGame.show();
+  canvas.setAttribute('aria-label','A sky-blue refrigerator in a pink kitchen. Place collected souvenirs in their matching numbered slots in any order.');
+  setState('fridge');fridgeGame.syncSound(musicOn);fridgeGame.show(collected);
 }
 function restart() {
   fridgeGame?.reset();
@@ -436,7 +436,6 @@ function openCollection() {
     const name=document.createElement('small');name.textContent=collected.has(i)?w.object:'Still to discover';card.append(name);
     card.addEventListener('click',()=>beginTravel(i));ui['collection-grid'].append(card);
   });
-  $('collection-fridge-btn').hidden=collected.size!==15;
   ui['collection-modal'].hidden=false;ui['collection-close'].focus({preventScroll:true});
 }
 function bindControls() {
