@@ -78,7 +78,8 @@ main,.contact{margin-left:var(--side);padding-right:var(--right);max-width:calc(
 .back:hover{color:var(--ink)}
 .back span{transition:transform .2s}
 .back:hover span{transform:translateX(-3px)}
-.hero-img{display:block;width:auto;max-width:100%;height:auto;max-height:min(78vh,760px)}
+.hero-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap,14px)}
+.hero-pair img{display:block;width:100%;height:auto}
 .film{position:relative;background:var(--soft);overflow:hidden}
 .film video,.film .still{aspect-ratio:1.87;object-fit:cover;object-position:50% 75%}
 .play{position:absolute;right:15px;bottom:15px;display:grid;place-items:center;border-radius:50%;width:44px;height:44px;background:rgb(13 14 11 / .63);color:white;transition:background .22s}
@@ -401,8 +402,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="lead-in">
     <a class="back" href="https://vivianmin.me/#work" aria-label="Back to all work"><span aria-hidden="true">←</span> Work</a>
     <figure class="hero">
-      <img class="hero-img" src="cj-story/shop.webp" alt="The proposed shop entrance at Construction Junction: the brick front painted lime with SHOP HERE above the open garage door." width="1646" height="1716">
-      <figcaption>The proposed shop entrance, painted so a first-time visitor can’t miss the door.</figcaption>
+      <div class="hero-pair"><img src="cj-story/hero-shop.webp" alt="The proposed shop entrance: the brick front painted lime with SHOP HERE above the open garage door." width="1646" height="1553"><img src="cj-story/hero-donate.webp" alt="The proposed donation entrance: the building painted deep green with DONATE HERE above the numbered drop-off bays." width="1646" height="1553"></div>
+      <figcaption>Two proposed entrances, one color each, so shoppers and donors find the right door on their first visit.</figcaption>
     </figure>
     <header class="head" id="project">
       <h1>Construction Junction</h1>
