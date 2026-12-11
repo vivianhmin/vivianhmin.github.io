@@ -272,6 +272,13 @@ figure.spread>.prow:first-child,.spread .prow:first-child{margin-top:0}
 .carry{grid-template-columns:1fr 1fr}
 .carry img{height:auto}
 @media(max-width:640px){ .prow{flex-wrap:wrap} .prow img{flex:1 1 100%!important} .street{grid-template-columns:1fr} }
+/* section nav, same as the home page: bottom left, light until current */
+.cs-nav{position:fixed;left:32px;bottom:32px;z-index:20;list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;transition:opacity .3s}
+.cs-nav a{text-decoration:none;color:color-mix(in srgb,var(--ink) 55%,transparent);font-weight:300;transition:color .3s,font-weight .3s}
+.cs-nav a:hover{color:var(--ink)}
+.cs-nav a.on{color:var(--ink);font-weight:650}
+.cs-nav.hide{opacity:0;pointer-events:none}
+@media(max-width:900px),(max-height:560px){.cs-nav{display:none}}
 </style>
   <!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -382,6 +389,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button class="theme" id="theme" aria-label="Switch to dark mode">
   <svg class="contrast" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8a9.2 9.2 0 0 0 0 18.4zM12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="currentColor" fill-rule="evenodd"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>
 </button>
+<nav aria-label="Sections"><ol class="cs-nav" id="csnav"><li><a href="#s-0" data-h="Field research">Research</a></li><li><a href="#s-1" data-h="Narrowing the scope">Scope</a></li><li><a href="#s-2" data-h="Identity: showing what’s inside">Identity</a></li><li><a href="#s-3" data-h="Posters: moving in and moving out">Touchpoints</a></li><li><a href="#s-4" data-h="Outcome">Outcome</a></li></ol></nav>
 <main>
   <div class="lead-in">
     <a class="back" href="https://vivianmin.me/#work" aria-label="Back to all work"><span aria-hidden="true">←</span> Work</a>
@@ -759,6 +767,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   locate()
 })()
 
+</script>
+<script>
+(function(){
+  const nav=document.getElementById('csnav'); if(!nav) return;
+  const norm=t=>t.replace(/\s+/g,' ').trim();
+  const hs=[...document.querySelectorAll('main h2')];
+  const links=[...nav.querySelectorAll('a')], targets=[];
+  links.forEach((a,i)=>{const h=hs.find(x=>norm(x.textContent)===norm(a.dataset.h)); if(!h){a.parentElement.remove();return}
+    const t=h.closest('section')||h; if(!t.id) t.id='s-'+i; a.href='#'+t.id; t.style.scrollMarginTop='48px'; targets.push([a,t]);});
+  const foot=document.querySelector('.contact,footer');
+  function f(){const y=innerHeight*.4; let cur=null; targets.forEach(([a,t])=>{if(t.getBoundingClientRect().top<=y)cur=a});
+    targets.forEach(([a])=>a.classList.toggle('on',a===cur||(!cur&&a===targets[0]?.[0])));
+    nav.classList.toggle('hide',!!foot&&foot.getBoundingClientRect().top<innerHeight-40);}
+  addEventListener('scroll',f,{passive:true}); addEventListener('resize',f); f();
+})();
 </script>
 </body>
 </html>
