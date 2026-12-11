@@ -230,7 +230,7 @@ export function createFridgeScene({ textures = [], software = false } = {}) {
   texturePlane(fridge, 1.61, .265, logo, 0, 6.055, .79);
 
   const magnets = [], slots = [], positions = [];
-  const activeColor = new THREE.Color(C.yellow), quietColor = new THREE.Color(0x74a8c3);
+  const quietColor = new THREE.Color(0x74a8c3);
   let index = 0;
   for (const row of rows) for (const x of row.x) {
     const i = index++, size = row.size;
@@ -256,7 +256,7 @@ export function createFridgeScene({ textures = [], software = false } = {}) {
   }), 0, .014, -.01);
   mascotShadow.rotation.x = -Math.PI / 2; mascotShadow.scale.set(1.1, .6, 1); mascotShadow.castShadow = false;
 
-  let placed = 0, viewportWidth = 1, viewportHeight = 1, time = 0, snap = null;
+  let placed = new Set(), viewportWidth = 1, viewportHeight = 1, time = 0, snap = null;
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
   const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   function screenWorld(x, y, z) {
@@ -292,18 +292,20 @@ export function createFridgeScene({ textures = [], software = false } = {}) {
     scene.updateMatrixWorld(true);
   }
 
-  function setProgress(count, animateIndex = -1) {
-    placed = clamp(Math.trunc(Number(count) || 0), 0, 15);
-    scene.userData.fridgeCount = placed;
+  function setProgress(indices, animateIndex = -1) {
+    placed = new Set(indices);
+    scene.userData.fridgeCount = placed.size;
     for (let i = 0; i < 15; i++) {
-      magnets[i].visible = i < placed;
+      const done = placed.has(i);
+      magnets[i].visible = done;
       magnets[i].position.copy(positions[i]); magnets[i].scale.setScalar(1);
-      slots[i].group.visible = i >= placed;
-      slots[i].outline.material.color.copy(i === placed ? activeColor : quietColor);
-      slots[i].outline.material.opacity = i === placed ? .92 : .19;
-      slots[i].label.material.opacity = i === placed ? .90 : .28;
+      slots[i].group.visible = !done;
+      slots[i].outline.material.color.copy(quietColor);
+      slots[i].outline.material.opacity = .55;
+      slots[i].label.material.opacity = .9;
+      slots[i].outline.scale.setScalar(1);
     }
-    snap = animateIndex >= 0 && animateIndex < placed ? { index: animateIndex, at: time } : null;
+    snap = placed.has(animateIndex) ? { index: animateIndex, at: time } : null;
     if (snap) {
       magnets[snap.index].position.z += .48;
       magnets[snap.index].scale.setScalar(.70);
@@ -311,16 +313,11 @@ export function createFridgeScene({ textures = [], software = false } = {}) {
   }
 
   function setReaction(kind) { mascot.userData.setReaction?.(kind); scene.userData.reaction = kind; }
-  function reset() { snap = null; setProgress(0); setReaction('idle'); }
+  function reset() { snap = null; setProgress([]); setReaction('idle'); }
 
   function update(dt, t) {
     time = t;
     mascot.userData.update?.(t, dt);
-    if (placed < 15) {
-      const active = slots[placed], pulse = .5 + Math.sin(t * 3.7) * .5;
-      active.outline.material.opacity = .66 + pulse * .29;
-      active.outline.scale.setScalar(1.01 + pulse * .025);
-    }
     if (snap) {
       const p = clamp((t - snap.at) / .56, 0, 1), eased = 1 - Math.pow(1 - p, 3);
       const magnet = magnets[snap.index];
