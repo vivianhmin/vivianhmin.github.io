@@ -935,14 +935,16 @@ function turn(dir,target){
     dir=to>spread?1:-1; }
   turning=true; document.getElementById('rhint').style.opacity=0;
   const from=spread;
-  if(dir>0){ setPage(lf,2*from,'front'); setPage(lb,2*to-1,'back'); setPage(pgR,2*to,'R'); }
-  else { setPage(lf,2*to,'front'); setPage(lb,2*from-1,'back'); setPage(pgL,2*to-1,'L'); }
+  // the page underneath is swapped in only once the leaf has lifted, so it never shows through at the spine
+  let under=dir>0?()=>setPage(pgR,2*to,'R'):()=>setPage(pgL,2*to-1,'L');
+  if(dir>0){ setPage(lf,2*from,'front'); setPage(lb,2*to-1,'back'); }
+  else { setPage(lf,2*to,'front'); setPage(lb,2*from-1,'back'); }
   lf.className=lf.className.replace(/\bR\b|\bL\b/g,''); lb.className=lb.className.replace(/\bR\b|\bL\b/g,'');
   leaf.style.display='block'; const a0=dir>0?0:-180, a1=dir>0?-180:0, t0=performance.now(), D=760;
   rbook.classList.toggle('closedF',to===0); rbook.classList.toggle('closedB',to===LASTS);
   (function frame(now){ let k=Math.min(1,(now-t0)/D); const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; const a=a0+(a1-a0)*e;
-    leaf.style.transform=`rotateY(${a}deg)`; shade.style.opacity=(Math.sin(-a*D2R)*.18).toFixed(3); shade.style.transform=a<-90?'rotateY(180deg)':'';
-    if(k<1) requestAnimationFrame(frame); else { leaf.style.display='none'; showSpread(to); turning=false; } })(t0);
+    leaf.style.transform=`translateZ(1px) rotateY(${a}deg)`; if(under&&(dir>0?a<-35:a>-145)){ under(); under=null; } shade.style.opacity=(Math.sin(-a*D2R)*.18).toFixed(3); shade.style.transform=a<-90?'rotateY(180deg)':'';
+    if(k<1) requestAnimationFrame(frame); else { if(under){under();under=null;} leaf.style.display='none'; showSpread(to); turning=false; } })(t0);
 }
 function openReader(s){ reader.classList.add('open'); sizeBook(); showSpread(s||0); document.getElementById('rhint').style.opacity=1; document.getElementById('rClose').focus(); }
 function closeReader(){ reader.classList.remove('open'); }
@@ -1118,7 +1120,7 @@ window.addEventListener('hashchange',()=>{ if(!entry.classList.contains('gone')|
 const h=fromHash(); if(h>=0){ phi=phiStop(stops[h]); }
 Object.assign(cam,walkPose(phi)); render(); updateActive();
 skipToDay();
-window.__museum={focusArt,returnToWalk,openInfo,flip,walkTo,walkToStop,stops,days};
+window.__museum={focusArt,returnToWalk,openInfo,flip,walkTo,walkToStop,stops,days,phiStop,getPhi:()=>phi,walkAt:p=>{phi=p;Object.assign(cam,walkPose(phi));render();updateActive();}};
 })();
 </script>
 
