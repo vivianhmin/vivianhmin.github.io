@@ -276,6 +276,11 @@
 .cs-nav a:hover{color:var(--ink)}
 .cs-nav a.on{color:var(--ink);font-weight:650}
 .cs-nav.hide{opacity:0;pointer-events:none}
+.cs-nav .cs-back{margin-bottom:18px}
+.cs-nav .cs-back a{font-weight:400;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.cs-nav .cs-back a span{display:inline-block;transition:transform .2s}
+.cs-nav .cs-back a:hover span{transform:translateX(-3px)}
+@media(min-width:901px) and (min-height:561px){ .lead-in .crumb,.lead-in>.back,main>.crumb{display:none!important} .lead-in{padding-top:clamp(52px,7vh,76px)!important} }
 @media(max-width:900px),(max-height:560px){.cs-nav{display:none}}
 </style>
 </head>
@@ -291,7 +296,7 @@
   <svg class="contrast" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8a9.2 9.2 0 0 0 0 18.4zM12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="currentColor" fill-rule="evenodd"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>
 </button>
 
-<nav aria-label="Sections"><ol class="cs-nav" id="csnav"><li><a href="#s-0" data-h="From one frame to sixty seconds">Context</a></li><li><a href="#s-1" data-h="Storyboards that were too ambitious">Process</a></li><li><a href="#s-2" data-h="What the first animatic told me">Testing</a></li><li><a href="#s-3" data-h="Polishing by removing">Final</a></li><li><a href="#s-4" data-h="Change early, then commit">Reflection</a></li></ol></nav>
+<nav aria-label="Sections"><ol class="cs-nav" id="csnav"><li class="cs-back"><a href="../#work" id="csback"><span aria-hidden="true">←</span> All work</a></li><li><a href="#s-0" data-h="From one frame to sixty seconds">Context</a></li><li><a href="#s-1" data-h="Storyboards that were too ambitious">Process</a></li><li><a href="#s-2" data-h="What the first animatic told me">Testing</a></li><li><a href="#s-3" data-h="Polishing by removing">Final</a></li><li><a href="#s-4" data-h="Change early, then commit">Reflection</a></li></ol></nav>
 <main>
   <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
@@ -560,6 +565,7 @@ document.addEventListener('click',e=>{const im=e.target.closest('.fig img');if(!
 <script>
 (function(){
   const nav=document.getElementById('csnav'); if(!nav) return;
+  document.getElementById('csback')?.addEventListener('click',e=>{ try{ const r=document.referrer&&new URL(document.referrer); if(r&&r.origin===location.origin&&/\/(index\.html)?$/.test(r.pathname)&&history.length>1){e.preventDefault();history.back();} }catch(_){} });
   const norm=t=>t.replace(/\s+/g,' ').trim();
   const hs=[...document.querySelectorAll('main h2')];
   const links=[...nav.querySelectorAll('a')], targets=[];
