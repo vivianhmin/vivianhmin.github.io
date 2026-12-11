@@ -87,7 +87,7 @@
   .lede b{font-weight:600;letter-spacing:-.02em}
 
   /* 02 work: three columns that peek in under the intro */
-  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 14px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 14px}
   .card .ph{aspect-ratio:3/4;background:var(--soft);display:grid;place-items:center;color:var(--muted);
     font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:background .45s ease}
   a.card{display:block;text-decoration:none}
@@ -538,11 +538,11 @@
     <div class="grid">
       <a class="card" href="work/player-customization.html"><div class="ph img" data-video="work/player-customization/hover.mp4?v=10"><img src="work/player-customization/card-photo.webp?v=7" alt="A lecture buffering in the Panopto mobile player" width="900" height="1200" loading="lazy"></div><h3>Panopto: Player Customization</h3><p>Mobile video player redesign</p></a>
       <a class="card" href="work/chatbot.html"><div class="ph img" data-video="work/chatbot/hover.mp4?v=4"><img src="work/chatbot/card-photo.webp?v=3" alt="Phone with the Expedia partner support chatbot open" width="900" height="1200" loading="lazy"></div><h3>Expedia: Partner FAQ Chatbot</h3><p>Support chatbot for hotels</p></a>
-      <a class="card" href="work/construction-junction.html"><div class="ph img" data-video="work/cj/card-walk.mp4?v=3"><img src="work/cj/card-cover.webp?v=3" alt="Construction Junction supergraphic wall: Where Good Things (And People) Come Around Again" width="900" height="1200" loading="lazy"></div><h3>Construction Junction</h3><p>Rebrand for a Pittsburgh reuse store</p></a>
+      <a class="card" href="work/construction-junction.html"><div class="ph img" data-video="work/cj/card-walk.mp4?v=3"><img src="work/cj/card-cover.webp?v=3" alt="Construction Junction supergraphic wall: Where Good Things (And People) Come Around Again" width="900" height="1200" loading="lazy"></div><h3>Construction Junction</h3><p>Rebrand for a local reuse store</p></a>
       <a class="card" href="work/attention-please.html"><div class="ph img" data-video="assets/posters/card-walk.mp4"><img src="assets/posters/final-3.jpg?v=hd" alt="What Leaks Lingers poster" width="458" height="704" loading="lazy"></div><h3>Attention, Please!</h3><p>Three-poster advocacy series</p></a>
       <a class="card" href="work/end-child-marriage.html"><div class="ph img" data-video="work/end-child-marriage/hover.mp4?v=2"><img src="work/end-child-marriage/card-tear.webp" alt="Illustration of a girl under a wedding veil with a tear starting on her cheek" width="900" height="1200" loading="lazy"></div><h3>End Child Marriage</h3><p>Animated advocacy film</p></a>
       <a class="card" href="work/15-weeks-of-design.html"><div class="ph img" data-video="assets/15-weeks-of-design/card-hover.mp4?v=3"><img src="assets/15-weeks-of-design/card-cover.webp?v=3" alt="A pink plane flying over the 3D globe of fifteen weekly destinations" width="594" height="792" loading="lazy"></div><h3>15 Weeks of Design</h3><p>A semester as a playable game</p></a>
-      <a class="card" href="work/elevating-my-design.html"><div class="ph img" data-video="work/zine/hover.mp4?v=10"><img src="work/zine/card-cover.webp?v=10" alt="3D model of the zine: stacked frames with accordion staircase walls and an elevator cover" width="600" height="800" loading="lazy"></div><h3>Elevating My Design</h3><p>A handmade tunnel zine</p></a>
+      <a class="card" href="work/elevating-my-design.html"><div class="ph img" data-video="work/zine/hover.mp4?v=11"><img src="work/zine/card-cover.webp?v=10" alt="3D model of the zine: stacked frames with accordion staircase walls and an elevator cover" width="600" height="800" loading="lazy"></div><h3>Elevating My Design</h3><p>A handmade tunnel zine</p></a>
       <a class="card" href="work/art-of-being-bothered.html"><div class="ph img" data-video="work/bothered/hover.mp4?v=4"><img src="work/bothered/card-cover.webp?v=4" alt="The dark entrance wall of the virtual museum: The Art of Being Bothered" width="900" height="1200" loading="lazy"></div><h3>The Art of Being Bothered</h3><p>A 100-day virtual museum</p></a>
     </div>
   </section>
@@ -874,11 +874,14 @@
       lede.style.maxWidth = textW + 'px';
       const l1 = lede.querySelector('.lede-1'); l1.style.fontSize = '';
       l1.style.fontSize = (parseFloat(getComputedStyle(l1).fontSize) * textW / l1.scrollWidth * .99) + 'px';   // the intro line spans the text column
-      const left = ledeLeft + textW + 32;
-      const w = Math.min(colW - left, (ib.height - 24) * 460 / 540, 680);
+      const hr = hello.getBoundingClientRect().left - ib.left + helloWidth() + parseFloat(getComputedStyle(hello).fontSize) * .2;
+      const left = Math.max(ledeLeft + textW, hr) + 40;
+      // chin sits on the baseline of the last text line; the face's right edge lines up with the content edge
+      const CHIN = .971, lb2 = lede.getBoundingClientRect(), base = lb2.bottom - ib.top - parseFloat(getComputedStyle(lede).fontSize) * .2;
+      const w = Math.min(colW - left, (base - 8) / CHIN * 460 / 540, 680);
       if (w >= 200) {
         const h = w * 540 / 460;
-        face.style.width = w + 'px'; face.style.left = (left + (colW - left - w) / 2) + 'px'; face.style.top = Math.max(0, (ib.height - h) / 2 - 10) + 'px';
+        face.style.width = w + 'px'; face.style.left = (colW - w) + 'px'; face.style.top = (base - h * CHIN) + 'px';
       } else {
         lede.style.maxWidth = '';
         const hb = hello.getBoundingClientRect(), w2 = Math.max(140, Math.min(innerWidth * .24, (hb.top - ib.top - gap - 64) * 460 / 540));
