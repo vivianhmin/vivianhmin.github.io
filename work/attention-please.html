@@ -563,7 +563,7 @@ document.addEventListener('click',e=>{const im=e.target.closest('.fig img');if(!
   document.getElementById('csback')?.addEventListener('click',e=>{ try{ const r=document.referrer&&new URL(document.referrer); if(r&&r.origin===location.origin&&/\/(index\.html)?$/.test(r.pathname)&&history.length>1){e.preventDefault();history.back();} }catch(_){} });
   const norm=t=>t.replace(/\s+/g,' ').trim();
   const hs=[...document.querySelectorAll('main h2')];
-  const links=[...nav.querySelectorAll('a')], targets=[];
+  const links=[...nav.querySelectorAll('a[data-h]')], targets=[];
   links.forEach((a,i)=>{const h=hs.find(x=>norm(x.textContent)===norm(a.dataset.h)); if(!h){a.parentElement.remove();return}
     const t=h.closest('section')||h; if(!t.id) t.id='s-'+i; a.href='#'+t.id; t.style.scrollMarginTop='48px'; targets.push([a,t]);});
   const foot=document.querySelector('.contact,footer');
