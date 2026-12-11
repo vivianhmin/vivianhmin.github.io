@@ -244,6 +244,20 @@ html:has(.viewer[open]){overflow:hidden}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 
+/* match the other case studies: back link, hero, then title, summary and one info row */
+main,.contact{max-width:none;padding-right:clamp(24px,6vw,86px)}
+.lead-in{padding-top:clamp(52px,7vh,76px)}
+.back{margin-bottom:18px}
+.hero{margin:0}
+.head{padding:clamp(44px,7vh,72px) 0 0}
+.head h1{font-size:clamp(38px,4.6vw,66px);line-height:1.05;letter-spacing:-.02em}
+.head .lede{margin-top:18px;font-size:clamp(19px,1.55vw,22px);font-weight:300;line-height:1.45;letter-spacing:0;max-width:34rem}
+.head .meta{margin-top:clamp(28px,4vh,40px);grid-template-columns:repeat(4,minmax(0,1fr));max-width:62rem;font-size:15px;border-bottom:0;padding-bottom:0}
+.head .meta dt{font-size:15px;font-weight:400}
+main>section:first-of-type{margin-top:clamp(72px,10vh,112px)}
+main section{margin-top:clamp(72px,10vh,112px)}
+@media(max-width:900px){ .lead-in{padding-top:80px} }
+@media(max-width:640px){ .head .meta{grid-template-columns:1fr} .head{padding-top:32px} }
 </style>
   <!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -354,29 +368,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button class="theme" id="theme" aria-label="Switch to dark mode">
   <svg class="contrast" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8a9.2 9.2 0 0 0 0 18.4zM12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="currentColor" fill-rule="evenodd"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>
 </button>
-<nav class="index" aria-label="In this project">
-  <a href="#visit">Fieldwork</a>
-  <a href="#strategy">Strategy</a>
-  <a href="#identity">Identity</a>
-  <a href="#posters">Posters</a>
-  <a href="#wayfinding">Wayfinding</a>
-  <a href="#merchandise">Merchandise</a>
-  <a href="#duck">The duck</a>
-  <a href="#outcome">What we learned</a>
-</nav>
 <main>
   <div class="lead-in">
     <a class="back" href="https://vivianmin.me/#work" aria-label="Back to all work"><span aria-hidden="true">←</span> Work</a>
-    <header class="head" id="project">
-      <h1>Construction Junction</h1>
-      <div class="opening">
-        <p class="lede">How could a Pittsburgh nonprofit that sells used building materials attract more students and renters? We started with <i>moving day.</i></p>
-        <div class="role">
-          <h2>My contribution</h2>
-          <p>I observed shoppers, arranged a design review with CJ’s leadership and presented our wayfinding and merchandise concepts.</p>
-        </div>
-      </div>
-    </header>
     <figure class="hero">
       <div class="film">
         <video width="1280" height="720" controls muted loop playsinline preload="none" poster="cj-story/street-frame.webp" aria-label="A passerby walks past our proposed wall graphic, a lime arrow that reads Where Good Things (And People) Come Around Again." src="cj-story/255a373252.mp4"></video>
@@ -389,14 +383,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <figcaption>Proposed wall graphic on the approach to the store. <span>AI-assisted motion mockup.</span></figcaption>
     </figure>
-  </div>
-
+    <header class="head" id="project">
+      <h1>Construction Junction</h1>
+      <p class="lede">How could a Pittsburgh nonprofit that sells used building materials attract more students and renters? We started with <i>moving day.</i></p>
   <dl class="meta">
-    <div><dt>Project</dt><dd>Student proposal · CMU School of Design</dd></div>
+    <div><dt>Role</dt><dd>I observed shoppers, arranged a design review with CJ’s leadership and presented our wayfinding and merchandise concepts.</dd></div>
+    <div><dt>Timeline</dt><dd>Five weeks · Fall 2026, CMU School of Design</dd></div>
     <div><dt>Team</dt><dd>Myself, Manvi, Jackie</dd></div>
-    <div><dt>Timeline</dt><dd>Five weeks · Fall 2026</dd></div>
     <div><dt>Tools</dt><dd>ChatGPT, Claude, Figma, Adobe Photoshop, Illustrator</dd></div>
   </dl>
+    </header>
+  </div>
+
 
   <section id="visit" aria-labelledby="visit-heading">
     <div class="copy">
@@ -773,7 +771,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const line = window.innerHeight * .34
     let current = -1
     sections.forEach((el,i) => { if (el.getBoundingClientRect().top <= line) current = i })
-    rail.classList.toggle('visible', current >= 0 && $('.pn').getBoundingClientRect().top > line)
+    rail?.classList.toggle('visible', current >= 0 && $('.pn').getBoundingClientRect().top > line)
     links.forEach((item,i) => {
       if (i === current) item.setAttribute('aria-current','location')
       else item.removeAttribute('aria-current')
