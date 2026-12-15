@@ -478,6 +478,35 @@
 @media(min-width:901px) and (min-height:561px){ .lead-in .crumb,.lead-in>.back,main>.crumb{display:none!important} .lead-in{padding-top:clamp(52px,7vh,76px)!important} }
 @media(max-width:900px),(max-height:560px){.cs-nav{display:none}}
 .reflect .txt h3{margin:30px 0 10px;font-weight:500}.reflect .txt h3:first-child{margin-top:0}.reflect .txt ul{margin-top:8px}
+.lchart{margin-top:56px;color:var(--ink)}
+.lchart .plot,.lchart .xl{margin-right:120px}.lchart .plot{position:relative;height:300px;margin-top:44px}@media(max-width:700px){.lchart .plot,.lchart .xl{margin-right:0}}
+.lchart .grid i{font-style:normal;position:absolute;left:0;right:0;top:var(--y);border-top:1px solid var(--line)}
+.lchart .grid i span{position:absolute;left:0;top:-20px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lchart .launch{position:absolute;top:0;bottom:0;left:var(--x);border-left:1px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.lchart .launch span{position:absolute;bottom:6px;left:8px;white-space:nowrap;font-size:12px;color:var(--muted)}
+.lchart .draw{position:absolute;inset:0;clip-path:inset(-20px 100% -20px 0);transition:clip-path 1.6s cubic-bezier(.45,0,.2,1) .2s}
+.lchart.in .draw{clip-path:inset(-20px -2% -20px 0)}
+.lchart svg{width:100%;height:100%;overflow:visible;display:block}
+.lchart path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.lchart path.area{stroke:none}
+.lchart path.pre{stroke:color-mix(in srgb,var(--ink) 40%,transparent);stroke-width:2;stroke-dasharray:4 6}
+.lchart path.main{stroke:var(--ink);stroke-width:3}
+.lchart .pt{position:absolute;left:var(--x);top:var(--y);width:120px;height:120px;margin:-60px 0 0 -60px;border:0;background:none;padding:0;cursor:default;color:inherit;font:inherit;opacity:0;transform:translateY(6px);transition:opacity .5s ease var(--d),transform .5s ease var(--d)}
+.lchart.in .pt{opacity:1;transform:none}
+.lchart .pt i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ink);transition:transform .25s ease,background .25s ease}
+.lchart .pt.base i{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+.lchart .pt b{position:absolute;left:50%;bottom:calc(50% + 14px);transform:translateX(-50%);font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) 50%,transparent);transition:color .25s ease}
+.lchart .pt.on b,.lchart .pt:hover b,.lchart .pt:focus-visible b{color:var(--ink)}
+.lchart .pt.on i,.lchart .pt:hover i,.lchart .pt:focus-visible i{transform:scale(1.35);background:var(--ink)}
+.lchart .pt.on i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--ink);opacity:0;animation:ping 2.4s ease-out infinite 2s}
+@keyframes ping{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+.lchart .xl{position:relative;height:40px;margin-top:14px}
+.lchart .xl span{position:absolute;left:var(--x);transform:translateX(-50%);text-align:center;font-size:14px;color:var(--muted);white-space:nowrap}
+.lchart .xl small{display:block;font-size:12px}
+.lchart .drop{position:absolute;left:calc(100% + 18px);top:var(--a);height:calc(var(--b) - var(--a));border-left:1px solid var(--ink);opacity:0;transition:opacity .6s ease 1.8s}.lchart .drop::before,.lchart .drop::after{content:"";position:absolute;left:-5px;width:9px;border-top:1px solid var(--ink)}.lchart .drop::before{top:0}.lchart .drop::after{bottom:0}.lchart .drop span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,30px);white-space:nowrap}.lchart.in .drop{opacity:1}@media(max-width:700px){.lchart .drop,.lchart .grid i span{display:none}}
+.lchart .note{margin:14px 0 0;min-height:1.6em;color:var(--muted)}.lchart .note b{color:var(--ink);font-weight:600}
+@media(max-width:700px){.lchart .plot{height:240px}.lchart .pt b{font-size:22px!important}.lchart .xl span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.lchart .draw,.lchart .pt{transition:none}.lchart .pt.on i::after{animation:none}}
 </style>
 </head>
 <body>
@@ -615,17 +644,28 @@
         <p>Calls stayed flat in the launch week, then fell fast as owners got used to asking the bot first. Account managers got their time back for signing, and partners got consistent answers any time of day.</p>
       </div>
     </div>
-    <div class="chart rise" id="chart">
+    <div class="lchart rise" id="chart">
       <span class="kicker">Repetitive support calls per manager, per week</span>
-      <div class="bars">
-        <div class="col base" style="--h:93%"><b>~30</b><i></i></div>
-        <div class="col" style="--h:100%"><b>32</b><i></i></div>
-        <div class="col" style="--h:56%"><b>18</b><i></i></div>
-        <div class="col" style="--h:28%"><b>&lt;10</b><i></i></div>
+      <div class="plot">
+        <div class="grid"><i style="--y:14.29%"><span>30</span></i><i style="--y:42.86%"><span>20</span></i><i style="--y:71.43%"><span>10</span></i><i style="--y:100%"><span>0</span></i></div>
+        <div class="drop" style="--a:8.57%;--b:74.29%"><span>−70%</span></div>
+        <div class="launch" style="--x:36.667%"><span>Bot launched</span></div>
+        <div class="draw">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+            <path class="area" d="M36.667,8.57 L63.333,48.57 L90,74.29 L90,100 L36.667,100 Z" fill="url(#lg)"/>
+            <path class="pre" d="M10,14.29 L36.667,8.57"/>
+            <path class="main" d="M36.667,8.57 L63.333,48.57 L90,74.29"/>
+          </svg>
+        </div>
+        <button type="button" class="pt base" style="--x:10%;--y:14.29%;--d:0.25s" data-note="A typical week before the bot: about 30 repeat questions per manager." aria-label="Before: ~30"><b>~30</b><i></i></button>
+        <button type="button" class="pt" style="--x:36.667%;--y:8.57%;--d:0.60s" data-note="Launch week. Owners still picked up the phone out of habit." aria-label="Week 9: 32"><b>32</b><i></i></button>
+        <button type="button" class="pt" style="--x:63.333%;--y:48.57%;--d:0.95s" data-note="Owners started asking the bot first, and calls almost halved." aria-label="Week 10: 18"><b>18</b><i></i></button>
+        <button type="button" class="pt on" style="--x:90%;--y:74.29%;--d:1.30s" data-note="Under 10 calls a week, about 70% fewer than at launch." aria-label="Weeks 11–12: &lt;10"><b>&lt;10</b><i></i></button>
       </div>
-      <div class="lbl"><span>Before<small>baseline</small></span><span>Week 9<small>launch</small></span><span>Week 10</span><span>Weeks 11–12</span></div>
+      <div class="xl"><span style="--x:10%">Before<small>baseline</small></span><span style="--x:36.667%">Week 9<small>launch</small></span><span style="--x:63.333%">Week 10</span><span style="--x:90%">Weeks 11–12</span></div>
+      <p class="note" aria-live="polite" data-default="Repetitive calls dropped by &lt;b&gt;about 70%&lt;/b&gt; within four weeks of launch.">Repetitive calls dropped by <b>about 70%</b> within four weeks of launch.</p>
     </div>
-    <p class="takeaway rise">Repetitive calls dropped by <b>about 70%</b> within four weeks of launch.</p>
   </section>
 
   <!-- Reflection -->
@@ -913,6 +953,14 @@ const QA = [
     };
     f.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
     set('before');
+  })();
+
+  (function(){
+    const c=document.getElementById('chart'); if(!c||!c.classList.contains('lchart')) return;
+    const note=c.querySelector('.note'), pts=[...c.querySelectorAll('.pt')], last=pts[pts.length-1];
+    const pick=(p,def)=>{pts.forEach(x=>x.classList.toggle('on',x===p)); if(def) note.innerHTML=note.dataset.default; else note.textContent=p.dataset.note;};
+    pts.forEach(p=>{p.addEventListener('mouseenter',()=>pick(p)); p.addEventListener('focus',()=>pick(p)); p.addEventListener('click',()=>pick(p));});
+    c.querySelector('.plot').addEventListener('mouseleave',()=>pick(last,true));
   })();
 
   /* counters and chart animate in */
