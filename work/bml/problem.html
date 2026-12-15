@@ -7,13 +7,13 @@ button{font:inherit;cursor:pointer}
 .side .clock.late{color:#c0392b}
 .side small{display:block;color:#888888;font-size:13px;margin:2px 0 22px}
 .steps{list-style:none;display:grid;gap:10px}
-.steps button{width:100%;min-height:46px;text-align:left;border:1px solid #d4d4d4;background:#fff;border-radius:3px;padding:12px 14px;font-size:14px;color:#1b1d22;display:flex;gap:10px;align-items:baseline;transition:background .2s,border-color .2s,opacity .2s}
-.steps button b{font-weight:600;color:#888888;font-variant-numeric:tabular-nums}
-.steps button.go{background:#1b1d22;color:#fff;border-color:#1b1d22}.steps button.go b{color:#999999}
-.steps button:disabled{opacity:.4;cursor:default}
-.steps button.done{background:#fff;color:#888888;border-color:#e2e2e2;opacity:1}
-.steps button.now{background:#fff;color:#1b1d22;border-color:#1b1d22;box-shadow:inset 3px 0 0 #1b1d22}
+.steps button{width:100%;min-height:48px;text-align:left;border:1px solid #d4d4d4;background:#fff;border-radius:3px;padding:12px 14px;font-size:14px;color:#1b1d22;display:flex;gap:10px;align-items:center;transition:background .2s,border-color .2s,color .2s}
+.steps button b{font-weight:600;color:#888;font-variant-numeric:tabular-nums}
+.steps button em{margin-left:auto;font-style:normal;font-size:12px;color:#888}
 .steps button:hover{border-color:#1b1d22}
+.steps button.now{background:#1b1d22;color:#fff;border-color:#1b1d22}.steps button.now b{color:#999}.steps button.now em{color:#bbb}
+.steps button.seen{color:#888}.steps button.seen em::before{content:"✓ "}
+.steps button.next em{color:#1b1d22;font-weight:600}
 .reset{margin-top:16px;border:0;background:none;color:#666666;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .tally{margin-top:22px;border-top:1px solid #d4d4d4;padding-top:14px;font-size:13px;color:#555555;line-height:1.6}
 .tally b{font-weight:600;color:#1b1d22}
@@ -64,16 +64,16 @@ tr.local td{background:#f7f7f7}
  <div class="clock" id="clock">9:00</div>
  <small id="day">One hotel, one lost price</small>
  <ol class="steps">
-  <li><button id="s1" class="go"><b>01</b>Check the other sites</button></li>
-  <li><button id="s2"><b>02</b>Write it in the team sheet</button></li>
-  <li><button id="s3"><b>03</b>Call the hotel</button></li>
+  <li><button id="s1" class="next"><b>01</b>Check the other sites<em>Start →</em></button></li>
+  <li><button id="s2"><b>02</b>Write it in the team sheet<em></em></button></li>
+  <li><button id="s3"><b>03</b>Call the hotel<em></em></button></li>
  </ol>
  <button class="reset" id="rs" hidden>Start the day again</button>
  <div class="tally">Across the Korea team: about <b>5</b> issues raised a day, <b>3</b> solved.</div>
 </aside>
 <main class="stage">
  <section class="pane on" id="p0">
-  <h4>Global dashboard</h4><p class="sub">The only alert we got</p>
+  <h4>Global dashboard</h4><p class="sub">The only alert we got. Press the steps on the left to follow the day.</p>
   <div class="flag"><i class="dot"></i><p><b>Bukchon Hanok Stay is losing on price.</b><span>Compared with Booking.com and Agoda. No reason given.</span></p></div>
   <p class="quote">“The dashboard tells me we lost. It never tells me why.”<small>Market associate, Korea team</small></p>
  </section>
@@ -111,15 +111,17 @@ tr.local td{background:#f7f7f7}
 </main>
 <script>
 const $=i=>document.getElementById(i),panes=[0,1,2,3].map(i=>$('p'+i)),bs=[$('s1'),$('s2'),$('s3')];
-const cur=n=>bs.forEach((b,i)=>b.classList.toggle('now',i===n));
+const seen=new Set();
+const cur=n=>{seen.add(n);bs.forEach((b,i)=>{const nx=i===n+1&&!seen.has(i);b.classList.toggle('now',i===n);b.classList.toggle('seen',i!==n&&seen.has(i));b.classList.toggle('next',nx);
+ b.querySelector('em').textContent=i===n?'Now':nx?'Next →':seen.has(i)?'Done':'';});};
 const show=n=>panes.forEach((p,i)=>p.classList.toggle('on',i===n));
 function clock(t,late){$('clock').textContent=t;$('clock').classList.toggle('late',!!late);}
-function arm(n){bs.forEach((b,i)=>{b.disabled=false;b.classList.toggle('go',i===n);b.classList.toggle('done',i<n);});}
+function arm(n){}
 bs[0].onclick=()=>{cur(0);show(1);clock('9:25');$('day').textContent='25 minutes on four sites';arm(1);};
 bs[1].onclick=()=>{cur(1);show(2);clock('9:40');$('day').textContent='Logged. Now back to the regular work';const t='local OTA ₩9k lower, cant see in tool';clearInterval(window._iv);let k=0;const el=$('typed');el.textContent='';el.classList.add('typing');
  window._iv=setInterval(()=>{el.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(window._iv);el.classList.remove('typing');}},35);arm(2);};
 bs[2].onclick=()=>{cur(2);show(3);clock('3:40 PM',1);$('day').textContent='Six hours later';arm(3);
  setTimeout(()=>$('m1').classList.add('show'),200);setTimeout(()=>$('m2').classList.add('show'),1100);$('rs').hidden=false;};
-$('rs').onclick=()=>{show(0);clock('9:00');$('day').textContent='One hotel, one lost price';arm(0);$('rs').hidden=true;['m1','m2'].forEach(i=>$(i).classList.remove('show'));$('typed').textContent='';$('typed').classList.add('typing');};
+$('rs').onclick=()=>{seen.clear();bs.forEach((b,i)=>{b.className=i===0?'next':'';b.querySelector('em').textContent=i===0?'Start →':'';});show(0);clock('9:00');$('day').textContent='One hotel, one lost price';arm(0);$('rs').hidden=true;['m1','m2'].forEach(i=>$(i).classList.remove('show'));$('typed').textContent='';$('typed').classList.add('typing');};
 </script>
 </body></html>
