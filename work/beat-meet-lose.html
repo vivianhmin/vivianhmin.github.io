@@ -6,8 +6,8 @@
 <title>Expedia: Beat, Meet, Lose Dashboard · Vivian Min</title>
 <meta name="description" content="Live checks, plain issue codes and a playbook that explained why Expedia lost on price, raised success rates from 56% to 76% and became the global Beat, Meet, Lose dashboard.">
 <meta property="og:title" content="Beat, Meet, Lose Dashboard · Vivian Min">
-<meta property="og:description" content="From 690 price losses to 22 plain reasons, each with a fix.">
-<meta property="og:image" content="https://vivianmin.me/work/bml/cover.webp?v=2">
+<meta property="og:description" content="From 690 price losses to 22 plain reasons, each with a fix, inside Salesforce.">
+<meta property="og:image" content="https://vivianmin.me/work/bml/cover.webp?v=3">
 <link rel="icon" href="../new/assets/favicon.png?v=face" type="image/png">
 <link rel="apple-touch-icon" href="../new/assets/apple-touch-icon.png">
 <script>
@@ -527,6 +527,14 @@
 .codes ul{list-style:none;padding:0;display:grid;gap:6px}
 .codes li{font-size:15px}
 @media(max-width:900px){.codes{grid-template-columns:1fr;gap:28px}}
+.pains{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:44px;padding:0}
+.pains li{border-top:1px solid var(--ink);padding-top:14px}.pains b{display:block;font-weight:500;margin-bottom:6px}.pains span{color:var(--muted);font-size:15px;line-height:1.45}
+.trained{margin-top:56px}.trained .lab{margin-bottom:18px}.trained .lab b{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,52px);letter-spacing:-.02em;margin-right:10px;vertical-align:-4px}.trained .lab span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.trained ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 44px}
+.trained li{display:grid;grid-template-columns:200px 1fr;align-items:center;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 0}
+.trained i{display:flex;gap:5px}.trained i b{width:11px;height:11px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.trained.in i b{transform:scale(1)}
+@media(max-width:900px){.pains{grid-template-columns:1fr;gap:22px}.trained ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -541,17 +549,17 @@
   <svg class="contrast" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8a9.2 9.2 0 0 0 0 18.4zM12 7.6a4.4 4.4 0 0 0 0 8.8z" fill="currentColor" fill-rule="evenodd"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>
 </button>
 
-<nav aria-label="Sections"><ol class="cs-nav" id="csnav"><li class="cs-back"><a href="../#work" id="csback"><span aria-hidden="true">←</span> All work</a></li><li><a href="#s-0" data-h="Chasing prices that had already changed">Context</a></li><li><a href="#s-1" data-h="480 cases in one shared sheet">Research</a></li><li><a href="#s-2" data-h="One reason for every loss">Design</a></li><li><a href="#s-3" data-h="Outcome">Outcome</a></li><li><a href="#s-4" data-h="Reflection">Reflection</a></li></ol></nav>
+<nav aria-label="Sections"><ol class="cs-nav" id="csnav"><li class="cs-back"><a href="../#work" id="csback"><span aria-hidden="true">←</span> All work</a></li><li><a href="#s-0" data-h="Chasing prices that had already changed">Context</a></li><li><a href="#s-1" data-h="480 cases in one shared sheet">Research</a></li><li><a href="#s-2" data-h="One reason, one fix, inside Salesforce">Design</a></li><li><a href="#s-3" data-h="Outcome">Outcome</a></li><li><a href="#s-4" data-h="Reflection">Reflection</a></li></ol></nav>
 <main>
   <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
     <div class="lead-hero">
-    <figure class="hero-shot rise"><img src="bml/cover.webp?v=2" alt="Reimagined price-check list: Korean properties that lost to another site, each with a live check time and a plain reason, and the fix for ‘Deal not loaded’. Property names are illustrative." width="2400" height="1350"></figure>
+    <figure class="hero-shot rise"><img src="bml/cover.webp?v=3" alt="Reimagined Beat, Meet, Lose list in Salesforce: Korean properties that lost to another site, each with a live check time and a plain reason, and the fix for ‘Deal not loaded’. Property names are illustrative." width="2400" height="1350"></figure>
     </div>
   </div>
   <header class="head">
     <h1 class="rise">Expedia: Beat, Meet, Lose Dashboard</h1>
-    <p class="lede rise">Travelers book wherever a hotel is cheapest, so Expedia checks whether its price beats, meets or loses to other booking sites. In Korea that check was done by hand, missed cheaper local sites and often chased prices that had already changed. I led the Korea team in replacing it with live checks, shared reasons for each loss and a fix for each reason. The share of cases we solved rose from 56% to 76%, and the system went global inside Expedia’s partner CRM.</p>
+    <p class="lede rise">Expedia checks whether its price for a hotel room beats, meets or loses to other booking sites. In Korea that check was manual and often too late. I led the Korea team in turning it into live checks with a reason and a fix for every loss, built into Salesforce. Solved cases rose from 56% to 76%, and it went global.</p>
     <dl class="meta" id="meta">
       <div><dt>Role</dt><dd>Project lead</dd></div>
       <div><dt>Timeline</dt><dd>Jul 2018 – Jan 2019 · Expedia Group, Seoul</dd></div>
@@ -565,16 +573,15 @@
     <div class="sec-h rise">
       <h2>Chasing prices that had already changed</h2>
       <div class="txt">
-        <p>“Beat, Meet, Lose” is how Expedia compares its price for a hotel room with the same room on other sites. A loss means a traveler can find it cheaper elsewhere, and usually books there.</p><p>There was no dashboard. Our team looked up prices on other sites one hotel at a time and logged the gaps in spreadsheets shared with teammates covering the same region.</p>
-        <p>The tracking only covered global sites like Booking.com and Agoda. Korea has a large domestic travel market, and local sites were often cheaper, but they were the hardest to track. Prices also changed every hour and varied by cache history and location, so by the time we called a hotel, the gap had often closed. Most of the effort went into chasing prices that had already been fixed.</p>
+        <p>If a hotel is cheaper on another site, travelers book there. Our team checked those gaps by hand, in shared spreadsheets.</p>
       </div>
     </div>
-    <figure class="shot rise"><img src="bml/before-sheet.webp" alt="Recreated example of the team’s shared spreadsheet before the project: one tab per region, free-text issues, mixed spellings and notes like ‘price changed again’. Hotel names are changed." width="2400" height="1000" loading="lazy"><figcaption>Before: one tab per region, every issue written in its own words and shorthand. Recreated, with hotel names changed.</figcaption></figure>
-    <div class="ba rise">
-      <div class="ba-row"><span class="ba-k">Before</span>
-        <p class="ba-flow"><b>Check other sites by hand</b><i>→</i><b>Log the gap in a regional sheet</b><i>→</i><b>Ask the hotel to fix it</b></p>
-        <p class="ba-note">About five issues escalated a day and three resolved. Local sites were mostly invisible, and many calls were about prices that had already changed.</p></div>
-    </div>
+    <figure class="shot rise"><img src="bml/before-sheet.webp" alt="Recreated example of the team’s shared spreadsheet before the project: one tab per region, issues in free text and notes like ‘price changed again’. Hotel names are changed." width="2400" height="1000" loading="lazy"><figcaption>Before: one tab per region, every issue in its own shorthand. Recreated, hotel names changed.</figcaption></figure>
+    <ul class="pains rise">
+      <li><b>Global sites only</b><span>Korea’s cheaper local booking sites weren’t tracked.</span></li>
+      <li><b>Prices change hourly</b><span>They also differ by browser history and location.</span></li>
+      <li><b>Already fixed</b><span>By the time we called, the hotel had often changed the price.</span></li>
+    </ul>
   </section>
 
   <!-- 02 -->
@@ -582,36 +589,32 @@
     <div class="sec-h rise">
       <h2>480 cases in one shared sheet</h2>
       <div class="txt">
-        <p>I asked the Korea team to log every case in one sheet, local sites included: the hotel, the other site, whether we lost on price or on rooms, and what actually fixed it. Five weeks later we had 480 cases.</p>
-        <p>The existing labels didn’t help. There were 26 of them, written as cryptic short codes, and almost nobody used them the same way. We read every case and grouped them by what actually caused the gap.</p>
+        <p>We logged every case in one sheet for five weeks, then sorted them by what actually caused the gap.</p>
       </div>
     </div>
     <ol class="funnel-row rise">
-      <li><b>480</b><span>cases logged in five weeks</span></li>
-      <li><b>690</b><span>cases after two more weeks of labeling</span></li>
-      <li><b>26</b><span>old labels, each used differently</span></li>
-      <li><b>22</b><span>plain reasons in three groups</span></li>
+      <li><b>480</b><span>cases in five weeks</span></li>
+      <li><b>690</b><span>after two more weeks</span></li>
+      <li><b>26</b><span>old labels</span></li>
+      <li><b>22</b><span>plain reasons</span></li>
     </ol>
+    <figure class="shot rise"><img src="bml/sort.webp" alt="The 26 old short-code labels on the left, and the 22 plain reasons they became on the right, in three groups: public price, member price and available rooms. Six old labels become one reason, ‘Deal not loaded’." width="2400" height="1120" loading="lazy"><figcaption>From the Korea team’s sorting sheet: 26 old labels became 22 plain reasons.</figcaption></figure>
   </section>
 
   <!-- 03 -->
   <section class="sec">
     <div class="sec-h rise">
-      <h2>One reason for every loss</h2>
+      <h2>One reason, one fix, inside Salesforce</h2>
       <div class="txt">
-        <p>Every loss now gets one reason in plain words, like “deal not loaded” or “rooms not open,” grouped by what we lost on: the public price, a member price or available rooms. Each reason has a short playbook: what the loss looks like, how to confirm it, and the fix that worked before.</p>
-        <p>The rule that saved the most time: check the other site again, live, before contacting a hotel, so nobody calls about a price that has already changed.</p>
+        <p>Every gap now gets a live check, one reason and a ready fix, right on the hotel’s page in Salesforce, the system our account managers already worked in every day.</p>
       </div>
     </div>
-    <div class="codes rise">
-      <div><h3>Public price</h3><p>14 reasons, for example</p><ul><li>Deal not loaded or expired</li><li>Rate plan missing</li><li>Coupon on another site</li><li>Taxes shown differently</li></ul></div>
-      <div><h3>Member price</h3><p>4 reasons, for example</p><ul><li>Member-only price elsewhere</li><li>Member deal not covered</li></ul></div>
-      <div><h3>Available rooms</h3><p>4 reasons, for example</p><ul><li>Room type missing</li><li>Rooms not open for our dates</li></ul></div>
-    </div>
+    <figure class="shot rise"><img src="bml/crm.webp" alt="Reimagined hotel page in Salesforce: a Beat, Meet, Lose tab with a live price check against Booking.com, Agoda and two local sites, an open case with the reason and fix steps, and the hotel’s case history. Names and prices are illustrative." width="2400" height="1400" loading="lazy"><figcaption>Reimagined: the Beat, Meet, Lose tab on a hotel’s page in Salesforce. Names and prices are illustrative.</figcaption></figure>
     <div class="ba rise">
+      <div class="ba-row"><span class="ba-k">Before</span>
+        <p class="ba-flow"><b>Check by hand</b><i>→</i><b>Write it in a sheet</b><i>→</i><b>Call the hotel</b></p></div>
       <div class="ba-row"><span class="ba-k">After</span>
-        <p class="ba-flow"><b>A loss is flagged</b><i>→</i><b>Live check and pick a reason</b><i>→</i><b>Send the hotel the matching fix</b></p>
-        <p class="ba-note">Everyone describes a loss the same way, so cases can be counted and compared, and each fix only has to be figured out once.</p></div>
+        <p class="ba-flow"><b>Live check</b><i>→</i><b>Pick a reason</b><i>→</i><b>Send the matching fix</b></p></div>
     </div>
   </section>
 
@@ -620,23 +623,26 @@
     <div class="sec-h rise">
       <h2>From Korea to Asia Pacific to global</h2>
       <div class="txt">
-        <p>We launched the system in Korea first, then shared it with the rest of Asia Pacific. Fifteen countries sent feedback on the two most common losses, rooms missing and deals missing, and we used it to improve the reasons and fixes.</p>
-        <p>Global headquarters first called it “nice to have.” Data from across Asia Pacific changed that. We trained 64 local teams in 17 regions, and the system was built into Expedia’s partner CRM on Salesforce, so the price check, the reason and the fix sit on each hotel’s page. Our team received the Best Teamwork of the Quarter award.</p>
+        <p>Other countries had the same problem. Their feedback sharpened the reasons and fixes, and the rollout went global.</p>
       </div>
+    </div>
+    <figure class="shot rise"><img src="bml/feedback.webp" alt="Recreated feedback sheet: countries across Asia Pacific list why rooms and deals go missing and what we would change, for example reminders before a deal expires." width="2400" height="900" loading="lazy"><figcaption>Feedback from 15 countries on the two most common losses. Recreated and shortened.</figcaption></figure>
+    <div class="trained rise">
+      <p class="lab"><b>64</b> local teams trained across 17 regions <span>Each dot is one team</span></p>
+      <ul><li><span>Japan</span><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></li><li><span>Thailand</span><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></li><li><span>Indian Subcontinent</span><i><b></b><b></b><b></b><b></b><b></b><b></b></i></li><li><span>Australia</span><i><b></b><b></b><b></b><b></b><b></b></i></li><li><span>Indonesia</span><i><b></b><b></b><b></b><b></b><b></b></i></li><li><span>New Zealand</span><i><b></b><b></b><b></b><b></b><b></b></i></li><li><span>South Korea</span><i><b></b><b></b><b></b><b></b></i></li><li><span>Mainland China</span><i><b></b><b></b><b></b><b></b></i></li><li><span>Vietnam</span><i><b></b><b></b><b></b><b></b></i></li><li><span>Malaysia</span><i><b></b><b></b><b></b></i></li><li><span>Taiwan</span><i><b></b><b></b><b></b></i></li><li><span>Sydney & Melbourne</span><i><b></b><b></b><b></b></i></li><li><span>Philippines</span><i><b></b><b></b></i></li><li><span>Cambodia, Myanmar, Laos</span><i><b></b><b></b></i></li><li><span>Hong Kong</span><i><b></b></i></li><li><span>Macau</span><i><b></b></i></li><li><span>Singapore</span><i><b></b></i></li></ul>
     </div>
     <div class="tl rise" id="tl">
       <div class="tl-track">
-        <button type="button" style="--a:0;--b:2" data-note="Kickoff, team training and one shared sheet for every case, local sites included."><span>Kickoff</span></button>
-        <button type="button" style="--a:2;--b:7" data-note="The Korea team logs every loss: 480 cases in five weeks."><span>Collect</span></button>
-        <button type="button" style="--a:7;--b:12" data-note="26 old labels replaced by 22 plain reasons in three groups, each with a fix. Early results presented to regional and global leaders."><span>Code and review</span></button>
-        <button type="button" style="--a:12;--b:18" data-note="Shared with Asia Pacific. Fifteen countries send feedback on missing rooms and missing deals."><span>Regional feedback</span></button>
-        <button type="button" style="--a:18;--b:22" data-note="Reasons and fixes adjusted, and 64 local teams across 17 regions trained."><span>Train</span></button>
-        <button type="button" class="on" style="--a:22;--b:24" data-note="Taken to global headquarters and built into Expedia’s partner CRM on Salesforce."><span>Go global</span></button>
+        <button type="button" style="--a:0;--b:2" data-note="Kickoff and one shared sheet for every case."><span>Kickoff</span></button>
+        <button type="button" style="--a:2;--b:7" data-note="480 cases logged in five weeks."><span>Collect</span></button>
+        <button type="button" style="--a:7;--b:12" data-note="26 old labels become 22 plain reasons, each with a fix."><span>Sort</span></button>
+        <button type="button" style="--a:12;--b:18" data-note="Fifteen countries send feedback."><span>Feedback</span></button>
+        <button type="button" style="--a:18;--b:22" data-note="64 local teams trained."><span>Train</span></button>
+        <button type="button" class="on" style="--a:22;--b:24" data-note="Built into Salesforce and rolled out globally."><span>Go global</span></button>
       </div>
       <div class="tl-weeks"><span>Week 1</span><span>Week 12</span><span>Week 24</span></div>
-      <p class="tl-note" aria-live="polite">Taken to global headquarters and built into Expedia’s partner CRM on Salesforce.</p>
+      <p class="tl-note" aria-live="polite">Built into Salesforce and rolled out globally.</p>
     </div>
-    <figure class="shot rise"><img src="bml/crm.webp" alt="Reimagined hotel page in the partner CRM: a live price check against Booking.com, Agoda and two local sites, an open case with the reason and fix steps, and the hotel’s case history. Names and prices are illustrative." width="2400" height="1280" loading="lazy"><figcaption>Reimagined: the price check, the reason and the fix on the hotel’s page in the partner CRM. Names and prices are illustrative.</figcaption></figure>
   </section>
 
   <!-- Outcome -->
@@ -644,13 +650,13 @@
     <div class="sec-h rise">
       <h2>Outcome</h2>
       <div class="txt">
-        <p>With shared reasons, ready fixes and live checks, the Korea team handled more cases each week, from 25 to 33, and solved more of them. Watching local sites lifted bookings in the region. In September 2019 the system became Expedia’s official global tool, inside the partner CRM.</p>
+        <p>More cases handled each week, from 25 to 33, and more of them solved. In September 2019 Beat, Meet, Lose became Expedia’s official global tool.</p>
       </div>
     </div>
     <div class="big rise">
-      <div><b>56% <small>→</small> 76%</b><h3>Success rate</h3><p>Share of cases solved</p></div>
+      <div><b>56% <small>→</small> 76%</b><h3>Cases solved</h3><p>Before and after the new process</p></div>
       <div><b>+20%</b><h3>Regional bookings</h3><p>After adding local Korean sites to the checks</p></div>
-      <div><b>64</b><h3>Local teams trained</h3><p>Across 17 regions in Asia Pacific</p></div>
+      <div><b>64</b><h3>Teams trained</h3><p>Across 17 regions in Asia Pacific</p></div>
     </div>
   </section>
 
@@ -772,6 +778,7 @@
     bs.forEach(b=>{b.addEventListener('mouseenter',()=>pick(b)); b.addEventListener('focus',()=>pick(b)); b.addEventListener('click',()=>pick(b));});
   })();
 
+  document.querySelectorAll('.trained i b').forEach((d,k)=>d.style.transitionDelay=(k*0.02)+'s');
   /* counters and chart animate in */
   (function(){
     const fun = document.getElementById('funnel'), ch = document.getElementById('chart');
