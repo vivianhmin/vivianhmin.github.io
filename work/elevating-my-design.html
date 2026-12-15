@@ -540,6 +540,11 @@
 @media(min-width:901px) and (min-height:561px){ .lead-in .crumb,.lead-in>.back,main>.crumb{display:none!important} .lead-in{padding-top:clamp(52px,7vh,76px)!important} }
 @media(max-width:900px),(max-height:560px){.cs-nav{display:none}}
 .reflect .txt h3{margin:30px 0 10px;font-weight:500}.reflect .txt h3:first-child{margin-top:0}.reflect .txt ul{margin-top:8px}
+.lang .flip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;max-width:620px}
+.lang .flip figure{margin:0}.lang .flip img{display:block;width:100%;height:auto}
+.lang .flip figcaption{display:flex;gap:14px;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.lang .flip figcaption em{font-style:normal;color:var(--ink);font-weight:500;margin-right:auto}
+.lang .flip figcaption .sw{margin-right:5px}
 </style>
 </head>
 <body>
@@ -689,7 +694,8 @@
     </div>
     <figure class="rise" style="margin-top:56px"><div class="fig free"><img src="zine/moodboard.webp" alt="Moodboard: a building directory sign, Grand Budapest Hotel stills of the pink facade, bellhops, lobby and service elevator, Futura and hotel menu typography, staircase and escalator illustrations, elevator interiors, and pink and striped wall patterns" width="2000" height="1041" loading="lazy"></div><figcaption>Moodboard. Grand Budapest pinks and bellhops, hotel signage and type, elevator interiors, and staircase illustrations with a clear up and down.</figcaption></figure>
     <ul class="lang">
-      <li class="rise"><b>Two walls, one palette, flipped</b><span>Going up: <i class="sw" style="background:#8ed3d3"></i>teal wall, <i class="sw" style="background:#f6b8d4"></i>pink stairs. Going down: pink wall, teal stairs. The same building, seen from the other side.</span></li>
+      <li class="rise"><b>Two walls, one palette, flipped</b><span>The same two colors swap places, so you always know which way you're going.
+        <span class="flip"><figure><img src="zine/up-1.webp" alt="Going up: teal wall, pink stairs" loading="lazy" width="1600" height="1387"><figcaption><em>Going up</em><span><i class="sw" style="background:#8ed3d3"></i>Wall</span><span><i class="sw" style="background:#f6b8d4"></i>Stairs</span></figcaption></figure><figure><img src="zine/down-1.webp" alt="Going down: pink wall, teal stairs" loading="lazy" width="1600" height="1387"><figcaption><em>Going down</em><span><i class="sw" style="background:#f6b8d4"></i>Wall</span><span><i class="sw" style="background:#14b3a6"></i>Stairs</span></figcaption></figure></span></span></li>
       <li class="rise"><b>The traveler</b><span>A bellhop with a bun and a backpack, a smiley charm swinging from it. She walks every floor, so the reader always has someone to follow.</span></li>
       <li class="rise"><b>The window</b><span>Every floor has one window with one line of text. The sky inside changes from floor to floor, so the climb also feels like time passing.</span></li>
       <li class="rise"><b>Floor plates</b><span>Each stage is a numbered sign, like the plates beside an elevator door: teal frames on the way up, red on the way down.</span></li>
