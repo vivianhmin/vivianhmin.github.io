@@ -595,6 +595,14 @@
 .tc-leg small{color:var(--muted);margin-left:6px;font-size:12.5px}
 .tc-leg .lw{color:var(--muted);font-style:italic}
 .tc-note{font-size:13px;color:var(--muted);margin-top:12px}
+.oc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:56px}
+.oc>div{border-top:1px solid var(--ink);padding-top:16px}
+.oc-k{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.oc b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(48px,5vw,76px);letter-spacing:-.03em;line-height:1}
+.oc b.sm{font-size:clamp(34px,3.4vw,52px);line-height:1.15}.oc b i{font-style:normal;color:var(--muted)}
+.oc h3{font-weight:500;margin:14px 0 6px}
+.oc p{color:var(--muted);font-size:15px;line-height:1.5}
+@media(max-width:900px){.oc{grid-template-columns:1fr;gap:28px}}
 </style>
 </head>
 <body>
@@ -619,7 +627,7 @@
   </div>
   <header class="head">
     <h1 class="rise">Expedia: Beat, Meet, Lose Dashboard</h1>
-    <p class="lede rise">Expedia checks whether its price for a hotel room beats, meets or loses to other booking sites. In Korea that check was manual and often too late. I led the Korea team in turning it into live checks with a reason and a fix for every loss, built into Salesforce. Solved cases rose from 56% to 76%, and it went global.</p>
+    <p class="lede rise">Expedia checks whether its price for a hotel room beats, meets or loses to other booking sites. In Korea that check was manual and often too late. I led the Korea team in turning it into live checks with a reason and a fix for every loss. Each case took about 88% less time, regional bookings rose 20%, and the process went from Korea to Expedia worldwide.</p>
     <dl class="meta" id="meta">
       <div><dt>Role</dt><dd>Project lead</dd></div>
       <div><dt>Timeline</dt><dd>Jul 2018 – Jan 2019 · Expedia Group, Seoul</dd></div>
@@ -712,13 +720,13 @@
     <div class="sec-h rise">
       <h2>Outcome</h2>
       <div class="txt">
-        <p>More cases handled each week, from 25 to 33, and more of them solved. In September 2019 Beat, Meet, Lose became Expedia’s official global tool.</p>
+        <p>A process the Korea team built for itself became the way Expedia handles lost prices worldwide.</p>
       </div>
     </div>
-    <div class="big rise">
-      <div><b>56% <small>→</small> 76%</b><h3>Cases solved</h3><p>Before and after the new process</p></div>
-      <div><b>+20%</b><h3>Regional bookings</h3><p>After adding local Korean sites to the checks</p></div>
-      <div><b>64</b><h3>Teams trained</h3><p>Across 17 regions in Asia Pacific</p></div>
+    <div class="oc rise">
+      <div><span class="oc-k">Efficiency</span><b>~88%</b><h3>Less time per case</h3><p>From ~51 minutes to ~6. The team handled 25 → 33 cases a week and solved 56% → 76% of them.</p></div>
+      <div><span class="oc-k">Revenue</span><b>+20%</b><h3>Regional bookings</h3><p>Once cheaper local Korean sites were part of the check, more travelers booked with us.</p></div>
+      <div><span class="oc-k">Scale</span><b class="sm">Korea <i>→</i> Global</b><h3>Expedia’s official tool</h3><p>Asia Pacific in 24 weeks, then built into Salesforce worldwide in September 2019.</p></div>
     </div>
   </section>
 
