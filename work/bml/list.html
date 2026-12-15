@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:675px;background:#e9e7e3;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;color:#1b1d22;display:flex;align-items:center;justify-content:center}
+.win{width:1120px;height:615px;background:#fff;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;display:grid;grid-template-rows:34px 1fr}
+.chrome{background:#f2f1ee;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #e3e1dc}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#d9d6d0}
+.chrome span{margin-left:14px;font-size:11px;color:#8a8780}
+.app{display:grid;grid-template-columns:1fr 300px;min-height:0}
+.main{padding:18px 22px;display:grid;grid-template-rows:auto auto auto 1fr;gap:14px;min-width:0}
+.top{display:flex;align-items:baseline;gap:14px}
+.top h1{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.top .f{font-size:11.5px;color:#6b6860;border:1px solid #e3e1dc;padding:4px 8px;border-radius:3px}
+.top .f b{color:#1b1d22;font-weight:600}
+.top .sp{flex:1}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ecebe7;border-bottom:1px solid #ecebe7}
+.kpi div{padding:10px 0 10px 0}
+.kpi div+div{padding-left:16px;border-left:1px solid #ecebe7}
+.kpi small{display:block;font-size:10.5px;color:#8a8780;margin-bottom:3px}
+.kpi b{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.kpi em{font-style:normal;font-size:11px;color:#2f8a5b;margin-left:6px;font-weight:600}
+.bml{display:flex;gap:18px;font-size:11px;color:#6b6860;align-items:center}
+.bml .bar{flex:1;display:flex;height:8px;border-radius:2px;overflow:hidden}
+.bml .bar i{display:block}
+.k{display:inline-flex;align-items:center;gap:5px}.k:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{font-weight:500;color:#8a8780;text-align:left;padding:6px 8px;border-bottom:1px solid #e3e1dc;font-size:10.5px}
+td{padding:8px 8px;border-bottom:1px solid #f0efeb;white-space:nowrap}
+td.p b{font-weight:600;display:block}td.p small{color:#8a8780;font-size:10px}
+.gap{color:#c0392b;font-weight:600}
+.code{display:inline-block;font-size:10.5px;padding:3px 7px;border-radius:3px;background:#eef1f7;color:#26324b;font-weight:600}
+.code s{text-decoration:none;color:#5a6680;font-weight:500;margin-left:4px}
+tr.sel td{background:#f6f8fc}
+.st{font-size:10.5px;color:#6b6860}.st.ok{color:#2f8a5b;font-weight:600}.st.am{color:#a06a00;font-weight:600}
+.side{border-left:1px solid #ecebe7;background:#fbfaf8;padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:11.5px}
+.side .lbl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8a8780}
+.side h2{font-size:15px;font-weight:650;display:flex;gap:8px;align-items:center}
+.side h2 .code{font-size:11px}
+.side dl{display:grid;gap:10px}
+.side dt{font-size:10.5px;color:#8a8780;margin-bottom:2px}
+.side dd{line-height:1.45;color:#2b2d33}
+.side ol{padding-left:16px;line-height:1.5;color:#2b2d33}
+.mini{margin-top:auto}
+.mini .row{display:grid;grid-template-columns:86px 1fr 22px;align-items:center;gap:8px;font-size:10.5px;color:#6b6860;margin-top:5px}
+.mini .row i{display:block;height:6px;background:#26324b;border-radius:1px}
+.mini .row span:last-child{text-align:right;color:#1b1d22;font-weight:600}
+td.lc{color:#2f8a5b;font-size:10.5px}td.lc::before{content:"● ";font-size:8px}.side .grp{font-size:11px;color:#8a8780;margin-top:-6px}.side h2 .code{font-size:12px}
+tbody tr{cursor:pointer;transition:background .2s}tbody tr:hover td{background:#fafbfd}
+.side dd,.side h2{transition:opacity .2s}
+</style></head><body>
+<div class="win">
+ <div class="chrome"><i></i><i></i><i></i><span>Salesforce · Beat / Meet / Lose</span></div>
+ <div class="app">
+  <div class="main">
+   <div class="top"><h1>Lost signals</h1><span class="sp"></span><span class="f">Market <b>South Korea</b></span><span class="f">Week <b>34</b></span><span class="f">Compared with <b>Agoda, Booking.com, Interpark, local sites</b></span></div>
+   <div class="kpi">
+    <div><small>Cases this week</small><b>33</b><em>+32%</em></div>
+    <div><small>Resolved</small><b>25</b></div>
+    <div><small>Success rate</small><b>76%</b><em>+20 pts</em></div>
+    <div><small>Cases logged to date</small><b>690</b></div>
+   </div>
+   <div class="bml"><span class="k" style="--c:#2f8a5b">Beat</span><span class="k" style="--c:#b9b6ae">Meet</span><span class="k" style="--c:#c0392b">Lose</span><span class="bar"><i style="width:38%;background:#2f8a5b"></i><i style="width:41%;background:#d6d3cc"></i><i style="width:21%;background:#c0392b"></i></span></div>
+   <table>
+    <thead><tr><th>Property</th><th>Lost to</th><th>Gap</th><th>Live check</th><th>Why we lost</th><th>Status</th></tr></thead>
+    <tbody>
+     <tr class="sel"><td class="p"><b>Bukchon Hanok Stay</b><small>Seoul · Guesthouse</small></td><td>Interpark</td><td class="gap">−₩9,000</td><td class="lc">2 min ago</td><td><span class="code">Deal not loaded</span></td><td class="st am">With account manager</td></tr>
+     <tr><td class="p"><b>Gangneung Seaside Pension</b><small>Gangwon · Pension</small></td><td>Agoda</td><td class="gap">−6%</td><td class="lc">8 min ago</td><td><span class="code">Rate plan missing</span></td><td class="st ok">Fixed</td></tr>
+     <tr><td class="p"><b>Haeundae Business Hotel</b><small>Busan · Hotel</small></td><td>Booking.com</td><td class="gap">Sold out</td><td class="lc">11 min ago</td><td><span class="code">Rooms not open</span></td><td class="st ok">Fixed</td></tr>
+     <tr><td class="p"><b>Jeju Olle Guesthouse</b><small>Jeju · Guesthouse</small></td><td>Local site</td><td class="gap">−₩4,500</td><td class="lc">15 min ago</td><td><span class="code">Coupon elsewhere</span></td><td class="st">New</td></tr>
+     <tr><td class="p"><b>Jeonju Hanok Village Inn</b><small>Jeonbuk · Inn</small></td><td>Agoda</td><td class="gap">−4%</td><td class="lc">22 min ago</td><td><span class="code">Room type missing</span></td><td class="st">New</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <aside class="side">
+   <span class="lbl">Playbook</span>
+   <h2>Deal not loaded</h2><p class="grp">Group: price open to everyone</p>
+   <dl>
+    <div><dt>What it looks like</dt><dd>The hotel runs a discount on another site that isn’t loaded for us, or it expired.</dd></div>
+    <div><dt>How to check</dt><dd>Re-check the other site live for the same dates, then compare the deals the hotel has loaded with us.</dd></div>
+    <div><dt>Fix</dt><dd><ol><li>Send the hotel the deal template</li><li>Hotel loads or extends the deal</li><li>Close the case once the live check matches</li></ol></dd></div>
+   </dl>
+   <div class="mini"><span class="lbl">Open cases by group</span>
+    <div class="row"><span>Price open to all</span><i style="width:100%"></i><span></span></div>
+    <div class="row"><span>Member prices</span><i style="width:42%"></i><span></span></div>
+    <div class="row"><span>Rooms not open</span><i style="width:61%"></i><span></span></div>
+   </div>
+  </aside>
+ </div>
+</div>
+<script>
+const PB=[
+ ["Deal not loaded","Group: price open to everyone","The hotel runs a discount on another site that isn’t loaded for us, or it expired.","Re-check the other site live for the same dates, then compare the deals the hotel has loaded with us.",["Send the hotel the deal template","Hotel loads or extends the deal","Close the case once the live check matches"]],
+ ["Rate plan missing","Group: price open to everyone","A plan sold elsewhere, like breakfast included or non-refundable, isn’t set up with us.","Match the other site’s room and plan names against the hotel’s plans with us.",["List the missing plan for the hotel","Hotel adds it on our side","Close the case once the live check matches"]],
+ ["Rooms not open","Group: available rooms","We show the room as sold out while another site still sells it.","Check which dates are closed on our side.",["Flag the dates to the hotel","Hotel opens the same rooms for us","Re-check availability the same day"]],
+ ["Coupon elsewhere","Group: price open to everyone","A local site shows a coupon price that we don’t match.","Confirm the coupon is open to everyone, not one app or card.",["Offer the hotel a matching deal","Hotel loads it for the same dates","Close the case once the live check matches"]],
+ ["Room type missing","Group: available rooms","A room type sold elsewhere isn’t listed with us at all.","Compare the room list on the other site with ours.",["Send the hotel the room setup guide","Hotel adds the room","Close the case once the live check matches"]]];
+const rows=[...document.querySelectorAll('tbody tr')];
+function setRow(i){rows.forEach((r,k)=>r.classList.toggle('sel',k===i));
+ const [t,g,a,b,f]=PB[i]; document.querySelector('.side h2').textContent=t; document.querySelector('.side .grp').textContent=g;
+ const dd=document.querySelectorAll('.side dd'); dd[0].textContent=a; dd[1].textContent=b; dd[2].innerHTML='<ol>'+f.map(x=>`<li>${x}</li>`).join('')+'</ol>';}
+rows.forEach((r,i)=>{r.addEventListener('click',()=>setRow(i));r.addEventListener('mouseenter',()=>setRow(i));});
+</script></body></html>

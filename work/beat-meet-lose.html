@@ -535,6 +535,10 @@
 .trained i{display:flex;gap:5px}.trained i b{width:11px;height:11px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .trained.in i b{transform:scale(1)}
 @media(max-width:900px){.pains{grid-template-columns:1fr;gap:22px}.trained ul{grid-template-columns:1fr}}
+.live-mock{position:relative;width:100%;aspect-ratio:var(--w)/var(--h);overflow:hidden;background:#e9e7e3}
+.live-mock iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;width:calc(var(--w)*1px);height:calc(var(--h)*1px)}
+.live-mock .mock-fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .3s}
+.live-mock.ready .mock-fb{opacity:0}
 </style>
 </head>
 <body>
@@ -554,7 +558,7 @@
   <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
     <div class="lead-hero">
-    <figure class="hero-shot rise"><img src="bml/cover.webp?v=3" alt="Reimagined Beat, Meet, Lose list in Salesforce: Korean properties that lost to another site, each with a live check time and a plain reason, and the fix for ‘Deal not loaded’. Property names are illustrative." width="2400" height="1350"></figure>
+    <figure class="hero-shot rise"><div class="live-mock" style="--w:1200;--h:675"><iframe src="bml/list.html" title="Reimagined Beat, Meet, Lose list in Salesforce: Korean properties that lost to another site, each with a live check time and a plain reason, and the fix for ‘Deal not loaded’. Property names are illustrative." width="1200" height="675" loading="lazy" scrolling="no"></iframe><img class="mock-fb" src="bml/cover.webp?v=3" alt="" aria-hidden="true"></div></figure>
     </div>
   </div>
   <header class="head">
@@ -598,7 +602,7 @@
       <li><b>26</b><span>old labels</span></li>
       <li><b>22</b><span>plain reasons</span></li>
     </ol>
-    <figure class="shot rise"><img src="bml/sort.webp" alt="The 26 old short-code labels on the left, and the 22 plain reasons they became on the right, in three groups: public price, member price and available rooms. Six old labels become one reason, ‘Deal not loaded’." width="2400" height="1120" loading="lazy"><figcaption>From the Korea team’s sorting sheet: 26 old labels became 22 plain reasons.</figcaption></figure>
+    <figure class="shot rise"><div class="live-mock" style="--w:1200;--h:560"><iframe src="bml/sorting.html" title="Interactive: 26 old labels and the 22 plain reasons that replaced them" width="1200" height="560" loading="lazy" scrolling="no"></iframe><img class="mock-fb" src="bml/sort.webp" alt="" aria-hidden="true"></div><figcaption>Hover a reason to see which old labels it replaced. From the Korea team’s sorting sheet.</figcaption></figure>
   </section>
 
   <!-- 03 -->
@@ -609,7 +613,7 @@
         <p>Every gap now gets a live check, one reason and a ready fix, right on the hotel’s page in Salesforce, the system our account managers already worked in every day.</p>
       </div>
     </div>
-    <figure class="shot rise"><img src="bml/crm.webp" alt="Reimagined hotel page in Salesforce: a Beat, Meet, Lose tab with a live price check against Booking.com, Agoda and two local sites, an open case with the reason and fix steps, and the hotel’s case history. Names and prices are illustrative." width="2400" height="1400" loading="lazy"><figcaption>Reimagined: the Beat, Meet, Lose tab on a hotel’s page in Salesforce. Names and prices are illustrative.</figcaption></figure>
+    <figure class="shot rise"><div class="live-mock" style="--w:1200;--h:700"><iframe src="bml/salesforce.html" title="Interactive: a hotel’s page in Salesforce with the Beat, Meet, Lose tab" width="1200" height="700" loading="lazy" scrolling="no"></iframe><img class="mock-fb" src="bml/crm.webp" alt="" aria-hidden="true"></div><figcaption>Try it: send the template, re-check, close the case. Reimagined; names and prices are illustrative.</figcaption></figure>
     <div class="ba rise">
       <div class="ba-row"><span class="ba-k">Before</span>
         <p class="ba-flow"><b>Check by hand</b><i>→</i><b>Write it in a sheet</b><i>→</i><b>Call the hotel</b></p></div>
@@ -779,6 +783,12 @@
   })();
 
   document.querySelectorAll('.trained i b').forEach((d,k)=>d.style.transitionDelay=(k*0.02)+'s');
+  (function(){
+    const ms=[...document.querySelectorAll('.live-mock')];
+    const fit=()=>ms.forEach(m=>{const f=m.querySelector('iframe');f.style.transform=`scale(${m.clientWidth/(+f.width)})`;});
+    ms.forEach(m=>m.querySelector('iframe').addEventListener('load',()=>m.classList.add('ready')));
+    fit(); addEventListener('resize',fit); if(window.ResizeObserver) ms.forEach(m=>new ResizeObserver(fit).observe(m));
+  })();
   /* counters and chart animate in */
   (function(){
     const fun = document.getElementById('funnel'), ch = document.getElementById('chart');

@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:700px;background:#e9e7e3;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;color:#181818;display:flex;align-items:center;justify-content:center}
+.win{width:1120px;height:640px;background:#f3f3f3;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;display:flex;flex-direction:column}
+.nav{height:44px;background:#fff;border-bottom:1px solid #dcdcdc;display:flex;align-items:center;gap:22px;padding:0 18px;font-size:12px;color:#444}
+.nav b{font-weight:650;color:#181818;margin-right:10px}
+.nav span.on{color:#0b5cab;border-bottom:2px solid #0b5cab;padding:13px 0}
+.nav .srch{margin-left:auto;width:260px;height:28px;border:1px solid #d0d0d0;border-radius:4px;font-size:11px;color:#999;display:flex;align-items:center;padding-left:10px}
+.hd{margin:12px 12px 0;background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.ic{width:34px;height:34px;border-radius:4px;background:#7f8de1;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.hd small{font-size:11px;color:#666}.hd h1{font-size:17px;font-weight:650}
+.hd .fs{display:flex;gap:28px;margin-left:36px;font-size:11px;color:#666}.hd .fs b{display:block;color:#181818;font-size:12.5px;font-weight:500;margin-top:2px}
+.hd .btn{margin-left:auto;display:flex;gap:6px}.hd .btn span{border:1px solid #c9c9c9;border-radius:4px;padding:6px 12px;font-size:11.5px;color:#0b5cab;background:#fff}
+.body{flex:1;display:grid;grid-template-columns:1.55fr 1fr;gap:12px;padding:12px;min-height:0}
+.card{background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:14px 16px;min-height:0}
+.ct{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:650;margin-bottom:12px}
+.ct small{font-weight:400;color:#666;font-size:11px;margin-left:auto}
+.ct .live{color:#2e844a;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-weight:500;color:#666;font-size:11px;padding:6px 6px;border-bottom:1px solid #e5e5e5;background:#fafafa}
+td{padding:9px 6px;border-bottom:1px solid #eee}
+.pill{display:inline-block;font-size:11px;font-weight:650;padding:2px 8px;border-radius:10px}
+.beat{background:#e3f3e8;color:#2e844a}.meet{background:#eeeeee;color:#555}.lose{background:#fde7e5;color:#ba0517}
+.gap{color:#ba0517;font-weight:600}
+.case{margin-top:14px;border:1px solid #f0c8c4;background:#fff8f7;border-radius:4px;padding:12px 14px}
+.case .t{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650}
+.case .t span{margin-left:auto;font-size:11px;color:#8c4b02;font-weight:600}
+.case p{font-size:11.5px;color:#444;margin:6px 0 8px;line-height:1.45}
+.case ol{font-size:11.5px;padding-left:18px;line-height:1.6;color:#181818}
+.case .acts{display:flex;gap:6px;margin-top:10px}.case .acts span{font-size:11px;padding:5px 10px;border-radius:4px;border:1px solid #c9c9c9;background:#fff;color:#0b5cab}.case .acts span.p{background:#0b5cab;color:#fff;border-color:#0b5cab}
+.tlx{list-style:none}
+.tlx li{position:relative;padding:0 0 14px 20px;font-size:11.5px;line-height:1.4}
+.tlx li::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background:#2e844a}
+.tlx li::after{content:"";position:absolute;left:7.5px;top:14px;bottom:2px;border-left:1px solid #ddd}
+.tlx li.o::before{background:#ba0517}
+.tlx b{font-weight:600;display:block}.tlx small{color:#777}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat div{border:1px solid #eee;border-radius:4px;padding:10px}
+.stat small{font-size:10.5px;color:#666}.stat b{display:block;font-size:20px;font-weight:650;margin-top:2px}
+.tabs{display:flex;gap:20px;font-size:12px;color:#555;border-bottom:1px solid #e5e5e5;margin:-4px 0 14px}.tabs span{padding:0 0 9px}.tabs .on{color:#0b5cab;font-weight:600;border-bottom:2px solid #0b5cab}
+.case .acts button{font:inherit;font-size:11px;padding:5px 10px;border-radius:4px;border:1px solid #c9c9c9;background:#fff;color:#0b5cab;cursor:pointer}
+.case .acts button.p{background:#0b5cab;color:#fff;border-color:#0b5cab}
+.case .acts button:disabled{opacity:.4;cursor:default}
+.case .acts button.rs{margin-left:auto;color:#666}
+.hint{font-size:11px;color:#8c4b02;margin-top:8px!important}
+.case{transition:background .4s,border-color .4s}.case.done{background:#f1f8f3;border-color:#bfe0c9}
+tr.flash td{animation:fl 1.2s ease}@keyframes fl{0%{background:#fff4c2}100%{background:transparent}}
+.spin{display:inline-block;width:9px;height:9px;border:2px solid #2e844a;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}
+.tlx li{transition:opacity .3s}
+</style></head><body><div class="win">
+<div class="nav"><b>Salesforce</b><span>Home</span><span class="on">Accounts</span><span>Cases</span><span>Reports</span><span class="srch">Search accounts…</span></div>
+<div class="hd"><div class="ic">P</div><div><small>Account · Hotel partner</small><h1>Bukchon Hanok Stay</h1></div>
+ <div class="fs"><div>Market<b>Seoul · Northern</b></div><div>Type<b>Guesthouse</b></div><div>Account manager<b>Soo Kim</b></div></div>
+ <div class="btn"><span>Log a call</span><span>Email hotel</span></div></div>
+<div class="body">
+ <div class="card">
+  <div class="tabs"><span>Details</span><span>Activity</span><span class="on">Beat / Meet / Lose</span></div><div class="ct">Price check against other sites <small><span class="live" id="live">● Checked live 2 min ago</span> · Seoul, Mar 14–15</small></div>
+  <table><thead><tr><th>Site</th><th>Their price</th><th>Our price</th><th>Result</th></tr></thead><tbody>
+   <tr><td>Booking.com</td><td>₩128,000</td><td>₩128,000</td><td><span class="pill meet">Meet</span></td></tr>
+   <tr><td>Agoda</td><td>₩131,000</td><td>₩128,000</td><td><span class="pill beat">Beat</span></td></tr>
+   <tr id="ip"><td>Interpark <small style="color:#888">· local site</small></td><td>₩119,000</td><td class="our">₩128,000</td><td class="res"><span class="pill lose">Lose</span> <span class="gap">₩9,000</span></td></tr>
+   <tr><td>Yanolja <small style="color:#888">· local site</small></td><td>₩128,000</td><td>₩128,000</td><td><span class="pill meet">Meet</span></td></tr>
+  </tbody></table>
+  <div class="case" id="case"><div class="t">Open case · Deal not loaded <span id="cstate">Open 1 day</span></div>
+   <p>The hotel runs a 7% early-booking deal on Interpark that isn’t loaded for us.</p>
+   <ol><li>Send the hotel the deal template</li><li>Hotel loads the same discount for us</li><li>Live check again before closing</li></ol>
+   <div class="acts"><button class="p" id="b1">1. Send template</button><button id="b2" disabled>2. Re-check now</button><button id="b3" disabled>3. Close case</button><button id="b0" class="rs" hidden>Reset</button></div><p class="hint" id="hint">Try it: walk through the fix.</p></div>
+ </div>
+ <div class="card">
+  <div class="stat"><div><small>Cases this year</small><b>6</b></div><div><small>Solved</small><b id="solved">5</b></div></div>
+  <div class="ct">Case history</div>
+  <ul class="tlx" id="hist">
+   <li class="o" id="h0"><b>Deal not loaded</b><small>Interpark · opened today</small></li>
+   <li><b>Rooms not open for our dates</b><small>Booking.com · solved in 1 day</small></li>
+   <li><b>Rate plan missing</b><small>Agoda · solved in 2 days</small></li>
+   <li><b>Coupon on local site</b><small>Interpark · solved in 3 days</small></li>
+  </ul>
+ </div>
+</div></div><script>
+const $=id=>document.getElementById(id);
+const ip=$('ip'),live=$('live'),hint=$('hint'),b1=$('b1'),b2=$('b2'),b3=$('b3'),b0=$('b0');
+const ORIG={res:ip.querySelector('.res').innerHTML,our:ip.querySelector('.our').textContent};
+function step(n){[b1,b2,b3].forEach((b,i)=>{b.disabled=i!==n;b.classList.toggle('p',i===n)});}
+b1.onclick=()=>{hint.textContent='Template sent. The hotel loaded the 7% deal for us.';ip.querySelector('.our').textContent='₩119,000';step(1);};
+b2.onclick=()=>{live.innerHTML='<span class="spin"></span> Checking live…';b2.disabled=true;
+ setTimeout(()=>{live.textContent='● Checked live just now';ip.querySelector('.res').innerHTML='<span class="pill meet">Meet</span>';ip.classList.remove('flash');void ip.offsetWidth;ip.classList.add('flash');hint.textContent='Prices match now. Safe to close.';step(2);},1100);};
+b3.onclick=()=>{$('case').classList.add('done');$('case').querySelector('.t').firstChild.textContent='Solved · Deal not loaded ';$('cstate').textContent='Solved in 1 day';$('cstate').style.color='#2e844a';hint.textContent='Case closed and added to the history.';
+ $('h0').classList.remove('o');$('h0').querySelector('small').textContent='Interpark · solved in 1 day';$('solved').textContent='6';[b1,b2,b3].forEach(b=>b.disabled=true);b0.hidden=false;};
+b0.onclick=()=>{$('case').classList.remove('done');$('case').querySelector('.t').firstChild.textContent='Open case · Deal not loaded ';$('cstate').textContent='Open 1 day';$('cstate').style.color='';hint.textContent='Try it: walk through the fix.';
+ ip.querySelector('.res').innerHTML=ORIG.res;ip.querySelector('.our').textContent=ORIG.our;live.textContent='● Checked live 2 min ago';
+ $('h0').classList.add('o');$('h0').querySelector('small').textContent='Interpark · opened today';$('solved').textContent='5';b0.hidden=true;step(0);};
+</script></body></html>

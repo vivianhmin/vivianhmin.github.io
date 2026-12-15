@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:560px;background:#f4f3f0;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;color:#1b1d22;display:grid;grid-template-columns:1fr 90px 1.15fr;align-items:center;padding:40px 48px;gap:10px}
+h3{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6b6860;margin-bottom:6px}
+p.s{font-size:13px;color:#8a8780;margin-bottom:16px}
+.cloud{display:flex;flex-wrap:wrap;gap:8px}
+.cloud span{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;padding:6px 9px;background:#e6e4df;color:#55524b;border-radius:3px}
+.cloud span.h,.g span.h{background:#26324b;color:#fff}
+.arr{text-align:center;font-size:40px;color:#8a8780}
+.gs{display:grid;grid-template-columns:1.25fr 1fr;gap:18px 22px}
+.g{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.g:first-child{grid-row:span 2}
+.g h4{width:100%;font-size:14px;font-weight:600;margin-bottom:4px}
+.g span{font-size:12.5px;padding:5px 9px;border:1px solid #d6d3cc;border-radius:3px;background:#fff}
+.g span.h{border-color:#26324b}
+.note{grid-column:1/-1;font-size:13px;color:#55524b;margin-top:8px}.note b{display:inline-block;width:12px;height:12px;background:#26324b;vertical-align:-1px;margin-right:6px;border-radius:2px}
+.g span{cursor:pointer;transition:background .2s,color .2s,border-color .2s}.cloud span{transition:background .2s,color .2s,opacity .2s}
+.g span.h{background:#26324b;color:#fff;border-color:#26324b}.cloud span.h{background:#26324b;color:#fff}.cloud.dim span:not(.h){opacity:.45}
+</style></head><body>
+<div><h3>Before · 26 labels</h3><p class="s">Short codes nobody read the same way</p><div class="cloud"><span>1-UN-CN</span><span>IN-KR Only</span><span>IN-Last Inventory Allocation</span><span>1-IN-3PI</span><span>1-SI-DI</span><span>1-IN-MD</span><span>UN-DRR %</span><span>3-C</span><span>1-IN-LP</span><span>IN-Hurdle</span><span>1-UN-SD</span><span>1-SI-SA</span><span>1-SI-HB</span><span>UN-Rate Plan Missing</span><span>1-IN-PC</span><span>UN-inventory</span><span>1-IN-OTA</span><span>1-IN-INT</span><span>2-NM</span><span>UN-DRR Expiration</span><span>1-IN-TS</span><span>2-MC</span><span>1-SI-NR</span><span>IN-Exclusive Deals</span><span>1-UN-RU</span><span>UN-Wrong Restriction</span></div></div>
+<div class="arr">→</div>
+<div><h3>After · 22 reasons</h3><p class="s">Plain words, in three groups</p><div class="gs"><div class="g"><h4>Public price</h4><span>Deal not loaded</span><span>Deal discount lower elsewhere</span><span>Deal set up wrong</span><span>Deals mixed up</span><span>Rate plan set up wrong</span><span>Rate plan missing</span><span>Rate plans mixed up</span><span>Stay rules wrong</span><span>Coupon elsewhere</span><span>Third-party reseller</span><span>Member deal open to all</span><span>Connection error</span><span>Tax shown differently</span><span>Bad data</span></div><div class="g"><h4>Member price</h4><span>Member price lower elsewhere</span><span>Member deal not covered</span><span>Member deal error</span><span>Pilot program</span></div><div class="g"><h4>Available rooms</h4><span>Room type missing</span><span>Occupancy set wrong</span><span>Rooms not open</span><span>Last room not shared</span></div></div></div>
+<p class="note" id="note"><b></b><span>Hover a reason to see which old labels it replaced.</span></p>
+<script>const M={"Deal not loaded": ["1-IN-INT", "1-IN-MD", "UN-DRR Expiration", "IN-Exclusive Deals", "1-IN-TS", "1-IN-LP"], "Deal discount lower elsewhere": ["UN-DRR %"], "Deal set up wrong": ["UN-Wrong Restriction"], "Deals mixed up": ["1-UN-SD"], "Rate plan set up wrong": ["1-UN-RU", "IN-Hurdle", "IN-KR Only", "1-SI-NR", "1-SI-DI"], "Rate plan missing": ["UN-Rate Plan Missing"], "Rate plans mixed up": ["1-UN-SD"], "Stay rules wrong": ["UN-Wrong Restriction"], "Coupon elsewhere": ["2-MC", "1-IN-PC", "1-SI-HB"], "Third-party reseller": ["1-IN-3PI"], "Member deal open to all": ["2-NM"], "Connection error": ["1-UN-CN"], "Tax shown differently": [], "Bad data": ["3-C"], "Member price lower elsewhere": ["1-IN-OTA"], "Member deal not covered": ["1-IN-OTA", "1-SI-SA"], "Member deal error": ["1-IN-OTA"], "Pilot program": [], "Room type missing": ["UN-inventory"], "Occupancy set wrong": ["UN-Wrong Restriction"], "Rooms not open": ["UN-inventory", "1-SI-HB"], "Last room not shared": ["IN-Last Inventory Allocation"]};
+const cl=document.querySelector('.cloud'),chips=[...cl.children],rs=[...document.querySelectorAll('.g span')],note=document.querySelector('#note span');
+function pick(r){rs.forEach(x=>x.classList.toggle('h',x===r));const m=M[r.textContent]||[];chips.forEach(c=>c.classList.toggle('h',m.includes(c.textContent)));cl.classList.add('dim');
+ note.textContent=m.length?(m.length>1?`${m.length} old labels became one reason: “${r.textContent}.”`:`Was “${m[0]}”.`):`A new reason. The old labels had nothing for this.`;}
+rs.forEach(r=>{r.addEventListener('mouseenter',()=>pick(r));r.addEventListener('click',()=>pick(r));});
+pick(rs[0]);
+</script></body></html>
