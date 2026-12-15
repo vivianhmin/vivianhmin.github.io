@@ -575,6 +575,26 @@
 @keyframes grow{to{transform:translate(-50%,-50%) scale(1)}}
 .ph-rings{left:0}
 @media(max-width:900px){.ph-stage{height:440px}.ph-dots{grid-template-columns:repeat(24,1fr)}.ph-fb{grid-template-columns:repeat(3,1fr)}.ph-train{grid-template-columns:repeat(6,1fr)!important;row-gap:16px}.ph-sort{grid-template-columns:1fr}}
+.tc{margin-top:56px}
+.tc-row{padding:24px 0;border-top:1px solid var(--line)}
+.tc-row:last-of-type{border-bottom:1px solid var(--line)}
+.tc-k{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.tc-k span{font-size:13px;color:var(--muted);width:60px}
+.tc-k b{font-weight:500;font-size:20px}
+.tc-k i{font-style:normal;color:var(--muted);font-size:15px}
+.tc-bar{list-style:none;padding:0;display:flex;gap:3px;height:40px}
+.tc-bar li{flex:0 0 calc(var(--w) * 1.3%);min-width:18px;background:var(--ink);position:relative;transform-origin:left;transform:scaleX(0);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.tc-bar li em{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;font-weight:600;color:var(--bg)}
+.tc-bar li.wait{flex:1 1 auto;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 16%,transparent) 0 5px,transparent 5px 10px)}
+.tc-bar li.wait em{color:var(--muted);font-weight:500;left:12px}
+.tc-bar li.bad{background:#c0392b}.tc-bar li.good{background:#2f8a5b}
+.tc.in .tc-bar li{transform:none}
+.tc-bar li:nth-child(2){transition-delay:.12s}.tc-bar li:nth-child(3){transition-delay:.24s}.tc-bar li:nth-child(4){transition-delay:.36s}.tc-bar li:nth-child(5){transition-delay:.48s}.tc-bar li:nth-child(6){transition-delay:.6s}.tc-bar li:nth-child(7){transition-delay:.72s}
+.tc-leg{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:14px}
+.tc-leg b{font-weight:600;margin-right:6px}
+.tc-leg small{color:var(--muted);margin-left:6px;font-size:12.5px}
+.tc-leg .lw{color:var(--muted);font-style:italic}
+.tc-note{font-size:13px;color:var(--muted);margin-top:12px}
 </style>
 </head>
 <body>
@@ -645,11 +665,12 @@
       </div>
     </div>
     <figure class="shot rise"><div class="live-mock" style="--w:1200;--h:700"><iframe src="bml/salesforce.html?v=2" title="Interactive: a hotel’s page in Salesforce with the Beat, Meet, Lose tab" width="1200" height="700" loading="lazy" scrolling="no"></iframe><img class="mock-fb" src="bml/crm.webp" alt="" aria-hidden="true"></div><figcaption>Try it: send the template, re-check, close the case. Reimagined; names and prices are illustrative.</figcaption></figure>
-    <div class="ba rise">
-      <div class="ba-row"><span class="ba-k">Before</span>
-        <p class="ba-flow"><b>Check by hand</b><i>→</i><b>Write it in a sheet</b><i>→</i><b>Call the hotel</b></p></div>
-      <div class="ba-row"><span class="ba-k">After</span>
-        <p class="ba-flow"><b>Live check</b><i>→</i><b>Pick a reason</b><i>→</i><b>Send the matching fix</b></p></div>
+    <div class="tc rise" id="tc">
+      <div class="tc-row"><p class="tc-k"><span>Before</span><b>6 steps · ~51 min of work</b><i>the hotel reached 6 hours later</i></p>
+        <ol class="tc-bar before"><li class="" style="--w:1"><em>1</em></li><li class="" style="--w:25"><em>2</em></li><li class="" style="--w:10"><em>3</em></li><li class="" style="--w:5"><em>4</em></li><li class="wait"><em>~6 hours</em></li><li class="" style="--w:8"><em>5</em></li><li class="bad" style="--w:2"><em>6</em></li></ol><ol class="tc-leg"><li><b>1</b>Dashboard alert<small>1 min</small></li><li><b>2</b>Open 4 sites, one by one<small>25 min</small></li><li><b>3</b>Write it in the regional sheet<small>10 min</small></li><li><b>4</b>Email the team<small>5 min</small></li><li class="lw">Wait for a free moment</li><li><b>5</b>Call the hotel<small>8 min</small></li><li><b>6</b>Hear it’s already fixed<small>2 min</small></li></ol></div>
+      <div class="tc-row"><p class="tc-k"><span>After</span><b>4 steps · ~6 min</b><i>while the price is still live</i></p>
+        <ol class="tc-bar after"><li class="" style="--w:1"><em>1</em></li><li class="" style="--w:1"><em>2</em></li><li class="" style="--w:3"><em>3</em></li><li class="good" style="--w:1"><em>4</em></li></ol><ol class="tc-leg"><li><b>1</b>Live check<small>1 min</small></li><li><b>2</b>Pick a reason<small>1 min</small></li><li><b>3</b>Send the matching fix<small>3 min</small></li><li><b>4</b>Re-check and close<small>1 min</small></li></ol></div>
+      <p class="tc-note">One case for one hotel. Work time is drawn to the same scale; the wait is shortened.</p>
     </div>
   </section>
 
