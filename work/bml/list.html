@@ -1,49 +1,49 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1200px;height:675px;background:#e9e7e3;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;color:#1b1d22;display:flex;align-items:center;justify-content:center}
+body{width:1200px;height:675px;background:#ececec;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;color:#1b1d22;display:flex;align-items:center;justify-content:center}
 .win{width:1120px;height:615px;background:#fff;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;display:grid;grid-template-rows:34px 1fr}
-.chrome{background:#f2f1ee;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #e3e1dc}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#d9d6d0}
-.chrome span{margin-left:14px;font-size:11px;color:#8a8780}
+.chrome{background:#f3f3f3;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #e2e2e2}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#d6d6d6}
+.chrome span{margin-left:14px;font-size:11px;color:#888888}
 .app{display:grid;grid-template-columns:1fr 300px;min-height:0}
 .main{padding:18px 22px;display:grid;grid-template-rows:auto auto auto 1fr;gap:14px;min-width:0}
 .top{display:flex;align-items:baseline;gap:14px}
 .top h1{font-size:17px;font-weight:650;letter-spacing:-.01em}
-.top .f{font-size:11.5px;color:#6b6860;border:1px solid #e3e1dc;padding:4px 8px;border-radius:3px}
+.top .f{font-size:11.5px;color:#666666;border:1px solid #e2e2e2;padding:4px 8px;border-radius:3px}
 .top .f b{color:#1b1d22;font-weight:600}
 .top .sp{flex:1}
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ecebe7;border-bottom:1px solid #ecebe7}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ebebeb;border-bottom:1px solid #ebebeb}
 .kpi div{padding:10px 0 10px 0}
-.kpi div+div{padding-left:16px;border-left:1px solid #ecebe7}
-.kpi small{display:block;font-size:10.5px;color:#8a8780;margin-bottom:3px}
+.kpi div+div{padding-left:16px;border-left:1px solid #ebebeb}
+.kpi small{display:block;font-size:10.5px;color:#888888;margin-bottom:3px}
 .kpi b{font-size:24px;font-weight:600;letter-spacing:-.02em}
 .kpi em{font-style:normal;font-size:11px;color:#2f8a5b;margin-left:6px;font-weight:600}
-.bml{display:flex;gap:18px;font-size:11px;color:#6b6860;align-items:center}
+.bml{display:flex;gap:18px;font-size:11px;color:#666666;align-items:center}
 .bml .bar{flex:1;display:flex;height:8px;border-radius:2px;overflow:hidden}
 .bml .bar i{display:block}
 .k{display:inline-flex;align-items:center;gap:5px}.k:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
 table{width:100%;border-collapse:collapse;font-size:11.5px}
-th{font-weight:500;color:#8a8780;text-align:left;padding:6px 8px;border-bottom:1px solid #e3e1dc;font-size:10.5px}
-td{padding:8px 8px;border-bottom:1px solid #f0efeb;white-space:nowrap}
-td.p b{font-weight:600;display:block}td.p small{color:#8a8780;font-size:10px}
+th{font-weight:500;color:#888888;text-align:left;padding:6px 8px;border-bottom:1px solid #e2e2e2;font-size:10.5px}
+td{padding:8px 8px;border-bottom:1px solid #efefef;white-space:nowrap}
+td.p b{font-weight:600;display:block}td.p small{color:#888888;font-size:10px}
 .gap{color:#c0392b;font-weight:600}
 .code{display:inline-block;font-size:10.5px;padding:3px 7px;border-radius:3px;background:#eef1f7;color:#26324b;font-weight:600}
 .code s{text-decoration:none;color:#5a6680;font-weight:500;margin-left:4px}
 tr.sel td{background:#f6f8fc}
-.st{font-size:10.5px;color:#6b6860}.st.ok{color:#2f8a5b;font-weight:600}.st.am{color:#a06a00;font-weight:600}
-.side{border-left:1px solid #ecebe7;background:#fbfaf8;padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:11.5px}
-.side .lbl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8a8780}
+.st{font-size:10.5px;color:#666666}.st.ok{color:#2f8a5b;font-weight:600}.st.am{color:#555555;font-weight:600}
+.side{border-left:1px solid #ebebeb;background:#fafafa;padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:11.5px}
+.side .lbl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#888888}
 .side h2{font-size:15px;font-weight:650;display:flex;gap:8px;align-items:center}
 .side h2 .code{font-size:11px}
 .side dl{display:grid;gap:10px}
-.side dt{font-size:10.5px;color:#8a8780;margin-bottom:2px}
+.side dt{font-size:10.5px;color:#888888;margin-bottom:2px}
 .side dd{line-height:1.45;color:#2b2d33}
 .side ol{padding-left:16px;line-height:1.5;color:#2b2d33}
 .mini{margin-top:auto}
-.mini .row{display:grid;grid-template-columns:86px 1fr 22px;align-items:center;gap:8px;font-size:10.5px;color:#6b6860;margin-top:5px}
+.mini .row{display:grid;grid-template-columns:86px 1fr 22px;align-items:center;gap:8px;font-size:10.5px;color:#666666;margin-top:5px}
 .mini .row i{display:block;height:6px;background:#26324b;border-radius:1px}
 .mini .row span:last-child{text-align:right;color:#1b1d22;font-weight:600}
-td.lc{color:#2f8a5b;font-size:10.5px}td.lc::before{content:"● ";font-size:8px}.side .grp{font-size:11px;color:#8a8780;margin-top:-6px}.side h2 .code{font-size:12px}
+td.lc{color:#2f8a5b;font-size:10.5px}td.lc::before{content:"● ";font-size:8px}.side .grp{font-size:11px;color:#888888;margin-top:-6px}.side h2 .code{font-size:12px}
 tbody tr{cursor:pointer;transition:background .2s}tbody tr:hover td{background:#fafbfd}
 .side dd,.side h2{transition:opacity .2s}
 </style></head><body>
@@ -58,7 +58,7 @@ tbody tr{cursor:pointer;transition:background .2s}tbody tr:hover td{background:#
     <div><small>Success rate</small><b>76%</b><em>+20 pts</em></div>
     <div><small>Cases logged to date</small><b>690</b></div>
    </div>
-   <div class="bml"><span class="k" style="--c:#2f8a5b">Beat</span><span class="k" style="--c:#b9b6ae">Meet</span><span class="k" style="--c:#c0392b">Lose</span><span class="bar"><i style="width:38%;background:#2f8a5b"></i><i style="width:41%;background:#d6d3cc"></i><i style="width:21%;background:#c0392b"></i></span></div>
+   <div class="bml"><span class="k" style="--c:#2f8a5b">Beat</span><span class="k" style="--c:#bbbbbb">Meet</span><span class="k" style="--c:#c0392b">Lose</span><span class="bar"><i style="width:38%;background:#2f8a5b"></i><i style="width:41%;background:#d4d4d4"></i><i style="width:21%;background:#c0392b"></i></span></div>
    <table>
     <thead><tr><th>Property</th><th>Lost to</th><th>Gap</th><th>Live check</th><th>Why we lost</th><th>Status</th></tr></thead>
     <tbody>
