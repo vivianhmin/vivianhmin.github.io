@@ -7,7 +7,7 @@
 <meta name="description" content="Live checks, plain issue codes and a playbook that explained why Expedia lost on price, raised success rates from 56% to 76% and became the global Beat, Meet, Lose dashboard.">
 <meta property="og:title" content="Beat, Meet, Lose Dashboard · Vivian Min">
 <meta property="og:description" content="From 690 price losses to 22 plain reasons, each with a fix, inside Salesforce.">
-<meta property="og:image" content="https://vivianmin.me/work/bml/cover.webp?v=5">
+<meta property="og:image" content="https://vivianmin.me/work/bml/cover.webp?v=6">
 <link rel="icon" href="../new/assets/favicon.png?v=face" type="image/png">
 <link rel="apple-touch-icon" href="../new/assets/apple-touch-icon.png">
 <script>
@@ -607,6 +607,10 @@
 .oc h3{font-weight:500;margin:14px 0 6px}
 .oc p{color:var(--muted);font-size:15px;line-height:1.5}
 @media(max-width:900px){.oc{grid-template-columns:1fr;gap:28px}}
+.bmlk{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:18px}
+.bmlk b{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;margin-bottom:6px}.bmlk b::before{content:"";width:12px;height:12px;background:var(--c)}
+.bmlk span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
+@media(max-width:900px){.bmlk{grid-template-columns:1fr;gap:14px}}
 </style>
 </head>
 <body>
@@ -626,7 +630,7 @@
   <div class="lead-in">
     <p class="crumb rise"><a class="back" href="../#work" aria-label="Back to all work"><span class="arr" aria-hidden="true">←</span> Work</a></p>
     <div class="lead-hero">
-    <figure class="hero-shot rise"><div class="live-mock" style="--w:1200;--h:675"><iframe src="bml/list.html?v=3" title="Reimagined Beat, Meet, Lose list in Salesforce: Korean properties that lost to another site, each with a live check time and a plain reason, and the fix for ‘Deal not loaded’. Property names are illustrative." width="1200" height="675" loading="lazy" scrolling="no"></iframe><img class="mock-fb" src="bml/cover.webp?v=5" alt="" aria-hidden="true"></div></figure>
+    <figure class="hero-shot rise"><div class="live-mock" style="--w:1200;--h:675"><iframe src="bml/list.html?v=4" title="Reimagined Beat, Meet, Lose list in Salesforce: Korean properties that lost to another site, each with a live check time and a plain reason, and the fix for ‘Deal not loaded’. Property names are illustrative." width="1200" height="675" loading="lazy" scrolling="no"></iframe><img class="mock-fb" src="bml/cover.webp?v=6" alt="" aria-hidden="true"></div></figure>
     </div>
   </div>
   <header class="head">
@@ -648,6 +652,11 @@
         <p>If a hotel is cheaper on another site, travelers book there. Our dashboard flagged the loss but never said why, so we checked by hand.</p>
       </div>
     </div>
+    <ul class="bmlk rise">
+      <li><b style="--c:#2f8f5b">Beat</b><span>Our price is lower than other sites</span></li>
+      <li><b style="--c:#8f8f8a">Meet</b><span>Same price</span></li>
+      <li><b style="--c:#c0392b">Lose</b><span>Another site is cheaper, so travelers book there</span></li>
+    </ul>
     <figure class="shot rise"><div class="live-mock" style="--w:1200;--h:520"><iframe src="bml/problem.html?v=3" title="Interactive: a day before the fix. Check the other sites, write it in the team sheet, call the hotel." width="1200" height="520" loading="lazy" scrolling="no"></iframe></div><figcaption>Click through a day before the fix. Recreated from the team’s sheets; names are changed.</figcaption></figure>
   </section>
 
