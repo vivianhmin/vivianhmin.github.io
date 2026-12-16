@@ -20,7 +20,7 @@ body *:not(iframe){text-transform:none!important}
 /* weights: 400 for text, 500 for emphasis and titles set in Inter */
 b,strong{font-weight:500}
 .head .lede,.intro .lede,.lede{font-weight:400!important}
-.intro .lede b,.intro .lede i{font-weight:400!important}
+.intro .lede i{font-weight:400!important}.intro .lede b{font-weight:500!important}
 
 /* line heights by role */
 h1,.hello{line-height:1.08!important}

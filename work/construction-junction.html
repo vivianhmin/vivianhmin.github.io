@@ -274,7 +274,7 @@ figure.spread>.prow:first-child,.spread .prow:first-child{margin-top:0}
 .application>img{aspect-ratio:1/1}
 .carry{grid-template-columns:1fr 1fr}
 .carry img{height:auto}
-@media(max-width:640px){ .prow{flex-wrap:wrap} .prow img{flex:1 1 100%!important} .street{grid-template-columns:1fr} }
+@media(max-width:640px){ .street{grid-template-columns:1fr} }
 /* section nav, same as the home page: bottom left, light until current */
 .cs-nav{position:fixed;left:32px;bottom:32px;z-index:20;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.5;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;transition:opacity .3s}
 .cs-nav a{text-decoration:none;color:color-mix(in srgb,var(--ink) 55%,transparent);font-weight:400;transition:color .3s,font-weight .3s}
@@ -287,6 +287,13 @@ figure.spread>.prow:first-child,.spread .prow:first-child{margin-top:0}
 .cs-nav .cs-back a:hover span{transform:translateX(-3px)}
 @media(min-width:901px) and (min-height:561px){ .lead-in .crumb,.lead-in>.back,main>.crumb{display:none!important} .lead-in{padding-top:clamp(52px,7vh,76px)!important} }
 @media(max-width:900px),(max-height:560px){.cs-nav{display:none}}
+@media(max-width:640px){
+ .pictures.inside{grid-template-columns:1fr 1fr!important}
+ .pictures.inside img:first-child{grid-column:1/-1!important;width:100%;aspect-ratio:880/462}
+ .pictures.inside img:not(:first-child){grid-column:auto!important;width:100%!important;height:auto;aspect-ratio:1!important;object-fit:cover}
+ .prow{flex-wrap:nowrap!important;gap:6px}
+ .prow img{flex-basis:0!important;flex-shrink:1!important}
+}
 </style>
   <!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -386,7 +393,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   -->
 
-<link rel="stylesheet" href="../new/assets/type.css?v=2">
+<link rel="stylesheet" href="../new/assets/type.css?v=3">
 </head>
 <body>
 <a class="skip" href="#project">Skip to project</a>
