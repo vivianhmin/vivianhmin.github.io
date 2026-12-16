@@ -41,7 +41,7 @@
   .id span{display:block;color:var(--muted)}
   .id span:first-child{color:var(--ink);font-size:19px;font-weight:400;letter-spacing:-.005em;line-height:1.2;margin-bottom:1px}
   .id span:nth-child(2){font-size:15px}
-  .nav{position:fixed;left:var(--pad);bottom:var(--pad);z-index:20;list-style:none;font-size:14px;line-height:1.5;will-change:transform}
+  .nav{position:fixed;left:var(--pad);bottom:var(--pad);z-index:20;list-style:none;font-size:15px;line-height:1.5;will-change:transform}
   .nav a{text-decoration:none;color:var(--muted);transition:color .3s}
   .nav a:hover,.nav a.on{color:var(--ink)}
   .nav .ext{margin-top:10px}
@@ -83,8 +83,8 @@
   @font-face{font-family:'Cutive';src:url(assets/fonts/cutive.ttf) format('truetype');font-display:swap}
   .hello{font-family:'American Typewriter','Cutive',serif;font-weight:400;font-size:clamp(40px,min(5.2vw,8.4vh),84px);line-height:1.05;letter-spacing:0;
     margin-bottom:clamp(14px,2vh,28px)}
-  .lede{font-family:var(--serif);font-weight:300;font-size:clamp(22px,min(2.8vw,4.3vh),44px);line-height:1.14;letter-spacing:-.025em;font-variation-settings:'opsz' 60;max-width:24em}
-  .lede b{font-weight:600;letter-spacing:-.02em}
+  .lede{font-family:var(--serif);font-weight:400;font-size:clamp(22px,min(2.8vw,4.3vh),44px);line-height:1.14;letter-spacing:-.025em;font-variation-settings:'opsz' 60;max-width:24em}
+  .lede b{font-weight:500;letter-spacing:-.02em}
 
   /* 02 work: three columns that peek in under the intro */
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 16px}
@@ -95,12 +95,12 @@
   .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
   a.card:hover .ph img{transform:scale(1.03)}
   a.card:hover h3{text-decoration:underline;text-underline-offset:3px}
-  .card h3{font-weight:400;font-size:16px;margin-top:12px}
-  .card p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:16px}
+  .card h3{font-weight:400;font-size:17px;margin-top:12px}
+  .card p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:17px}
 
   /* 03 about + experiences: label | text inside the content column */
   .split{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:24px}
-  .split > .label,.split > .exp-side > .label{color:var(--muted);font-size:20px;font-weight:400}
+  .split > .label,.split > .exp-side > .label{color:var(--muted);font-size:22px;font-weight:400}
   .about{padding-top:24vh}
   .about .say{font-size:19px;line-height:1.45;max-width:30em}
   .about .say + .say{margin-top:14px}
@@ -108,14 +108,14 @@
   .rows{list-style:none;border-top:1px solid var(--line)}
   .row{border-bottom:1px solid var(--line)}
   .row-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 104px;gap:16px;align-items:center;
-    padding:28px 0;font-size:16px;transition:color .3s}
+    padding:28px 0;font-size:17px;transition:color .3s}
   .row-h .when{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .row-h .role small{display:block;color:var(--muted);font-size:inherit}
   .rows:hover .row:not(.open) .row-h{color:var(--muted)}
   .row-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
   .row-d > div{overflow:hidden}
   .row-d .in{padding:0 0 28px;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease}
-  .row-d .where{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .row-d .where{color:var(--muted);font-size:15px;margin-bottom:12px}
   .row-d ul{list-style:none;font-size:15px;line-height:1.5}
   .row-d p{font-size:15px;line-height:1.6;max-width:62ch}
   .row-d li{position:relative;padding-left:15px}
@@ -131,13 +131,13 @@
   /* 04 contact: black band across the full width */
   .contact{margin-top:22vh;background:#000;color:#f1efeb;padding:36px var(--pad) 20px;min-height:26vh;min-height:26svh;
     display:flex;flex-direction:column}
-  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;
+  .contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1.05;
     font-variation-settings:'opsz' 60}
   .contact .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 8vw;align-items:start;padding-top:28px}
   .say em,.contact h2 em{font-style:italic;font-weight:inherit}
   .id .here{white-space:nowrap;margin-top:2px}
-  .contact .c-sub{margin-top:22px;font-size:18px;color:#c9c6c0}
-  .contact .c-mail{margin-top:10px;font-size:18px}
+  .contact .c-sub{margin-top:22px;font-size:17px;color:#c9c6c0}
+  .contact .c-mail{margin-top:10px;font-size:17px}
   .contact .c-form{display:grid;gap:12px}
   .contact input,.contact textarea{width:100%;font:inherit;font-size:17px;color:#f1efeb;background:#141414;border:1px solid #2e2d2b;
     border-radius:0;padding:14px 16px;outline:none;resize:vertical;transition:border-color .2s}
@@ -145,17 +145,17 @@
   .contact input::placeholder,.contact textarea::placeholder{color:#7e7b76}
   .contact input:focus,.contact textarea:focus{border-color:#8a8781}
   .contact .c-row{display:flex;align-items:center;gap:18px;margin-top:4px}
-  .contact .c-send{font:inherit;font-size:16px;font-weight:600;color:#000;background:#fff;border:0;border-radius:0;
+  .contact .c-send{font:inherit;font-size:17px;font-weight:500;color:#000;background:#fff;border:0;border-radius:0;
     padding:13px 26px;cursor:pointer;transition:background .2s,transform .2s}
   .contact .c-send:hover{background:#e6e6e6}
   .contact .c-send:disabled{opacity:.6;cursor:default}
   .contact .c-send span{display:inline-block;margin-left:8px;transition:transform .2s}
   .contact .c-send:hover span{transform:translateX(3px)}
-  .contact .c-status{font-size:14px;color:#c9c6c0}
+  .contact .c-status{font-size:15px;color:#c9c6c0}
   .contact .c-links{list-style:none;display:flex;gap:22px;margin-top:14px;font-size:15px}
   .contact a{color:#f1efeb;text-underline-offset:3px}
   .sr{position:absolute!important;left:0!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .contact .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#b9b6b0}
+  .contact .foot{margin-top:auto;padding-top:24px;font-size:15px;color:#b9b6b0}
 
   .rise{}
   .rise.in{opacity:1;transform:none}
@@ -177,7 +177,7 @@
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
     .split{grid-template-columns:minmax(0,1fr);gap:18px}
     .about{padding-top:110px} .exp{padding-top:90px}
-    .about .say{font-size:18px}
+    .about .say{font-size:17px}
     .row-h{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:20px 0}
     .row-h .role{grid-column:1;grid-row:2;color:var(--muted);font-size:15px}
     .row-h .when{grid-column:2;grid-row:1 / 3;align-self:start;font-size:15px}
@@ -342,7 +342,7 @@
     --type:'American Typewriter','Cutive','Courier New',monospace;--side:clamp(240px,20vw,300px)}
   main{padding-right:clamp(24px,6vw,88px)}
   .hello{font-family:var(--type);font-weight:400;letter-spacing:0}
-  .lede{font-family:var(--sans);font-weight:300;letter-spacing:-.018em;line-height:1.2}
+  .lede{font-family:var(--sans);font-weight:400;letter-spacing:-.018em;line-height:1.2}
   .split{display:block}
   .split > .label,.exp > .label{font-family:var(--type);font-weight:400;font-size:clamp(28px,2.6vw,40px);color:var(--ink);letter-spacing:0;margin-bottom:28px}
   .about .say{max-width:38em}
@@ -356,20 +356,20 @@
   .contact .c-links{margin-top:26px;font-size:17px;gap:28px}
   .lede b{font-weight:500}
   .id span:first-child{font-weight:500}
-  .id span:nth-child(n+2){font-weight:450}
+  .id span:nth-child(n+2){font-weight:400}
   .nav{font-size:15px;font-weight:500}
-  .nav a{color:color-mix(in srgb,var(--ink) 55%,transparent);font-weight:300;transition:color .3s,font-weight .3s}
+  .nav a{color:color-mix(in srgb,var(--ink) 55%,transparent);font-weight:400;transition:color .3s,font-weight .3s}
   .nav a:hover{color:var(--ink)}
-  .nav a.on{color:var(--ink);font-weight:650}
+  .nav a.on{color:var(--ink);font-weight:500}
   .about{padding-top:clamp(96px,14vh,160px)}
   .exp{padding-top:clamp(80px,11vh,128px)}
   .about-body{grid-template-columns:minmax(0,1fr) auto}
   .about-photo{width:auto;height:var(--ph,auto)}
-  .lede-1{display:block;width:max-content;font-style:italic;white-space:nowrap;font-weight:300;line-height:1.15;margin-bottom:.55em}
+  .lede-1{display:block;width:max-content;font-style:italic;white-space:nowrap;font-weight:400;line-height:1.15;margin-bottom:.55em}
   .intro .lede{font-size:clamp(17px,min(1.55vw,2.6vh),24px);line-height:1.45;letter-spacing:-.005em}
   .id span:first-child{font-size:19px;font-weight:500}
-  .id span:nth-child(2){font-size:15px;font-weight:450}
-  .id span:nth-child(3),.id .here{font-size:13px;font-weight:450;margin-top:2px}
+  .id span:nth-child(2){font-size:15px;font-weight:400}
+  .id span:nth-child(3),.id .here{font-size:13px;font-weight:400;margin-top:2px}
   .exp > .hint{margin:-12px 0 18px;font-size:15px;color:color-mix(in srgb,var(--ink) 62%,transparent)}
   .ext a em,.m-ah em{font-style:italic}
   .ext a .arr,.m-ah .arr{display:inline-block;font-style:normal;transition:transform .25s ease}
@@ -396,8 +396,8 @@
 
   /* footer mirrors the header: name size, role size, location size */
   .contact h2{font-size:19px!important;line-height:1.3!important}
-  .contact ul,.contact .c-links{font-size:15px!important;font-weight:450}
-  .contact .foot,.contact .foot a{font-size:13px!important;font-weight:450;color:color-mix(in srgb,var(--ink) 74%,transparent)!important}
+  .contact ul,.contact .c-links{font-size:15px!important;font-weight:400}
+  .contact .foot,.contact .foot a{font-size:13px!important;font-weight:400;color:color-mix(in srgb,var(--ink) 74%,transparent)!important}
 
   /* about: photo sits next to the text, not at the far edge */
   .about-body{grid-template-columns:minmax(0,38em) auto!important;justify-content:start;gap:clamp(32px,3.5vw,56px)}
@@ -420,7 +420,7 @@
      display 66 · h2 38 · h3/lede 22 · body 17 · small 15 · caption 13 (+ header/footer 19/15/13) */
   :root{--fs-display:clamp(38px,4.6vw,66px);--fs-h2:clamp(26px,2.6vw,38px);--fs-h3:clamp(19px,1.55vw,22px);--fs-body:17px;--fs-small:15px;--fs-cap:13px;--fs-stat:clamp(40px,3.8vw,56px)}
   .head h1,.hello{font-size:var(--fs-display)!important}
-  .head .lede,.intro .lede{font-size:var(--fs-h3)!important;font-weight:300!important;line-height:1.45!important}
+  .head .lede,.intro .lede{font-size:var(--fs-h3)!important;font-weight:400!important;line-height:1.45!important}
   .sec-h h2,.split>.label,.exp>.label{font-family:var(--type)!important;font-weight:400!important;font-size:var(--fs-h2)!important;letter-spacing:0!important;line-height:1.15!important}
   main blockquote.pull{font-size:var(--fs-h2)!important;line-height:1.25!important}
   main h3,main .heads b,main .meta-steps b,main .meta-steps b s,main .wing header b,main .xp-h,main ol.why li>b,main .brief>p:not(.req):not(.due),main .st-kicker{font-size:var(--fs-h3)!important}
@@ -467,6 +467,7 @@
   .about .tour .arr{display:inline-block;transition:transform .25s ease;font-style:normal}
   .about .tour a:hover .arr{transform:translateX(4px)}
 </style>
+<link rel="stylesheet" href="assets/type.css?v=1">
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -530,7 +531,7 @@
       <svg class="birds" viewBox="0 0 460 540" aria-hidden="true"><g class="b b1"><g class="bob"><path transform="scale(0.95)" d="M-12 -1 C-8 -4 -3 -3 0 0 C3 -3 8 -4 12 -1"><animate attributeName="d" dur="0.62s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5;M-12 4 C-8 1 -3 1 0 0 C3 1 8 1 12 4;M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5"/></path></g></g><g class="b b2"><g class="bob"><path transform="scale(0.72)" d="M-12 -1 C-8 -4 -3 -3 0 0 C3 -3 8 -4 12 -1"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5;M-12 4 C-8 1 -3 1 0 0 C3 1 8 1 12 4;M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5"/></path></g></g><g class="b b3"><g class="bob"><path transform="scale(0.6)" d="M-12 -1 C-8 -4 -3 -3 0 0 C3 -3 8 -4 12 -1"><animate attributeName="d" dur="0.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5;M-12 4 C-8 1 -3 1 0 0 C3 1 8 1 12 4;M-12 -5 C-8 -9 -3 -6 0 0 C3 -6 8 -9 12 -5"/></path></g></g></svg>
     </div>
     <h1 class="hello rise" id="hello">Hello.</h1>
-    <p class="lede rise"><span class="lede-1">I'm Vivian, a product designer in Pittsburgh.</span> I think in <i>business</i>, tinker with <i>technology</i>, and <i>design</i> for people, <b>day and night</b>.</p>
+    <p class="lede rise"><span class="lede-1">I'm Vivian, a product designer in Pittsburgh.</span> I design like a curator, <b>day and night</b>.</p>
   </section>
 
   <!-- 02 Work -->
@@ -553,9 +554,8 @@
     <h2 class="label sfade">About</h2>
     <div class="about-body">
     <div>
-      <p class="say sfade">Good products make life easier. Yet not every product works the way people need it to.</p>
-      <p class="say sfade">After <em>nearly a decade</em> in hospitality, travel, and enterprise tech, I went from helping people use products to designing better ones.</p>
-      <p class="say sfade">Now, at Carnegie Mellon University, I approach design as curation: bringing perspectives together to create things that make sense for both people and businesses.</p>
+      <p class="say sfade">For almost ten years I worked in hotels, travel and software, helping people use products. Now I design them.</p>
+      <p class="say sfade">I'm studying design at Carnegie Mellon. I work like a curator. I collect what people say and do, keep what matters, and put it together so it makes sense.</p>
       <p class="say sfade">I have a habit of noticing things people walk past and keeping things people throw away. I like my memories tangible, whether in photographs <span aria-hidden="true">📸</span>, ticket stubs, or especially fridge magnets. My fridge is basically a museum with no admission fee <span aria-hidden="true">🏛️</span></p>
       <p class="say sfade tour"><a href="../work/after-hours.html">Step inside the museum <span class="arr" aria-hidden="true">→</span></a></p>
     </div>

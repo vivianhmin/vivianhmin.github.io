@@ -1,0 +1,59 @@
+/* One type system for the whole site.
+   Two families: American Typewriter for titles, Inter for everything else.
+   Two weights: 400 and 500.
+   Seven sizes: display 66 · section 38 · stat 56 · lede/h3 22 · body 17 · small 15 · caption 13. */
+:root{
+  --fs-display:clamp(38px,4.6vw,66px);
+  --fs-h2:clamp(26px,2.6vw,38px);
+  --fs-stat:clamp(40px,3.8vw,56px);
+  --fs-h3:clamp(19px,1.55vw,22px);
+  --fs-body:17px;
+  --fs-small:15px;
+  --fs-cap:13px;
+}
+body{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+
+/* no all-caps labels, no tracked-out small text */
+body *:not(iframe){text-transform:none!important}
+:where(main,header,footer,nav) :where(small,span,em,i,b,strong,label,dt,th,figcaption,p,li,div){letter-spacing:0}
+
+/* weights: 400 for text, 500 for emphasis and titles set in Inter */
+b,strong{font-weight:500}
+.head .lede,.intro .lede,.lede{font-weight:400!important}
+.intro .lede b,.intro .lede i{font-weight:400!important}
+
+/* line heights by role */
+h1,.hello{line-height:1.08!important}
+.sec-h h2,.split>.label,.exp>.label{line-height:1.18!important}
+h3{line-height:1.35}
+.head .lede,.intro .lede{line-height:1.42!important}
+main p,main li,main dd{line-height:1.6}
+main figcaption,main figcaption *{line-height:1.5!important}
+
+/* line length and rag */
+main :where(p,li){max-width:42rem}
+main :where(.sec-h .txt p,.head .lede){max-width:40rem}
+h1,h2,h3,.lede{text-wrap:balance}
+main p,main li,main figcaption{text-wrap:pretty}
+
+/* every big number on the site is the same size and weight */
+main :is(.stat,.big>div,.funnel>div,.outcomes>div,.oc>div)>b,
+main .funnel-row b,main .ph-big b,main p.end>span,main .bars .col>b{
+  font-size:var(--fs-stat)!important;font-weight:400!important;letter-spacing:-.02em!important;line-height:1!important;font-variant-numeric:tabular-nums}
+main .oc b.sm{font-size:var(--fs-h2)!important}
+main .ph-big{font-size:var(--fs-h3)!important;font-weight:400}
+
+/* captions and labels share one style */
+main :is(figcaption,.oc-k,.list-k,.tc-leg,.tl-track button small,.outcome b,.end small,.steps li small,.decide th,.proto .tag,.brief small,.meta-steps small,.wing header small){
+  font-size:var(--fs-cap)!important;font-weight:400!important}
+main :is(.oc-k,.list-k){font-weight:500!important;color:var(--muted)}
+main .bmlk b{font-size:var(--fs-body)!important;font-weight:500!important}
+main .bmlk span{font-size:var(--fs-small)!important}
+
+/* numbers that sit in text line up */
+main :is(td,.p,.tc,.when,.funnel-row){font-variant-numeric:tabular-nums}
+
+/* page-specific strays */
+main .goals dd,main .study dd{font-size:var(--fs-body)!important}
+main .route-choice button{font-size:var(--fs-small)!important}
+main .lchart .note b{font-weight:500!important}

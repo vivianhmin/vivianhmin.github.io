@@ -58,7 +58,7 @@ a:hover{text-decoration-thickness:1px}
 .id a,.id span{display:block}
 .id a{font:400 1.1875rem/1.2 var(--type);margin-bottom:4px;text-decoration:none}
 .id a:hover,.pn a:hover span{text-decoration:underline}
-.id span{font-size:.9375rem;font-weight:450;color:color-mix(in srgb,var(--ink) 76%,transparent)}
+.id span{font-size:.9375rem;font-weight:400;color:color-mix(in srgb,var(--ink) 76%,transparent)}
 .id .disc{font-size:.8125rem;margin-top:3px}
 .theme{width:44px;height:44px;display:grid;place-items:center;position:fixed;top:24px;right:24px;z-index:5;border-radius:50%;transition:background .2s}
 .theme:hover,.theme:focus-visible{background:var(--soft)}
@@ -90,7 +90,7 @@ figcaption{font-size:.8125rem;color:var(--muted);margin-top:10px;line-height:1.4
 .head{scroll-margin-top:40px}
 h1{font-size:clamp(2.25rem,4.7vw,4.25rem);line-height:1.16;letter-spacing:-.043em}
 .opening{display:grid;grid-template-columns:1.54fr 1fr;gap:clamp(32px,5.2vw,100px);margin:clamp(20px,2.9vh,38px) 0 clamp(26px,3.8vh,54px);align-items:start}
-.lede{font-size:clamp(1.2rem,1.65vw,1.64rem);line-height:1.42;font-weight:380;letter-spacing:-.022em;max-width:27em}
+.lede{font-size:clamp(1.2rem,1.65vw,1.64rem);line-height:1.42;font-weight:400;letter-spacing:-.022em;max-width:27em}
 .role{max-width:27em;font-size:clamp(.9rem,1.06vw,1.0625rem);line-height:1.48}
 .role h2,.meta dt{font:450 .82rem/1.4 var(--sans);color:var(--muted);margin-bottom:5px}
 .meta{margin-top:clamp(20px,3.2vh,40px);border-block:1px solid var(--line);padding-block:18px 20px;display:grid;grid-template-columns:1.3fr 1fr .8fr 1.5fr;gap:20px;font-size:clamp(.90rem,1.07vw,1.0625rem);line-height:1.44}
@@ -98,7 +98,7 @@ main section{margin-top:var(--space);scroll-margin-top:54px}
 .copy{max-width:50rem}
 .copy p{max-width:42rem}
 .copy h2{font-size:clamp(1.625rem,2.6vw,2.375rem);line-height:1.21;letter-spacing:0;margin-bottom:19px}
-.copy h3{font:480 clamp(1.1875rem,1.55vw,1.375rem)/1.3 var(--sans);letter-spacing:-.018em;margin-bottom:12px}
+.copy h3{font:500 var(--fs-h3)/1.3 var(--sans);letter-spacing:-.018em;margin-bottom:12px}
 #reflection .copy p+h3{margin-top:30px}
 .copy p+p{margin-top:14px}
 .spread{margin-top:clamp(28px,4vh,44px)}
@@ -114,7 +114,7 @@ img[tabindex]{cursor:zoom-in}
 .inside img:last-child{aspect-ratio:1.42}
 .decisions,.study{border-top:1px solid var(--line);margin-top:32px;max-width:63rem}
 .decisions a{display:grid;grid-template-columns:2.6em minmax(8.25em,24%) 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--line);padding:17px 0;line-height:1.38;text-decoration:none}
-.decisions b{font-weight:520;letter-spacing:-.015em}
+.decisions b{font-weight:500;letter-spacing:-.015em}
 .decisions a::after{grid-column:-2;grid-row:1;content:'';width:12px;height:12px;margin-right:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;background:linear-gradient(45deg,transparent 45%,currentColor 46% 53%,transparent 54%);transition:transform .22s}
 .decisions a span:first-child{font:400 .875rem var(--type);color:var(--muted)}
 .decisions a span:last-child{font-size:.9375rem;color:var(--muted)}
@@ -122,9 +122,9 @@ img[tabindex]{cursor:zoom-in}
 .decisions a:hover::after{transform:translate(3px,3px)}
 .decisions a:hover span:last-child{color:var(--ink)}
 .study>div{display:grid;grid-template-columns:1fr 1.9fr;gap:clamp(24px,3vw,54px);border-bottom:1px solid var(--line);padding:22px 0;line-height:1.5}
-.study dt{font-weight:510;letter-spacing:-.02em}
-.goals dt{font-size:clamp(1.2rem,1.5vw,1.4rem);font-weight:500;letter-spacing:-.02em}
-.study dd{font-size:1rem}
+.study dt{font-weight:500;letter-spacing:-.02em}
+.goals dt{font-size:var(--fs-h3);font-weight:500;letter-spacing:-.02em}
+.study dd{font-size:17px}
 .sources{grid-template-columns:1fr 1.186fr}
 .sources img{height:auto}
 .sources img:first-child{aspect-ratio:854/444}
@@ -254,7 +254,7 @@ main,.contact{max-width:none;padding-right:clamp(24px,6vw,86px)}
 .hero{margin:0}
 .head{padding:clamp(44px,7vh,72px) 0 0}
 .head h1{font-size:clamp(38px,4.6vw,66px);line-height:1.05;letter-spacing:-.02em}
-.head .lede{margin-top:18px;font-size:clamp(19px,1.55vw,22px);font-weight:300;line-height:1.45;letter-spacing:0;max-width:34rem}
+.head .lede{margin-top:18px;font-size:clamp(19px,1.55vw,22px);font-weight:400;line-height:1.45;letter-spacing:0;max-width:34rem}
 .head .meta{margin-top:clamp(28px,4vh,40px);grid-template-columns:repeat(4,minmax(0,1fr));max-width:62rem;font-size:15px;border-bottom:0;padding-bottom:0}
 .head .meta dt{font-size:15px;font-weight:400}
 main>section:first-of-type{margin-top:clamp(72px,10vh,112px)}
@@ -276,10 +276,10 @@ figure.spread>.prow:first-child,.spread .prow:first-child{margin-top:0}
 .carry img{height:auto}
 @media(max-width:640px){ .prow{flex-wrap:wrap} .prow img{flex:1 1 100%!important} .street{grid-template-columns:1fr} }
 /* section nav, same as the home page: bottom left, light until current */
-.cs-nav{position:fixed;left:32px;bottom:32px;z-index:20;list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;transition:opacity .3s}
-.cs-nav a{text-decoration:none;color:color-mix(in srgb,var(--ink) 55%,transparent);font-weight:300;transition:color .3s,font-weight .3s}
+.cs-nav{position:fixed;left:32px;bottom:32px;z-index:20;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.5;font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;transition:opacity .3s}
+.cs-nav a{text-decoration:none;color:color-mix(in srgb,var(--ink) 55%,transparent);font-weight:400;transition:color .3s,font-weight .3s}
 .cs-nav a:hover{color:var(--ink)}
-.cs-nav a.on{color:var(--ink);font-weight:650}
+.cs-nav a.on{color:var(--ink);font-weight:500}
 .cs-nav.hide{opacity:0;pointer-events:none}
 .cs-nav .cs-back{margin-bottom:18px}
 .cs-nav .cs-back a{font-weight:400;color:color-mix(in srgb,var(--ink) 70%,transparent)}
@@ -386,6 +386,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   -->
 
+<link rel="stylesheet" href="../new/assets/type.css?v=1">
 </head>
 <body>
 <a class="skip" href="#project">Skip to project</a>
