@@ -902,15 +902,15 @@
   /* eyes follow the cursor (or finger) */
   const svg = document.querySelector('#face .eyesvg'), eyes = [...svg.querySelectorAll('.eye')];
   let tx = innerWidth * .5, ty = innerHeight * .5, lastMove = -1e9, idle = [0, 0], nextGlance = 0;
-  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; lastMove = performance.now(); }, { passive: true });
-  addEventListener('touchmove', e => { const t = e.touches[0]; if (t) { tx = t.clientX; ty = t.clientY; lastMove = performance.now(); } }, { passive: true });
+  // phones: a finger dragging anywhere on the page no longer moves the eyes (the tilt trick below is started from the face)
+  const touchOnly = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (!touchOnly) addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; lastMove = performance.now(); }, { passive: true });
   // pupils move on an ellipse, follow the cursor quickly, and when nobody moves (or on phones)
   // they glance around on their own so it's clear the eyes are alive
   eyes.forEach(eye => { eye._m = eye.querySelector('.move'); eye._p = [0, 0]; eye._m.style.willChange = 'transform'; });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // phones only: the eyes follow how the phone is tilted
-  const touchOnly = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  // phones only: tapping the face makes the eyes follow how the phone is tilted
   let tilt = [0, 0], tiltBase = null, lastTilt = -1e9;
   function onTilt(e){
     if (e.beta == null || e.gamma == null) return;
@@ -925,18 +925,16 @@
     tilt = [c((x - tiltBase[0]) / 18), c((y - tiltBase[1]) / 18)];
     lastTilt = performance.now();
   }
-  function startTilt(){ addEventListener('deviceorientation', onTilt, { passive: true }); }
+  let tilting = false;
+  function startTilt(){ if (tilting) return; tilting = true; tiltBase = null; addEventListener('deviceorientation', onTilt, { passive: true }); }
   if (touchOnly && !still && 'DeviceOrientationEvent' in window) {
-    startTilt();                                                   // Android: works right away
-    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-      // iPhone: needs one tap before Safari will share the motion data (links and buttons are left alone)
-      const ask = e => {
-        if (e.target.closest('a, button, input, label')) return;
-        removeEventListener('click', ask);
+    const face = document.getElementById('face');
+    face.addEventListener('click', () => {
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        // iPhone: Safari asks once before sharing the motion data
         DeviceOrientationEvent.requestPermission().then(s => { if (s !== 'denied') startTilt(); }).catch(() => {});
-      };
-      addEventListener('click', ask);
-    }
+      } else startTilt();                                          // Android
+    });
   }
   let last = performance.now();
   (function look(now){
