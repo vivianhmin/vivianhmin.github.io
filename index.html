@@ -908,6 +908,36 @@
   // they glance around on their own so it's clear the eyes are alive
   eyes.forEach(eye => { eye._m = eye.querySelector('.move'); eye._p = [0, 0]; eye._m.style.willChange = 'transform'; });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // phones only: the eyes follow how the phone is tilted
+  const touchOnly = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  let tilt = [0, 0], tiltBase = null, lastTilt = -1e9;
+  function onTilt(e){
+    if (e.beta == null || e.gamma == null) return;
+    const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    let x = e.gamma, y = e.beta;                                   // portrait
+    if (ang === 90)  { x = e.beta;  y = -e.gamma; }                // landscape, home button right
+    if (ang === -90 || ang === 270) { x = -e.beta; y = e.gamma; }  // landscape, home button left
+    if (!tiltBase) tiltBase = [x, y];
+    // the resting angle slowly follows the hand, so a new way of holding the phone becomes "center"
+    tiltBase[0] += (x - tiltBase[0]) * .002; tiltBase[1] += (y - tiltBase[1]) * .002;
+    const c = v => Math.max(-1, Math.min(1, v));
+    tilt = [c((x - tiltBase[0]) / 18), c((y - tiltBase[1]) / 18)];
+    lastTilt = performance.now();
+  }
+  function startTilt(){ addEventListener('deviceorientation', onTilt, { passive: true }); }
+  if (touchOnly && !still && 'DeviceOrientationEvent' in window) {
+    startTilt();                                                   // Android: works right away
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      // iPhone: needs one tap before Safari will share the motion data (links and buttons are left alone)
+      const ask = e => {
+        if (e.target.closest('a, button, input, label')) return;
+        removeEventListener('click', ask);
+        DeviceOrientationEvent.requestPermission().then(s => { if (s !== 'denied') startTilt(); }).catch(() => {});
+      };
+      addEventListener('click', ask);
+    }
+  }
   let last = performance.now();
   (function look(now){
     now = now || performance.now();
@@ -915,13 +945,15 @@
     const box = svg.getBoundingClientRect();
     if (box.bottom > 0 && box.top < innerHeight) {
       let ux, uy;
-      if (now - lastMove < 2500 || still) {
+      if ((now - lastMove < 2500 && now - lastTilt > 1000) || still) {
         const k = box.width / 460;
         const mx = box.left + (+eyes[0].dataset.cx + +eyes[1].dataset.cx) / 2 * k;
         const my = box.top + (+eyes[0].dataset.cy + +eyes[1].dataset.cy) / 2 * k;
         const dx = tx - mx, dy = ty - my, d = Math.hypot(dx, dy) || 1;
         const reach = Math.tanh(d / (Math.min(innerWidth, innerHeight) * .18));
         ux = dx / d * reach; uy = dy / d * reach;
+      } else if (now - lastTilt < 1000) {
+        [ux, uy] = tilt;
       } else {
         if (now > nextGlance) {                       // a new glance every 0.9–2.2s
           const a = Math.random() * Math.PI * 2, r = Math.random() < .25 ? 0 : .6 + Math.random() * .4;
