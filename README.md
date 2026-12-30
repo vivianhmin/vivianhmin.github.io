@@ -19,7 +19,8 @@ research, process and final designs, are on the
 ## How I built this site
 
 I came to GitHub as a complete beginner. I made the design
-decisions. Claude wrote most of the code under my direction.
+decisions. Claude wrote most of the site's code, and ChatGPT was
+used to build the 15 Weeks of Design game, both under my direction.
 
 ## Where I chose not to use AI
 
